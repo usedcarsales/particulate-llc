@@ -12,7 +12,7 @@ BASE = "https://particulatellc.com"
 
 DISC_BL = "A record-keeping tool, not medical advice. Always follow your doctor."
 DISC_PD = "Not financial or legal advice."
-QT_AMAZON = "https://a.co/d/07GbYe5S"
+QT_AMAZON = "https://www.amazon.com/dp/B0HW9DK4F8"  # plain, untagged; same ASIN as https://a.co/d/07GbYe5S
 ETSY = "https://www.etsy.com/shop/LayeredUpShop"
 LU = "https://layeredup.net"
 
@@ -80,8 +80,8 @@ QT_COVER = "/assets/books/quiet-thanks-at-dawn-cover.jpg"
 BL_COVER = "/assets/books/bedside-light-cover.jpg"
 
 # Amazon button for Bedside Light: ASIN not known yet.
-BL_AMAZON_BTN = ('<!-- TODO-BEDSIDE-ASIN: replace href="#" with the plain, untagged Amazon URL once the ASIN is confirmed, and remove aria-disabled -->\n'
-                '<a class="hub-btn" href="#" data-todo="TODO-BEDSIDE-ASIN" aria-disabled="true" rel="noopener">Get it on Amazon</a>')
+BL_AMAZON = "https://www.amazon.com/dp/B0HW9TMD81"  # plain, untagged
+BL_AMAZON_BTN = f'<a class="hub-btn" href="{BL_AMAZON}" rel="noopener">Get it on Amazon</a>'
 
 def book_card_bl(heading="h3"):
     return f'''<article class="hub-card">
