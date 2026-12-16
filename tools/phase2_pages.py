@@ -215,8 +215,8 @@ write_page("/books/quiet-thanks-at-dawn/", "Quiet Thanks at Dawn | Particulate P
 
 # ---------------- /apps/ ----------------
 def appstore_stub(app):
-    return (f'<!-- TODO-APPSTORE: {app} store link (Google Play / App Store) goes here once the app is live -->\n'
-            f'      <span class="hub-soon" data-todo="TODO-APPSTORE">Coming soon</span>')
+    # The card already has a "Coming soon" badge, so no second label is shown.
+    return f'<!-- TODO-APPSTORE: {app} store link (Google Play / App Store) goes here once the app is live -->'
 
 bc, bc_ld = crumbs([("Home", "/"), ("Apps", None)], "/apps/")
 write_page("/apps/", "Apps | Particulate LLC",
