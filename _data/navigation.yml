@@ -1,13 +1,15 @@
 # Shared hub navigation and footer links.
 # Phase 1: only destinations that exist today are listed, so nothing links to a 404.
-# Books (/books/) and Apps (/apps/) are added in Phase 2 once those pages are built.
+# Phase 2: Books, Apps, 3D Prints (/layered-up/) and Games (/games/) section pages.
 sections:
+  - label: Books
+    url: /books/
+  - label: Apps
+    url: /apps/
   - label: 3D Prints
-    url: https://layeredup.net
-    external: true
+    url: /layered-up/
   - label: Games
-    url: https://vindomgames.com
-    external: true
+    url: /games/
   - label: Blog
     url: /blog/
   - label: Work with us
@@ -16,6 +18,12 @@ sections:
 footer:
   - label: Home
     url: /
+  - label: Books
+    url: /books/
+  - label: Apps
+    url: /apps/
+  - label: Free bonus pages
+    url: /free/
   - label: Blog
     url: /blog/
   - label: Work with us
