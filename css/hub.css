@@ -41,6 +41,8 @@ body.hub-page a { color: #0f3460; }
 .hub-breadcrumb { font-size: .88rem; margin: 0 0 1rem; color: #4a4a6a; }
 .hub-optin { margin-top: 1.5rem; background: #fff; border: 1px solid #e1e3ee; border-radius: 14px; padding: 1.25rem; }
 .hub-optin h2 { margin: 0 0 .4rem; font-size: 1.1rem; }
+.hub-soon { display: inline-block; align-self: flex-start; font-size: .85rem; font-weight: 600; color: #4a4a6a; background: #eef0f6; border-radius: 8px; padding: .35rem .8rem; }
+.hub-note { font-size: .92rem; color: #3d3d5c; background: #eef0f6; border-radius: 8px; padding: .6rem .9rem; margin: .6rem 0; }
 .hub-placeholder { border: 2px dashed #d9b45a; background: #fff8e6; border-radius: 10px; padding: 1rem; color: #5a4200; font-size: .9rem; }
 .hub-video { border-radius: 12px; overflow: hidden; background: #000; }
 .hub-video video { width: 100%; }

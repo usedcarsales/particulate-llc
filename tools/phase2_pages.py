@@ -216,7 +216,7 @@ write_page("/books/quiet-thanks-at-dawn/", "Quiet Thanks at Dawn | Particulate P
 # ---------------- /apps/ ----------------
 def appstore_stub(app):
     return (f'<!-- TODO-APPSTORE: {app} store link (Google Play / App Store) goes here once the app is live -->\n'
-            f'      <span class="hub-todo" data-todo="TODO-APPSTORE">Store link placeholder ({app})</span>')
+            f'      <span class="hub-soon" data-todo="TODO-APPSTORE">Coming soon</span>')
 
 bc, bc_ld = crumbs([("Home", "/"), ("Apps", None)], "/apps/")
 write_page("/apps/", "Apps | Particulate LLC",
@@ -256,17 +256,13 @@ def kit_stub(page):
   <h2>Optional: email updates</h2>
   <p>Optional: send me an email when new free pages are ready. This is never required to download.</p>
   <!-- TODO-KIT-EMBED: paste the Kit (free plan) inline form embed here once the account and form exist. No form posts anywhere until then. -->
-  <div class="hub-placeholder" data-todo="TODO-KIT-EMBED">Email signup form placeholder ({page}). The Kit embed goes here.</div>
+  <p class="hub-note" data-todo="TODO-KIT-EMBED">Email signup is coming soon.</p>
   <p class="hub-meta" style="margin-top:.6rem">We'll only use your email to send these updates. See our <a href="/privacy-policy/">Privacy Policy</a>. You can unsubscribe at any time.</p>
 </section>'''
 
 def download_stub(name):
     return f'''<!-- TODO-FREE-PDF: the bonus PDF files (US Letter and A4) are not built yet; add the download links when Publishing supplies them -->
-    <div class="hub-actions">
-      <span class="hub-btn" aria-disabled="true" data-todo="TODO-FREE-PDF">Download free (US Letter)</span>
-      <span class="hub-btn hub-btn--ghost" aria-disabled="true" data-todo="TODO-FREE-PDF">Download free (A4)</span>
-    </div>
-    <p class="hub-todo" data-todo="TODO-FREE-PDF">The {name} PDF is being prepared. Downloads will be available here soon.</p>'''
+    <p class="hub-note" data-todo="TODO-FREE-PDF">The {name} PDF is being prepared. Downloads will be available here soon, in US Letter and A4.</p>'''
 
 bc, bc_ld = crumbs([("Home", "/"), ("Free bonus pages", None)], "/free/")
 write_page("/free/", "Free Bonus Pages | Particulate Press | Particulate LLC",
