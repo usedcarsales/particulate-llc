@@ -3,14 +3,13 @@
 <script>
   function openModal(tier) {
     const tierMap = {
-      'essential': { name: 'Essential Guide — $79', price: 79, priceId: 'PLACEHOLDER_ESSENTIAL_PRICE_ID' },
-      'navigator': { name: 'Family Navigator — $399', price: 399, priceId: 'PLACEHOLDER_NAVIGATOR_PRICE_ID' },
-      'guardian':  { name: 'Estate Guardian — $1,499', price: 1499, priceId: 'PLACEHOLDER_GUARDIAN_PRICE_ID' }
+      'essential': { name: 'Essential Guide', price: 79, priceId: 'PLACEHOLDER_ESSENTIAL_PRICE_ID' },
+      'navigator': { name: 'Family Navigator', price: 399, priceId: 'PLACEHOLDER_NAVIGATOR_PRICE_ID' },
+      'guardian':  { name: 'Estate Guardian', price: 1499, priceId: 'PLACEHOLDER_GUARDIAN_PRICE_ID' }
     };
     const info = tierMap[tier];
     if (!info) return;
     document.getElementById('modal-title').textContent = info.name;
-    document.getElementById('modal-price').textContent = '$' + info.price;
     document.getElementById('modal-desc').textContent = 'One-time payment. Secure checkout via Stripe.';
     document.getElementById('modal-checkout-btn').onclick = function() { checkout(info.priceId, { successUrl: window.location.origin + '/consulting/estate-probate/?success=true', cancelUrl: window.location.origin + '/consulting/estate-probate/?canceled=true' }); };
     document.getElementById('stripe-modal').classList.add('open');
@@ -36,7 +35,6 @@
       "addressRegion": "NJ",
       "addressCountry": "US"
     },
-    "priceRange": "$79-$1,499",
     "areaServed": "US",
     "provider": {
       "@type": "LocalBusiness",

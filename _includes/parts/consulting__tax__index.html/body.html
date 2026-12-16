@@ -41,7 +41,6 @@
     <div class="tiers-grid">
       <div class="tier-card">
         <div class="tier-name">Tax Chat</div>
-        <div class="tier-price">$29<span class="period">/mo</span></div>
         <div class="tier-desc">AI tax assistant — answers when you need them</div>
         <ul class="tier-features">
           <li>AI tax Q&A — ask anything, anytime</li>
@@ -51,12 +50,11 @@
           <li>2026 tax bracket lookups</li>
           <li>Educational content library</li>
         </ul>
-        <button class="tier-cta" onclick="checkout('price_1TLxRXFCjIsAzbKcNO6tPGS4', { mode: 'subscription', successUrl: window.location.origin + '/consulting/tax/?success=true', cancelUrl: window.location.origin + '/consulting/tax/?canceled=true' })">Start Tax Chat — $29/mo</button>
+        <button class="tier-cta" onclick="checkout('price_1TLxRXFCjIsAzbKcNO6tPGS4', { mode: 'subscription', successUrl: window.location.origin + '/consulting/tax/?success=true', cancelUrl: window.location.origin + '/consulting/tax/?canceled=true' })">Start Tax Chat</button>
       </div>
 
       <div class="tier-card featured">
         <div class="tier-name">Bookkeeping + Tax</div>
-        <div class="tier-price">$79<span class="period">/mo</span></div>
         <div class="tier-desc">Receipt scanning, categorization, and monthly reports</div>
         <ul class="tier-features">
           <li>Everything in Tax Chat</li>
@@ -67,12 +65,11 @@
           <li>Tax loss harvesting suggestions</li>
           <li>Export to CSV for your CPA</li>
         </ul>
-        <button class="tier-cta" onclick="checkout('price_1TLxRXFCjIsAzbKcquSr2wNp', { mode: 'subscription', successUrl: window.location.origin + '/consulting/tax/?success=true', cancelUrl: window.location.origin + '/consulting/tax/?canceled=true' })">Start Bookkeeping — $79/mo</button>
+        <button class="tier-cta" onclick="checkout('price_1TLxRXFCjIsAzbKcquSr2wNp', { mode: 'subscription', successUrl: window.location.origin + '/consulting/tax/?success=true', cancelUrl: window.location.origin + '/consulting/tax/?canceled=true' })">Start Bookkeeping</button>
       </div>
 
       <div class="tier-card">
         <div class="tier-name">Business Tax Suite</div>
-        <div class="tier-price">$199<span class="period">/mo</span></div>
         <div class="tier-desc">Full business tax tools — quarterly estimates, 1099s, entity advice</div>
         <ul class="tier-features">
           <li>Everything in Bookkeeping + Tax</li>
@@ -83,7 +80,7 @@
           <li>Annual tax strategy review (1 hour)</li>
           <li>Multi-state tax obligation tracking</li>
         </ul>
-        <button class="tier-cta" onclick="checkout('price_1TLxRXFCjIsAzbKcM5BDVOJF', { mode: 'subscription', successUrl: window.location.origin + '/consulting/tax/?success=true', cancelUrl: window.location.origin + '/consulting/tax/?canceled=true' })">Start Business Suite — $199/mo</button>
+        <button class="tier-cta" onclick="checkout('price_1TLxRXFCjIsAzbKcM5BDVOJF', { mode: 'subscription', successUrl: window.location.origin + '/consulting/tax/?success=true', cancelUrl: window.location.origin + '/consulting/tax/?canceled=true' })">Start Business Suite</button>
       </div>
     </div>
   </section>
@@ -182,9 +179,9 @@
         <label for="tier">Which tier interests you? *</label>
         <select id="tier" name="tier" required>
           <option value="" disabled selected>Select a tier</option>
-          <option value="tax-chat">Tax Chat — $29/mo</option>
-          <option value="bookkeeping">Bookkeeping + Tax — $79/mo</option>
-          <option value="business-suite">Business Tax Suite — $199/mo</option>
+          <option value="tax-chat">Tax Chat</option>
+          <option value="bookkeeping">Bookkeeping + Tax</option>
+          <option value="business-suite">Business Tax Suite</option>
           <option value="unsure">Not sure yet — help me decide</option>
         </select>
       </div>
