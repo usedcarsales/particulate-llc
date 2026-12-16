@@ -73,7 +73,7 @@ const CHECKLIST = [
 
   { cat: 'Money & Accounts', id: 'inventory', title: 'Build the full asset & liability inventory', prio: 1, phase: 'both',
     why: 'The inventory drives probate fees, tax filings, and the final distribution \u2014 and heirs disagree less when the list is written.',
-    detail: 'Bank accounts, retirement, life insurance, annuities, securities, crypto, business interests, real estate, debts. Note beneficiary designations \u2014 those pass outside the Will.', tags: [] },
+    detail: 'Bank accounts, retirement, life insurance, annuities, securities, business interests, real estate, debts. Note beneficiary designations \u2014 those pass outside the Will.', tags: [] },
   { cat: 'Money & Accounts', id: 'benes', title: 'Claim life insurance & beneficiary-designation assets', prio: 2, phase: 'now',
     why: 'Life insurance, POD bank accounts, and most retirement balances pay beneficiaries directly \u2014 no probate needed.',
     detail: 'Insurer claim forms require a certified death certificate; funds usually arrive within weeks.', tags: [] },
@@ -96,10 +96,7 @@ const CHECKLIST = [
 
   { cat: 'Digital & Personal', id: 'digital', title: 'Secure accounts, passwords, and digital assets', prio: 2, phase: 'both',
     why: 'Email access is the recovery key for everything else; digital assets have their own access law (RUFADAA, adopted in NJ).',
-    detail: 'Inventory devices, email, financial logins, social accounts, cloud storage, and crypto wallets (seed phrases!).', tags: ['digital'] },
-  { cat: 'Digital & Personal', id: 'crypto', title: 'Locate cryptocurrency wallets & exchange accounts', prio: 1, phase: 'now',
-    why: 'Crypto is unrecoverable without keys \u2014 check hardware wallets, exchange statements, and password managers.',
-    detail: 'Exchange-held crypto can follow normal beneficiary/estate processes; self-custodied needs the keys.', tags: ['digital'] },
+    detail: 'Inventory devices, email, financial logins, social accounts, and cloud storage.', tags: ['digital'] },
   { cat: 'Digital & Personal', id: 'pets', title: 'Arrange pet care & personal property disposition', prio: 3, phase: 'now',
     why: 'The Will\u2019s "tangible personal property" clause (NJ allows separate signed lists) governs heirlooms \u2014 conflicts start here.',
     detail: 'A written, signed personal-property list referenced by the Will is valid in NJ even if not notarized.', tags: [] },

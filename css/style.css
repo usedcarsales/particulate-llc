@@ -1,6 +1,6 @@
 /* Shared stylesheet for the pages that use the "main-nav" layout:
-   /blog/, /blog/ai-crypto-trading-signals-2026/, /blog/ai-small-business-consultant-nj/,
-   /quantalpha/, /consulting/agent-setup/.
+   /blog/, /blog/ai-small-business-consultant-nj/,
+   /consulting/agent-setup/.
    The original css/style.css was referenced by these pages but never committed.
    Palette matches the inline styles on these pages (navy #0f3460 / #1a1a4e / #0a0a2e). */
 
@@ -31,7 +31,6 @@ a { color: #0f3460; }
 .cta-button { display: inline-block; background: #0f3460; color: #fff; padding: 0.75rem 1.6rem; border-radius: 8px; text-decoration: none; font-weight: 600; cursor: pointer; }
 .cta-button:hover { background: #16213e; }
 
-/* Blog post: /blog/ai-crypto-trading-signals-2026/ */
 .blog-post .container { max-width: 780px; margin: 0 auto; padding: 3rem 1.5rem; }
 .post-header { margin-bottom: 2rem; }
 .post-header h1 { font-size: 2.2rem; font-weight: 800; line-height: 1.25; margin: 0 0 0.8rem; color: #1a1a2e; }
