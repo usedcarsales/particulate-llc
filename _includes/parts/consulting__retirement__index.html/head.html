@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="google-site-verification" content="J8Etv-BCo9S9OTZPcZtqaZY74nCPMvR35hrKmnPIlhM" />
+  <meta charset="UTF-8" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Particulate LLC — Retirement Planning Consultation",
+    "url": "https://particulatellc.com/consulting/retirement/",
+    "telephone": "+1-856-335-5537",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "",
+      "addressLocality": "Burlington County",
+      "addressRegion": "NJ",
+      "postalCode": "08016",
+      "addressCountry": "US"
+    },
+    "areaServed": "US",
+    "serviceType": "Retirement Planning Consultation"
+  }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI-Powered Retirement Planning Consultation — Particulate LLC. Personalized retirement analysis, Social Security optimization, contribution strategies, and tax-advantaged withdrawal planning." />
+  <meta property="og:title" content="AI Retirement Planning Consultation — Particulate LLC" />
+  <meta property="og:description" content="Get a personalized retirement analysis — Social Security timing, 401k/Roth optimization, and withdrawal strategies powered by AI." />
+  <link rel="canonical" href="https://particulatellc.com/consulting/retirement/" />
+  <title>AI Retirement Planning Consultation — Particulate LLC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #050508; --surface: #0c0c14; --border: #1a1a28;
+      --accent: #10b981; --accent2: #34d399; --accent3: #6ee7b7;
+      --glow: rgba(16, 185, 129, 0.15);
+      --text: #e8e8f4; --muted: #7070a0; --card: #0e0e18;
+      --blue: #6366f1;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 2rem; border-bottom: 1px solid var(--border); background: rgba(5,5,8,0.95); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 100; }
+    .logo { font-weight: 800; font-size: 1.1rem; }
+    .logo span { color: var(--accent2); }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; }
+    nav a:hover { color: var(--text); }
+    .nav-links { display: flex; gap: 1.5rem; }
+
+    .hero { max-width: 800px; margin: 0 auto; padding: 5rem 2rem 3rem; text-align: center; }
+    .hero h1 { font-size: 2.8rem; font-weight: 900; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 1rem; }
+    .hero h1 span { background: linear-gradient(135deg, var(--accent), var(--accent3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero p { font-size: 1.15rem; color: var(--muted); max-width: 600px; margin: 0 auto 1.5rem; }
+    .disclaimer { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.5rem; max-width: 600px; margin: 0 auto 2rem; font-size: 0.8rem; color: var(--muted); text-align: left; }
+    .disclaimer strong { color: var(--accent2); }
+
+    /* PROCESS */
+    .process { max-width: 800px; margin: 0 auto; padding: 3rem 2rem; }
+    .process h2 { font-size: 2rem; font-weight: 800; text-align: center; margin-bottom: 2rem; }
+    .step { display: flex; gap: 1.5rem; margin-bottom: 2rem; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #000; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; }
+    .step-content h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .step-content p { color: var(--muted); font-size: 0.9rem; }
+    /* STRIPE MODAL */
+    #stripe-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 9999; align-items: center; justify-content: center; }
+    #stripe-modal.open { display: flex; }
+    .stripe-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; max-width: 480px; width: 90%; text-align: center; }
+    .stripe-box h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .stripe-price { font-size: 2.5rem; font-weight: 900; color: var(--accent2); margin: 1rem 0; }
+    .stripe-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .stripe-btn { display: block; width: 100%; padding: 1rem; background: var(--accent); color: #000; border: none; border-radius: 8px; font-family: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; margin-bottom: 0.75rem; text-decoration: none; text-align: center; }
+    .stripe-btn:hover { opacity: 0.9; }
+    .close-modal { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.85rem; margin-top: 0.5rem; text-decoration: underline; }
+    .tiers { max-width: 900px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .tier-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; transition: border-color 0.3s, box-shadow 0.3s; }
+    .tier-card:hover { border-color: var(--accent); box-shadow: 0 0 30px var(--glow); }
+    .tier-card.featured { border-color: var(--accent); position: relative; }
+    .tier-card.featured::before { content: 'Best Value'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent); color: white; font-size: 0.7rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; }
+    .tier-name { font-size: 0.85rem; color: var(--accent2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+    .tier-price { font-size: 2.2rem; font-weight: 900; margin-bottom: 0.5rem; }
+    .tier-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .tier-features { list-style: none; margin-bottom: 1.5rem; }
+    .tier-features li { padding: 0.4rem 0; font-size: 0.88rem; }
+    .tier-features li::before { content: '✓'; color: var(--accent); font-weight: 700; margin-right: 0.6rem; }
+    .tier-cta { display: block; text-align: center; background: var(--accent); color: white; padding: 0.75rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .tier-cta:hover { opacity: 0.9; }
+
+    .form-section { max-width: 700px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+    .form-section h2 { font-size: 2rem; font-weight: 800; text-align: center; margin-bottom: 0.5rem; }
+    .form-section .subtitle { text-align: center; color: var(--muted); margin-bottom: 2.5rem; }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--accent3); margin-bottom: 0.5rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 0.75rem 1rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text); font-family: inherit; font-size: 0.95rem;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237070a0' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .submit-btn { width: 100%; padding: 1rem; background: linear-gradient(135deg, var(--accent), #059669); color: white; border: none; border-radius: 8px; font-family: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    .submit-btn:hover { opacity: 0.9; }
+    .form-note { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 1rem; }
+
+    footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.75rem; }
+    footer .legal { max-width: 700px; margin: 1rem auto 0; line-height: 1.5; }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      /* PROCESS */
+    .process { max-width: 800px; margin: 0 auto; padding: 3rem 2rem; }
+    .process h2 { font-size: 2rem; font-weight: 800; text-align: center; margin-bottom: 2rem; }
+    .step { display: flex; gap: 1.5rem; margin-bottom: 2rem; align-items: flex-start; }
+    .step-num { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #000; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; }
+    .step-content h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .step-content p { color: var(--muted); font-size: 0.9rem; }
+    /* STRIPE MODAL */
+    #stripe-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 9999; align-items: center; justify-content: center; }
+    #stripe-modal.open { display: flex; }
+    .stripe-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; max-width: 480px; width: 90%; text-align: center; }
+    .stripe-box h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .stripe-price { font-size: 2.5rem; font-weight: 900; color: var(--accent2); margin: 1rem 0; }
+    .stripe-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .stripe-btn { display: block; width: 100%; padding: 1rem; background: var(--accent); color: #000; border: none; border-radius: 8px; font-family: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; margin-bottom: 0.75rem; text-decoration: none; text-align: center; }
+    .stripe-btn:hover { opacity: 0.9; }
+    .close-modal { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.85rem; margin-top: 0.5rem; text-decoration: underline; }
+    .tiers { grid-template-columns: 1fr; }
+    }
+  
+    .faq { max-width: 800px; margin: 0 auto; padding: 2rem; }
+    .faq h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 2rem; text-align: center; }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 1.25rem 0; cursor: pointer; }
+    .faq-item h3 { font-size: 1rem; font-weight: 600; color: var(--text); }
+    .faq-item p { color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem; display: none; line-height: 1.6; }
+    .faq-item.open p { display: block; }
+    .faq-item:hover h3 { color: var(--accent); }
+  </style>
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is AI retirement planning consultation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AI retirement planning uses artificial intelligence to analyze your savings, investments, timeline, and risk tolerance to create a personalized retirement strategy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does retirement planning cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Particulate offers Basic, Standard, and Premium tiers. Each includes personalized projections and NJ-specific considerations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much do I need to retire in NJ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NJ has above-average costs of living and property taxes. A comfortable retirement typically requires $1.2-2M in savings. Our consultation calculates your specific number."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should I start planning for retirement?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Now. Every year you delay costs approximately $50,000+ in compound growth. Our consultation shows the exact impact of starting now versus waiting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What NJ-specific retirement programs exist?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NJ offers the NJBEST 529 plan, PERS for state workers, and NJ FamilyCare for healthcare. Our consultation identifies programs relevant to your situation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a Roth or Traditional IRA better for NJ residents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on your current vs. expected retirement tax bracket. NJ doesn't tax IRA contributions but does tax Traditional IRA withdrawals. Our analysis recommends the optimal strategy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does AI retirement planning compare to a financial advisor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AI consultation provides data-driven analysis and projections. Financial advisors provide personalized portfolio management and fiduciary duty. Our consultation is the analytical foundation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the Premium retirement plan include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Premium tier includes a comprehensive financial plan, Monte Carlo simulations, Social Security optimization, tax-efficient withdrawal strategy, and 90 days of support."
+      }
+    }
+  ]
+}</script>
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SpeakableSpecification",
+  "cssSelector": [
+    ".service-description",
+    ".pricing-card h3",
+    ".faq-item h3"
+  ],
+  "xpath": [
+    "/html/head/title",
+    "/html/head/meta[@name='description']/@content"
+  ]
+}</script>
+  </head>
+<body>
+  

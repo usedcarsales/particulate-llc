@@ -1,0 +1,25 @@
+{%- comment -%}
+  Shared hub navigation (consulting pages in Phase 1).
+  Books, Apps: section pages do not exist yet (Phase 2), so they are not linked.
+  3D Prints -> layeredup.net, Games -> vindomgames.com (both live).
+  Consulting label: "Work with us" (James, Dec 16 2026).
+{%- endcomment -%}
+<style>
+  nav.hub-nav{all:revert;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;padding:.9rem 1.5rem;background:#0a0a2e;border-bottom:1px solid #23235a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.4;position:relative;top:auto;z-index:100;text-align:left}
+  nav.hub-nav *{box-sizing:border-box}
+  nav.hub-nav .hub-nav__brand{color:#fff;font-weight:800;font-size:1.05rem;text-decoration:none;margin:0}
+  nav.hub-nav .hub-nav__brand span{color:#4ecdc4}
+  nav.hub-nav .hub-nav__links{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;align-items:center;margin:0 0 0 auto}
+  nav.hub-nav .hub-nav__links a{color:#c9d1ff;text-decoration:none;font-weight:500;font-size:.92rem;margin:0;padding:0;background:none;border-radius:0}
+  nav.hub-nav .hub-nav__links a:hover,nav.hub-nav .hub-nav__links a:focus{color:#fff;text-decoration:underline}
+  nav.hub-nav .hub-nav__links a[aria-current="page"]{color:#4ecdc4}
+</style>
+<nav class="hub-nav" aria-label="Main">
+  <a class="hub-nav__brand" href="/">Particulate <span>LLC</span></a>
+  <div class="hub-nav__links">
+    {%- assign hub_sections = site.data.navigation.sections -%}
+    {%- for item in hub_sections %}
+    <a href="{{ item.url }}"{% if item.external %} rel="noopener"{% endif %}{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
+    {%- endfor %}
+  </div>
+</nav>

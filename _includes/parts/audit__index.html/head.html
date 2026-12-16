@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free AI Business Audit — Particulate LLC | Find Out Where AI Can Save You Time</title>
+    <meta name="description" content="Free 2-minute AI audit for your small business. Answer 12 questions and get a personalized report showing where AI automation can save you time and money. No signup required.">
+    <meta property="og:title" content="Free AI Business Audit — Particulate LLC">
+    <meta property="og:description" content="Answer 12 questions. Get a personalized AI automation report. Find out where AI can save your business time and money.">
+    <meta property="og:url" content="https://particulatellc.com/audit/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Particulate LLC">
+    <link rel="canonical" href="https://particulatellc.com/audit/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Particulate AI Business Audit",
+      "url": "https://particulatellc.com/audit/",
+      "description": "Free AI audit tool for small businesses. Identify automation opportunities in 2 minutes.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "provider": {
+        "@type": "Organization",
+        "name": "Particulate LLC",
+        "url": "https://particulatellc.com"
+      }
+    }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: #1a1a2e; background: #f8f9fa; }
+        .nav { background: #fff; border-bottom: 1px solid #e0e0e0; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { font-size: 1.2rem; font-weight: 800; color: #0f3460; text-decoration: none; }
+        .nav-links a { color: #0f3460; text-decoration: none; margin-left: 1.5rem; font-weight: 500; }
+        .hero { background: linear-gradient(135deg, #0a0a2e 0%, #1a1a4e 50%, #0f3460 100%); color: #fff; padding: 4rem 2rem; text-align: center; }
+        .hero h1 { font-size: 2.5rem; font-weight: 900; margin-bottom: 1rem; line-height: 1.2; }
+        .hero h1 span { color: #4ecdc4; }
+        .hero p { font-size: 1.15rem; color: #a0c4ff; max-width: 600px; margin: 0 auto 2rem; }
+        .hero .badge { display: inline-block; background: rgba(78,205,196,0.2); color: #4ecdc4; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem; }
+        .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
+        /* Audit Steps */
+        .audit-form { background: #fff; border-radius: 16px; padding: 2.5rem; box-shadow: 0 4px 24px rgba(0,0,0,0.08); margin-bottom: 2rem; }
+        .progress-bar { background: #e0e0e0; border-radius: 8px; height: 8px; margin-bottom: 2rem; overflow: hidden; }
+        .progress-fill { background: linear-gradient(90deg, #0f3460, #4ecdc4); height: 100%; transition: width 0.4s ease; border-radius: 8px; }
+        .step-counter { font-size: 0.85rem; color: #666; margin-bottom: 0.5rem; }
+        .question { font-size: 1.3rem; font-weight: 700; color: #1a1a2e; margin-bottom: 1.5rem; }
+        .question small { font-size: 0.85rem; color: #888; font-weight: 400; }
+        .options { display: flex; flex-direction: column; gap: 0.75rem; }
+        .option-btn { background: #f8f9fa; border: 2px solid #e0e0e0; border-radius: 10px; padding: 1rem 1.5rem; font-size: 1rem; cursor: pointer; transition: all 0.2s; text-align: left; font-family: inherit; color: #333; }
+        .option-btn:hover { border-color: #0f3460; background: #eef2ff; }
+        .option-btn.selected { border-color: #0f3460; background: #eef2ff; font-weight: 600; }
+        .option-btn .opt-label { font-weight: 600; }
+        .option-btn .opt-desc { font-size: 0.85rem; color: #666; margin-top: 0.25rem; }
+        .nav-btns { display: flex; justify-content: space-between; margin-top: 2rem; }
+        .btn-back { background: #fff; border: 2px solid #e0e0e0; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; font-size: 1rem; font-family: inherit; color: #666; }
+        .btn-back:hover { border-color: #999; }
+        .btn-next { background: #0f3460; color: #fff; border: none; padding: 0.75rem 2rem; border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: 600; font-family: inherit; }
+        .btn-next:hover { background: #0a2a50; }
+        .btn-next:disabled { background: #ccc; cursor: not-allowed; }
+        .hidden { display: none; }
+        /* Results */
+        .results { background: #fff; border-radius: 16px; padding: 2.5rem; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+        .results h2 { font-size: 1.8rem; font-weight: 800; color: #0f3460; margin-bottom: 0.5rem; }
+        .results .subtitle { color: #666; font-size: 1rem; margin-bottom: 2rem; }
+        .score-ring { width: 160px; height: 160px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 3rem; font-weight: 900; color: #fff; position: relative; }
+        .score-ring::after { content: ''; position: absolute; width: 100%; height: 100%; border-radius: 50%; }
+        .score-low { background: linear-gradient(135deg, #ff6b6b, #ee5a24); }
+        .score-mid { background: linear-gradient(135deg, #f39c12, #e67e22); }
+        .score-high { background: linear-gradient(135deg, #0f3460, #4ecdc4); }
+        .score-label { text-align: center; margin-bottom: 2rem; }
+        .score-label .big { font-size: 1.2rem; font-weight: 700; color: #1a1a2e; }
+        .score-label .small { font-size: 0.9rem; color: #666; }
+        .finding { background: #f8f9fa; border-radius: 10px; padding: 1.2rem; margin-bottom: 1rem; border-left: 4px solid #0f3460; }
+        .finding h4 { font-size: 1rem; font-weight: 700; color: #1a1a2e; margin-bottom: 0.3rem; }
+        .finding p { font-size: 0.9rem; color: #555; line-height: 1.5; }
+        .finding .savings { color: #27ae60; font-weight: 700; }
+        .email-capture { background: linear-gradient(135deg, #0f3460 0%, #1a1a4e 100%); color: #fff; border-radius: 12px; padding: 2rem; text-align: center; margin-top: 2rem; }
+        .email-capture h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .email-capture p { color: #a0c4ff; margin-bottom: 1.2rem; font-size: 0.95rem; }
+        .email-form { display: flex; gap: 0.5rem; max-width: 400px; margin: 0 auto; }
+        .email-form input { flex: 1; padding: 0.75rem 1rem; border: none; border-radius: 6px; font-size: 1rem; font-family: inherit; }
+        .email-form button { background: #4ecdc4; color: #fff; border: none; padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 1rem; font-family: inherit; }
+        .email-form button:hover { background: #3dbdb5; }
+        .cta-section { background: #f0f7ff; border-radius: 12px; padding: 2rem; text-align: center; margin-top: 2rem; border: 2px solid #0f3460; }
+        .cta-section h3 { color: #0f3460; font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .cta-section p { color: #555; margin-bottom: 1.2rem; }
+        .cta-section .btn { display: inline-block; background: #0f3460; color: #fff; padding: 0.75rem 2rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 1rem; }
+        .cta-section .btn:hover { background: #0a2a50; }
+        footer { background: #0a0a2e; color: #a0c4ff; padding: 2rem; text-align: center; font-size: 0.85rem; }
+        footer a { color: #a0c4ff; }
+    </style>
+</head>
+<body>
+    

@@ -1,0 +1,78 @@
+
+
+<script>
+  function openModal(tier) {
+    const tierMap = {
+      'essential': { name: 'Essential Guide', price: 79, priceId: 'PLACEHOLDER_ESSENTIAL_PRICE_ID' },
+      'navigator': { name: 'Family Navigator', price: 399, priceId: 'PLACEHOLDER_NAVIGATOR_PRICE_ID' },
+      'guardian':  { name: 'Estate Guardian', price: 1499, priceId: 'PLACEHOLDER_GUARDIAN_PRICE_ID' }
+    };
+    const info = tierMap[tier];
+    if (!info) return;
+    document.getElementById('modal-title').textContent = info.name;
+    document.getElementById('modal-desc').textContent = 'One-time payment. Secure checkout via Stripe.';
+    document.getElementById('modal-checkout-btn').onclick = function() { checkout(info.priceId, { successUrl: window.location.origin + '/consulting/estate-probate/?success=true', cancelUrl: window.location.origin + '/consulting/estate-probate/?canceled=true' }); };
+    document.getElementById('stripe-modal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('stripe-modal').classList.remove('open');
+  }
+<script src="../../js/checkout.js"></script>
+</script>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Particulate LLC — Death, Estate & Probate Navigation",
+    "description": "AI-powered estate settlement guidance — probate navigation, funeral cost savings, unclaimed asset discovery, and step-by-step support through every phase of estate administration.",
+    "url": "https://particulatellc.com/consulting/estate-probate/",
+    "email": "hello@particulatellc.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Burlington County",
+      "addressRegion": "NJ",
+      "addressCountry": "US"
+    },
+    "areaServed": "US",
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "Particulate LLC",
+      "url": "https://particulatellc.com"
+    },
+    "serviceType": "Estate & Probate Navigation Consulting"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://particulatellc.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Consulting",
+        "item": "https://particulatellc.com/consulting.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Estate & Probate"
+      }
+    ]
+  }
+]
+</script>
+<script src="https://js.stripe.com/v3/" defer></script>
+<div id="intake-bot"></div>
+<script>
+  window.INTAKE_CONFIG = { service: 'estate-probate', autoOpenDelay: 10000 };
+</script>
+<script src="/js/intake-bot.js"></script>
+</body>
+</html>

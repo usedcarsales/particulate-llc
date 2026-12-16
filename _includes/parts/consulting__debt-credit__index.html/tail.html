@@ -1,0 +1,64 @@
+
+
+  <script type="application/ld+json">[
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Particulate LLC \u2014 AI Debt & Credit Consultation",
+    "description": "AI-powered debt navigation \u2014 payoff strategies, credit score roadmaps, dispute templates, and creditor negotiation guidance.",
+    "url": "https://particulatellc.com/consulting/debt-credit/",
+    "email": "hello@particulatellc.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New Jersey",
+      "addressRegion": "NJ",
+      "addressCountry": "US"
+    },
+    "areaServed": "US",
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "Particulate LLC",
+      "url": "https://particulatellc.com"
+    },
+    "serviceType": "AI Debt & Credit Consulting"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://particulatellc.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Consulting",
+        "item": "https://particulatellc.com/consulting.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "AI Debt & Credit"
+      }
+    ]
+  }
+]</script>
+  <script>
+  </script>
+<script src="../../js/checkout.js"></script>
+<div id="intake-bot"></div>
+<script>
+  window.INTAKE_CONFIG = { service: 'debt-credit', autoOpenDelay: 10000 };
+  // Auto-open checkout from intake bot redirect
+  (function(){
+    var p=new URLSearchParams(window.location.search);
+    var c=p.get("checkout");
+    if(c){var pm={'debt-credit':{'basic': 'price_1TLbX1FCjIsAzbKc1DJuwIYG', 'full': 'price_1TLbX1FCjIsAzbKcfUsmmJcs', 'guided': 'price_1TLbX1FCjIsAzbKcxsCe57CT'}};var pid=pm['debt-credit'][c];if(pid)checkout(pid);}
+  })();
+</script>
+<script src="/js/intake-bot.js"></script>
+</body>
+</html>

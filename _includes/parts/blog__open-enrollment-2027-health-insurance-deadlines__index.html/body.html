@@ -1,0 +1,88 @@
+
+<div class="container">
+  <span class="tag">Health Navigation</span>
+  <h1>Open Enrollment 2027: Every Health Insurance Deadline on One Calendar</h1>
+  <p class="meta">October 19, 2026 · Particulate LLC · 9-minute read</p>
+
+  <p>Fall open enrollment runs on <strong>three different clocks</strong> that most people blur into one. Medicare's Annual Enrollment Period started <strong>October 15</strong> and slams shut <strong>December 7</strong>. The ACA Marketplace opens <strong>November 1</strong> and closes <strong>January 15</strong> — but December 15 quietly decides whether your January has coverage or a gap. And if you're in New Jersey, Get Covered NJ stays open through <strong>January 31</strong>, one of the longest windows in the country.</p>
+  <p>Miss the right clock and the penalties are wildly different: a Medicare Part D late sign-up can become a <strong>permanent penalty that compounds monthly for the rest of your life</strong>, while missing the ACA window just means a year uninsured unless a life event opens a Special Enrollment Period. This guide puts every 2026–27 deadline on one page, explains what December 15 actually costs you, and includes a calculator that tells you exactly when your coverage starts based on when you enroll.</p>
+
+  <div class="tool" id="calc">
+    <h3>2027 Open Enrollment Deadline Calculator</h3>
+    <div class="row">
+      <div>
+        <label for="program">Which enrollment are you in?</label>
+        <select id="program">
+          <option value="aca">ACA Marketplace — HealthCare.gov (most states)</option>
+          <option value="nj">ACA Marketplace — Get Covered NJ (New Jersey)</option>
+          <option value="med">Medicare Annual Enrollment (Oct 15 – Dec 7)</option>
+        </select>
+      </div>
+      <div>
+        <label for="whendate">When would you enroll?</label>
+        <input type="date" id="whendate" />
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" type="button" onclick="recalc()">When does my coverage start?</button>
+      <button class="btn btn-secondary" type="button" onclick="resetTool()">Reset</button>
+    </div>
+    <div class="result" id="result" style="display:none;"></div>
+    <p class="fineprint">Date rules verified against HealthCare.gov's official dates-and-deadlines guide, Medicare.gov's open enrollment page, and Get Covered NJ's enrollment calendar. Employer plans set their own windows — this tool covers the government programs. Nothing here is sent anywhere; everything runs in your browser.</p>
+  </div>
+
+  <h2>The three clocks, side by side</h2>
+  <table>
+    <tr><th>Program</th><th>Opens</th><th>Closes</th><th>Jan 1 coverage deadline</th><th>Miss it entirely and…</th></tr>
+    <tr><td>Medicare Annual Enrollment (AEP)</td><td>Oct 15, 2026</td><td><strong>Dec 7, 2026</strong></td><td>Dec 7 (changes effective Jan 1, 2027)</td><td>Lockout until next AEP; MA members get one more switch Jan 1 – Mar 31</td></tr>
+    <tr><td>ACA Marketplace — HealthCare.gov</td><td>Nov 1, 2026</td><td><strong>Jan 15, 2027</strong></td><td>Dec 15, 2026</td><td>No 2027 Marketplace coverage without a Special Enrollment Period</td></tr>
+    <tr><td>ACA Marketplace — Get Covered NJ</td><td>Nov 1, 2026</td><td><strong>Jan 31, 2027</strong></td><td>Dec 31, 2026</td><td>Same — but you had an extra two weeks everyone else didn't</td></tr>
+  </table>
+  <p>The trap is that the clocks <em>look</em> interchangeable. "Open enrollment ends in December" is true for Medicare and false for the ACA. "You can still enroll in January" is true for the ACA and false for Medicare. Every year, people miss December 7 for a Part D change because a commercial reminded them "open enrollment runs through January" — about the wrong program.</p>
+
+  <h2>What December 15 actually costs you</h2>
+  <p>December 15 is not the HealthCare.gov deadline — <strong>January 15 is</strong>. December 15 is the date your coverage must be selected by if you want it to start <strong>January 1</strong>. Enroll December 16 through January 15 and your coverage starts <strong>February 1</strong>, which sounds harmless until you're paying January premiums twice (old plan and new plan) or, worse, carrying no coverage for a month you didn't plan on.</p>
+  <p>The real dollar cost of missing December 15 lands on people between plans: if you're leaving a job-based plan December 31 and thought Marketplace coverage would pick up seamlessly, a January 31 enrollment means you're uninsured for January — one MRI, one urgent-care stitch kit, one prescription month at retail cash prices. It's the single most expensive two-week delay in American health insurance.</p>
+
+  <h2>Medicare: why December 7 is the hard wall</h2>
+  <p>During the Annual Enrollment Period (October 15 – December 7) you can switch between Original Medicare and Medicare Advantage, change Medicare Advantage plans, or pick a new standalone Part D drug plan. Every change takes effect <strong>January 1, 2027</strong> — but the plan must <em>receive</em> your request by December 7. After that:</p>
+  <ul>
+    <li><strong>Medicare Advantage members get one escape hatch:</strong> the Medicare Advantage Open Enrollment Period, <strong>January 1 – March 31, 2027</strong>, allows a single switch to a different MA plan or back to Original Medicare plus a Part D plan. One switch. Use it or lose it.</li>
+    <li><strong>Original Medicare members get nothing in Q1.</strong> You cannot use the Jan–Mar window to join an MA plan for the first time.</li>
+    <li><strong>Don't confuse AEP with your 65th birthday window:</strong> Initial Enrollment is a 7-month period around your 65th month, and missing Part D at 65 carries a late-enrollment penalty of 1% of the national base premium <em>per month you delayed, permanently</em>.</li>
+  </ul>
+  <p>While you're reviewing: premiums, deductibles, and drug formularies all change January 1, and the income surcharges (IRMAA) were locked in by your <strong>2024</strong> MAGI — our <a href="/blog/medicare-irmaa-calculator-2026/">Medicare IRMAA calculator</a> shows whether this year's plan review should include a surcharge appeal.</p>
+
+  <h2>The ACA side: cliff math makes this year's plan choice different</h2>
+  <p>For 2027 coverage, the enhanced premium tax credits are gone and the <strong>400% FPL subsidy cliff is back</strong> — one dollar over the line and your credit is zero for the whole year. That makes November the right month to model your expected 2027 MAGI against the cliff <em>before</em> picking a metal level, not next April when it's too late. Run the numbers in our <a href="/blog/aca-subsidy-calculator-2027/">ACA Subsidy Calculator 2027</a>, and remember the reconciliation rules: advance credits are trued-up on Form 8962 against Form 1095-A, and if actual income crosses 400% FPL you repay <strong>everything</strong>.</p>
+  <p>Also new: carriers are exiting markets in 20+ states. If your insurer leaves, the exchange's algorithm picks your replacement plan — which may not be the cheapest or the one your doctors take. <strong>Auto-renewal is not a strategy this year.</strong> Log in during November and actively choose.</p>
+
+  <h2>New Jersey: the extended window plus a state subsidy</h2>
+  <p>Get Covered NJ runs through <strong>January 31, 2027</strong> — enroll by <strong>December 31</strong> for January 1 coverage, in January for February 1. New Jersey also layers its own state-funded subsidy on top of the federal credit, which reaches households the federal cliff cuts off. If a federal calculator shows you $0 because you're over 400% FPL, <strong>run your numbers on GetCoveredNJ before concluding you're unsubsidized</strong>. Below 138% FPL, NJ FamilyCare — not the Marketplace — is usually the right door.</p>
+
+  <h2>The smaller windows nobody schedules (but should)</h2>
+  <table>
+    <tr><th>Window</th><th>When</th><th>What it's for</th></tr>
+    <tr><td>Medigap Open Enrollment</td><td>6 months starting your Part B month</td><td>The only guaranteed-issue window for supplemental coverage — miss it and Medigap can underwrite or refuse you</td></tr>
+    <tr><td>Medicare Initial Enrollment</td><td>7 months around your 65th birthday</td><td>First-time sign-up; late Part D = permanent compounding penalty</td></tr>
+    <tr><td>ACA Special Enrollment</td><td>60 days after a qualifying life event</td><td>Losing job coverage, turning 26, marriage, birth/adoption, or a coverage-affecting move</td></tr>
+    <tr><td>COBRA alternative decision</td><td>60 days after losing job coverage</td><td>You can take COBRA <em>or</em> Marketplace — compare both before electing; COBRA is usually the more expensive door</td></tr>
+  </table>
+
+  <h2>Your five-step enrollment checklist</h2>
+  <ol>
+    <li><strong>Decide which clock you're on</strong> (Medicare, Marketplace, or both if you're 65 and still working — employer coverage changes the math).</li>
+    <li><strong>Run the calculator above</strong> with the date you realistically expect to enroll, not the date you hope to.</li>
+    <li><strong>Marketplace:</strong> model your 2027 MAGI against the 400% cliff <em>before</em> choosing a metal level, then compare benchmark Silver, net-of-subsidy.</li>
+    <li><strong>Medicare:</strong> pull your plan's "Annual Notice of Change" letter (arrives by September 30), check your doctors and every drug you take against the 2027 formulary, and file any switch <strong>before December 7</strong>.</li>
+    <li><strong>Calendar the payment:</strong> coverage isn't live until the first premium clears — January 1 coverage that isn't paid for is January 1 coverage you don't have.</li>
+  </ol>
+
+  <div class="cta-box">
+    <h3>Overwhelmed by the three clocks?</h3>
+    <p>Particulate LLC's Health Navigation service compares your actual doctors, prescriptions, and expected usage against the 2027 plan menu, models your MAGI against the subsidy cliff, and handles the deadline math. A Basic Roadmap is $9; a Premium guided enrollment is $79.</p>
+    <a class="cta-btn" href="/consulting/health-nav/">Explore Health Navigation →</a>
+  </div>
+
+  <p>Related reading: <a href="/blog/aca-subsidy-calculator-2027/">ACA Subsidy Calculator 2027: the 400% cliff</a> · <a href="/blog/medicare-irmaa-calculator-2026/">Medicare IRMAA calculator 2026</a> · <a href="/blog/urgent-care-vs-er-overpaying/">Urgent care vs the ER without overpaying</a> · <a href="/blog/january-15-estimated-tax-deadline-2027/">the other January 15 deadline — estimated taxes</a></p>
+</div>

@@ -1,0 +1,103 @@
+
+<div class="container">
+  <span class="tag">Health Navigation</span>
+  <h1>Medicare Switch Planner 2027: Change Plans Before December 7?</h1>
+  <p class="meta">October 22, 2026 · Particulate LLC · 8-minute read</p>
+
+  <p>Medicare's Open Enrollment Period runs <strong>October 15 through December 7, 2026</strong>, and any switch you request by the deadline takes effect <strong>January 1, 2027</strong>. This is the one window each year when anyone with Medicare can move between Original Medicare and Medicare Advantage, swap Advantage plans, or change Part D drug coverage. Yet every December, two predictable mistakes happen: people in Original Medicare drop a Medigap policy for a "$0 premium" Advantage plan without realizing the move can be a <strong>one-way door</strong>, and people in Advantage plans with the wrong network or the wrong drug formulary let the deadline slide because comparing plans is miserable.</p>
+  <p>The planner below prices the three paths against each other using the <strong>real 2027 numbers</strong>: CMS caps Medicare Advantage out-of-pocket limits at <strong>$9,850 in-network</strong> ($14,800 combined) with a median plan limit around <strong>$6,550</strong>, while Original Medicare has <strong>no out-of-pocket maximum at all</strong> — the 20% Part B coinsurance runs forever unless you own a Medigap supplement. Part D drug exposure is capped at <strong>$2,400</strong> for 2027 no matter which way you go.</p>
+
+  <div class="tool" id="calc">
+    <h3>2027 Medicare Switch Planner</h3>
+    <div class="row">
+      <div>
+        <label for="current">Your coverage today</label>
+        <select id="current">
+          <option value="medigap">Original Medicare + Medigap supplement</option>
+          <option value="original">Original Medicare, no supplement</option>
+          <option value="ma">Medicare Advantage (MA or MA-PD)</option>
+        </select>
+      </div>
+      <div>
+        <label for="usage">Expected 2027 medical use</label>
+        <select id="usage">
+          <option value="low">Low — a few doctor visits, labs</option>
+          <option value="medium" selected>Medium — regular specialists, imaging, some procedures</option>
+          <option value="high">High — chronic condition, planned surgery, hospital stays possible</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="medigap-prem">Monthly Medigap premium ($, if applicable)</label>
+        <input type="number" id="medigap-prem" min="0" step="5" placeholder="e.g. 185" />
+      </div>
+      <div>
+        <label for="ma-prem">Monthly Medicare Advantage premium ($)</label>
+        <input type="number" id="ma-prem" min="0" step="5" placeholder="e.g. 0" />
+      </div>
+      <div>
+        <label for="ma-moop">MA plan out-of-pocket max ($, from plan finder)</label>
+        <input type="number" id="ma-moop" min="0" step="50" placeholder="e.g. 6550" />
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="rx">Annual drug costs before discounts ($, covered drugs)</label>
+        <input type="number" id="rx" min="0" step="100" placeholder="e.g. 1200" />
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" type="button" onclick="recalc()">Compare my paths</button>
+      <button class="btn btn-secondary" type="button" onclick="resetTool()">Reset</button>
+    </div>
+    <div class="result" id="result" style="display:none;"></div>
+    <p class="fineprint">Estimates for comparison only. "Medical use" means roughly what Medicare-approved providers would bill for your care in a year. The tool excludes the standard Part B premium (nearly everyone pays it on every path) and focuses on what actually differs between paths: premiums above Part B, out-of-pocket caps, and drug exposure. Plan networks, formularies, and prior-authorization rules matter as much as dollars — this tool prices the dollar side only.</p>
+  </div>
+
+  <h2>What you can switch, and when</h2>
+  <table>
+    <tr><th>Window</th><th>Who can use it</th><th>What you can do</th></tr>
+    <tr><td><strong>Oct 15 – Dec 7, 2026</strong><br>Open Enrollment (AEP)</td><td>Everyone with Medicare</td><td>Any move: Advantage ↔ Original Medicare, Advantage-to-Advantage, or a new Part D plan. Effective Jan 1, 2027.</td></tr>
+    <tr><td><strong>Jan 1 – Mar 31, 2027</strong><br>MA Open Enrollment</td><td>Only people in an Advantage plan on Jan 1</td><td>Exactly one change: switch to a different Advantage plan, or drop Advantage for Original Medicare + a Part D plan. You cannot move from Original Medicare into Advantage, or swap standalone Part D plans.</td></tr>
+  </table>
+  <p>If you're in Medicare Advantage, you effectively get two bites at the apple: December 7 and one more one-shot switch in the first quarter. If you're in Original Medicare with a Medigap policy, you get <strong>one</strong> — and the trip back may not be guaranteed.</p>
+
+  <h2>The Medigap one-way door</h2>
+  <p>Here's the decision most people get wrong. Original Medicare's 20% coinsurance is <strong>uncapped</strong> — a single hospitalization can generate thousands in Part B provider bills, which is exactly what a Medigap policy exists to absorb. Medicare Advantage, by contrast, caps your exposure at the plan's out-of-pocket limit ($6,550 median, $9,850 maximum in-network for 2027).</p>
+  <p>So the temptation is always the same: drop the $185/month Medigap policy for the $0-premium Advantage plan and save $2,220 a year. For a healthy person, the math often genuinely works. The trap is the <strong>return trip</strong>: outside your 6-month Medigap open enrollment window and a handful of special situations, Medigap insurers in most states can <strong>medical underwrite</strong> your application — pull medical records, exclude pre-existing conditions, or deny you outright. A few states (including New York and Connecticut) require Medigap availability year-round, and federal trial rights protect Advantage members in their first 12 months, but for most people in most states, <strong>dropping Medigap for Advantage is a bet you won't get sick later.</strong> The right move if you're considering it: switch during this window, keep meticulous notes on any new diagnoses, and know your trial-right deadline before you burn it.</p>
+
+  <h2>The 2027 caps, side by side</h2>
+  <table>
+    <tr><th>&nbsp;</th><th>Medicare Advantage</th><th>Original Medicare only</th><th>Original + Medigap (Plan G)</th></tr>
+    <tr><td>Medical out-of-pocket max</td><td>$6,550 median / $9,850 cap (in-network, 2027)</td><td><strong>None — 20% coinsurance uncapped</strong></td><td>~$0 for covered Part B services (annual Part B deductible only)</td></tr>
+    <tr><td>Network</td><td>HMO/PPO network rules, referrals, prior auth</td><td>Any provider taking Medicare</td><td>Any provider taking Medicare</td></tr>
+    <tr><td>Drug coverage</td><td>Built into MA-PD, capped at $2,400/yr</td><td>Needs a standalone Part D plan</td><td>Needs a standalone Part D plan, capped at $2,400/yr</td></tr>
+    <tr><td>2027 Part D extras</td><td colspan="3">Standard deductible $700; national base beneficiary premium ≈ $41.33/mo</td></tr>
+  </table>
+  <p class="fineprint">Sources: CMS 2027 MA out-of-pocket limit ($9,850 in-network / $14,800 combined, up from $9,250); CMS CY2027 rate announcement for Part D ($2,400 cap, $700 deductible, $41.33 base premium). Plan-level limits vary — always pull the exact number from the Medicare Plan Finder.</p>
+
+  <h2>Three rules worth more than the calculator</h2>
+  <ol>
+    <li><strong>Price the worst case, not the average case.</strong> Advantage limits risk by capping it; Medigap limits risk by absorbing it; Original Medicare alone doesn't limit it at all. If a $9,850 year would wreck you and you have no Medigap, that's the answer regardless of premiums.</li>
+    <li><strong>Check the network before the price.</strong> The cheapest Advantage plan is worthless if your specialists aren't in it or the prior-authorization maze delays a procedure you already have scheduled. Make your top three providers the first filter, not the last.</li>
+    <li><strong>Re-run your drugs.</strong> Formularies reshuffle every year — a drug that was tier 2 can jump to tier 4 with a much higher copay. The $2,400 Part D cap protects you from catastrophe, but the path to the cap matters for a twelve-month budget.</li>
+  </ol>
+
+  <h2>Your 2027 Medicare deadlines</h2>
+  <table>
+    <tr><th>Date</th><th>What happens</th></tr>
+    <tr><td><strong>December 7, 2026</strong></td><td>Open Enrollment closes. Plan changes requested by today start January 1, 2027. This is the only date on this table where missing it costs you a full year of flexibility.</td></tr>
+    <tr><td><strong>January 1, 2027</strong></td><td>Your new coverage takes effect. Higher-income beneficiaries: IRMAA surcharges (two-year MAGI lookback) apply to Part B and D premiums — see our <a href="/blog/medicare-irmaa-calculator-2026/">IRMAA calculator</a>.</td></tr>
+    <tr><td><strong>January 1 – March 31, 2027</strong></td><td>Medicare Advantage Open Enrollment: one-time switch for people in an Advantage plan on Jan 1.</td></tr>
+    <tr><td><strong>Mid-November 2026</strong></td><td>CMS announces the 2027 Part B premium and deductible; Advantage and Part D plans publish final 2027 costs on the Medicare Plan Finder. Verify this page's defaults against the Plan Finder before deciding.</td></tr>
+  </table>
+
+  <div class="cta-box">
+    <h3>Want a second opinion on the switch?</h3>
+    <p>Particulate LLC's Health Navigation service compares your actual doctors, drugs, and utilization against the 2027 plan landscape, models the Medigap one-way door for your health situation, and flags IRMAA interactions before you commit. A Basic Roadmap is $9; a Premium guided plan is $79.</p>
+    <a class="cta-btn" href="/consulting/health-nav/">Explore Health Navigation →</a>
+  </div>
+
+  <p>Related reading: <a href="/blog/open-enrollment-2027-health-insurance-deadlines/">Every 2027 open enrollment deadline on one calendar</a> · <a href="/blog/medicare-irmaa-calculator-2026/">Medicare IRMAA calculator 2026</a> · <a href="/blog/urgent-care-vs-er-overpaying/">Urgent care vs the ER without overpaying</a> · <a href="/blog/social-security-cola-2027-calculator/">Social Security COLA 2027 calculator</a> — the benefit raise and the Part B premium offset, together · <a href="/blog/aca-subsidy-calculator-2027/">ACA subsidy calculator</a> (the pre-65 counterpart)</p>
+</div>

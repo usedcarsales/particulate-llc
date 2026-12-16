@@ -1,0 +1,251 @@
+
+
+    <section class="hero">
+        <div class="badge">✓ Free — No signup required</div>
+        <h1>Find Out Where <span>AI Can Save You</span> 10+ Hours a Week</h1>
+        <p>Answer 12 quick questions about your business. Get a personalized AI audit report showing exactly where automation can cut costs, save time, and grow revenue.</p>
+    </section>
+
+    <div class="container">
+        <!-- Step 1: Business Type -->
+        <div class="audit-form" id="step-1">
+            <div class="progress-bar"><div class="progress-fill" style="width: 8%"></div></div>
+            <div class="step-counter">Question 1 of 12</div>
+            <div class="question">What type of business do you run? <small>Select the closest match</small></div>
+            <div class="options" data-step="1" data-field="business_type">
+                <button class="option-btn" data-value="retail"><span class="opt-label">Retail / E-commerce</span><span class="opt-desc">Selling products online or in-store</span></button>
+                <button class="option-btn" data-value="service"><span class="opt-label">Service Business</span><span class="opt-desc">Consulting, repair, cleaning, salons, etc.</span></button>
+                <button class="option-btn" data-value="professional"><span class="opt-label">Professional Services</span><span class="opt-desc">Law, accounting, insurance, real estate</span></button>
+                <button class="option-btn" data-value="restaurant"><span class="opt-label">Restaurant / Food Service</span><span class="opt-desc">Restaurants, catering, food trucks</span></button>
+                <button class="option-btn" data-value="other"><span class="opt-label">Other Small Business</span><span class="opt-desc">Manufacturing, logistics, creative, etc.</span></button>
+            </div>
+            <div class="nav-btns">
+                <button class="btn-back" disabled>← Back</button>
+                <button class="btn-next" onclick="nextStep(1)" disabled>Next →</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Team Size -->
+        <div class="audit-form hidden" id="step-2">
+            <div class="progress-bar"><div class="progress-fill" style="width: 17%"></div></div>
+            <div class="step-counter">Question 2 of 12</div>
+            <div class="question">How many people work at your business?</div>
+            <div class="options" data-step="2" data-field="team_size">
+                <button class="option-btn" data-value="1"><span class="opt-label">Just me (1)</span></button>
+                <button class="option-btn" data-value="2-5"><span class="opt-label">2–5 people</span></button>
+                <button class="option-btn" data-value="6-20"><span class="opt-label">6–20 people</span></button>
+                <button class="option-btn" data-value="21-50"><span class="opt-label">21–50 people</span></button>
+                <button class="option-btn" data-value="50+"><span class="opt-label">50+ people</span></button>
+            </div>
+            <div class="nav-btns">
+                <button class="btn-back" onclick="prevStep(2)">← Back</button>
+                <button class="btn-next" onclick="nextStep(2)" disabled>Next →</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Hours on Admin -->
+        <div class="audit-form hidden" id="step-3">
+            <div class="progress-bar"><div class="progress-fill" style="width: 25%"></div></div>
+            <div class="step-counter">Question 3 of 12</div>
+            <div class="question">How many hours per week do you spend on administrative tasks? <small>Email, scheduling, data entry, invoicing</small></div>
+            <div class="options" data-step="3" data-field="admin_hours">
+                <button class="option-btn" data-value="0-5"><span class="opt-label">Less than 5 hours</span></button>
+                <button class="option-btn" data-value="5-10"><span class="opt-label">5–10 hours</span></button>
+                <button class="option-btn" data-value="10-20"><span class="opt-label">10–20 hours</span></button>
+                <button class="option-btn" data-value="20+"><span class="opt-label">20+ hours</span></button>
+            </div>
+            <div class="nav-btns">
+                <button class="btn-back" onclick="prevStep(3)">← Back</button>
+                <button class="btn-next" onclick="nextStep(3)" disabled>Next →</button>
+            </div>
+        </div>
+
+        <!-- Step 4: Customer Communication -->
+        <div class="audit-form hidden" id="step-4">
+            <div class="progress-bar"><div class="progress-fill" style="width: 33%"></div></div>
+            <div class="step-counter">Question 4 of 12</div>
+            <div class="question">How do you handle customer inquiries and leads?</div>
+            <div class="options" data-step="4" data-field="customer_comm">
+                <button class="option-btn" data-value="manual"><span class="opt-label">I respond to every one personally</span></button>
+                <button class="option-btn" data-value="partial"><span class="opt-label">I have a part-time person or basic system</span></button>
+                <button class="option-btn" data-value="auto"><span class="opt-label">I use some automation (auto-replies, forms)</span></button>
+                <button class="option-btn" data-value="neglect"><span class="opt-label">Honestly, some inquiries fall through the cracks</span></button>
+            </div>
+            <div class="nav-btns">
+                <button class="btn-back" onclick="prevStep(4)">← Back</button>
+                <button class="btn-next" onclick="nextStep(4)" disabled>Next →</button>
+            </div>
+        </div>
+
+        <!-- Step 5: Data/Financial Tasks -->
+        <div class="audit-form hidden" id="step-5">
+            <div class="progress-bar"><div class="progress-fill" style="width: 42%"></div></div>
+            <div class="step-counter">Question 5 of 12</div>
+            <div class="question">How much time do you spend on financial/data tasks? <small>Bookkeeping, reports, data entry, expense tracking</small></div>
+            <div class="options" data-step="5" data-field="finance_hours">
+                <button class="option-btn" data-value="0-3"><span class="opt-label">Less than 3 hours/week</span></button>
+                <button class="option-btn" data-value="3-8"><span class="opt-label">3–8 hours/week</span></button>
+                <button class="option-btn" data-value="8-15"><span class="opt-label">8–15 hours/week</span></button>
+                <button class="option-btn" data-value="15+"><span class="opt-label">15+ hours/week</span></button>
+            </div>
+            <div class="nav-btns">
+                <button class="btn-back" onclick="prevStep(5)">← Back</button>
+                <button class="btn-next" onclick="nextStep(5)" disabled>Next →</button>
+            </div>
+        </div>
+
+        <!-- Step 6: Marketing -->
+        <div class="audit-form hidden" id="step-6">
+            <div class="progress-bar"><div class="progress-fill" style="width: 50%"></div></div>
+            <div class="step-counter">Question 6 of 12</div>
+            <div class="question">How do you handle marketing and content?</div>
+            <div class="options" data-step="6" data-field="marketing">
+                <button class="option-btn" data-value="none"><span class="opt-label">I don't really do marketing</span></button>
+                <button class="option-btn" data-value="adhoc"><span class="opt-label">I post when I remember — no system</span></button>
+                <button class="option-btn" data-value="outsourced"><span class="opt-label">I pay someone to handle it</span></button>
+                <button class="option-btn" data-value="systematic"><span class="opt-label">I have a system and stick to it</span></button>
+            </div>
+            <div class="nav-btns">
+                <button class="btn-back" onclick="prevStep(6)">← Back</button>
+                <button class="btn-next" onclick="nextStep(6)" disabled>Next →</button>
+            </div>
+        </div>
+
+        <!-- Step 7: Scheduling -->
+        <div class="audit-form hidden" id="step-7">
+            <div class="progress-bar"><div class="progress-fill" style="width: 58%"></div></div>
+            <div class="step-counter">Question 7 of 12</div>
+            <div class="question">How do you manage appointments and scheduling?</div>
+            <div class="options" data-step="7" data-field="scheduling">
+                <button class="option-btn" data-value="manual"><span class="opt-label">Phone calls, texts, back-and-forth</span></button>
+                <button class="option-btn" data-value="calendar"><span class="opt-label">Google/Outlook calendar, but it's a mess</span></button>
+                <button class="option-btn" data-value="booking"><span class="opt-label">I use a booking tool (Calendly, etc.)</span></button>
+                <button class="option-btn" data-value="none"><span class="opt-label">I don't do appointments</span></button>
+            </div>
+            <div class="nav-btns">
+                <button class="btn-back" onclick="prevStep(7)">← Back</button>
+                <button class="btn-next" onclick="nextStep(7)" disabled>Next →</button>
+            </div>
+        </div>
+
+        <!-- Step 8: Inventory/Products -->
+        <div class="audit-form hidden" id="step-8">
+            <div class="progress-bar"><div class="progress-fill" style="width: 67%"></div></div>
+            <div class="step-counter">Question 8 of 12</div>
+            <div class="question">Do you manage inventory, products, or pricing?</div>
+            <div class="options" data-step="8" data-field="inventory">
+                <button class="option-btn" data-value="yes-manual"><span class="opt-label">Yes, manually (spreadsheets, lists)</span></button>
+                <button class="option-btn" data-value="yes-tool"><span class="opt-label">Yes, with a tool (POS, Shopify, etc.)</span></button>
+                <button class="option-btn" data-value="no"><span class="opt-label">No, we don't sell physical products</span></button>
+            </div>
+            <div class="nav-btns">
+                <button class="btn-back" onclick="prevStep(8)">← Back</button>
+                <button class="btn-next" onclick="nextStep(8)" disabled>Next →</button>
+            </div>
+        </div>
+
+        <!-- Step 9: Biggest Pain -->
+        <div class="audit-form hidden" id="step-9">
+            <div class="progress-bar"><div class="progress-fill" style="width: 75%"></div></div>
+            <div class="step-counter">Question 9 of 12</div>
+            <div class="question">What's your biggest operational pain point?</div>
+            <div class="options" data-step="9" data-field="pain_point">
+                <button class="option-btn" data-value="leads"><span class="opt-label">Getting and qualifying leads</span></button>
+                <button class="option-btn" data-value="time"><span class="opt-label">Not enough time — too much manual work</span></button>
+                <button class="option-btn" data-value="money"><span class="opt-label">Margins are tight — need to cut costs</span></button>
+                <button class="option-btn" data-value="growth"><span class="opt-label">Can't scale past current capacity</span></button>
+                <button class="option-btn" data-value="consistency"><span class="opt-label">Quality and consistency of output</span></button>
+            </div>
+            <div class="nav-btns">
+                <button class="btn-back" onclick="prevStep(9)">← Back</button>
+                <button class="btn-next" onclick="nextStep(9)" disabled>Next →</button>
+            </div>
+        </div>
+
+        <!-- Step 10: Tech Comfort -->
+        <div class="audit-form hidden" id="step-10">
+            <div class="progress-bar"><div class="progress-fill" style="width: 83%"></div></div>
+            <div class="step-counter">Question 10 of 12</div>
+            <div class="question">How comfortable are you with technology?</div>
+            <div class="options" data-step="10" data-field="tech_comfort">
+                <button class="option-btn" data-value="low"><span class="opt-label">I keep things simple — phone, email, that's it</span></button>
+                <button class="option-btn" data-value="moderate"><span class="opt-label">I use common tools (Google, social media, basic apps)</span></button>
+                <button class="option-btn" data-value="high"><span class="opt-label">I'm comfortable learning new tech</span></button>
+                <button class="option-btn" data-value="very"><span class="opt-label">I'm tech-forward — always looking for an edge</span></button>
+            </div>
+            <div class="nav-btns">
+                <button class="btn-back" onclick="prevStep(10)">← Back</button>
+                <button class="btn-next" onclick="nextStep(10)" disabled>Next →</button>
+            </div>
+        </div>
+
+        <!-- Step 11: Budget -->
+        <div class="audit-form hidden" id="step-11">
+            <div class="progress-bar"><div class="progress-fill" style="width: 92%"></div></div>
+            <div class="step-counter">Question 11 of 12</div>
+            <div class="question">What would you be willing to invest monthly in AI automation if it saved you 10+ hours?</div>
+            <div class="options" data-step="11" data-field="budget">
+                <button class="option-btn" data-value="0"><span class="opt-label">I need to see results first (free audit)</span></button>
+                <button class="option-btn" data-value="29"><span class="opt-label">$29–$79/mo</span></button>
+                <button class="option-btn" data-value="149"><span class="opt-label">$149–$299/mo</span></button>
+                <button class="option-btn" data-value="499"><span class="opt-label">$499+/mo — ROI is what matters</span></button>
+            </div>
+            <div class="nav-btns">
+                <button class="btn-back" onclick="prevStep(11)">← Back</button>
+                <button class="btn-next" onclick="nextStep(11)" disabled>Next →</button>
+            </div>
+        </div>
+
+        <!-- Step 12: Industry -->
+        <div class="audit-form hidden" id="step-12">
+            <div class="progress-bar"><div class="progress-fill" style="width: 100%"></div></div>
+            <div class="step-counter">Question 12 of 12</div>
+            <div class="question">What industry are you in? <small>This helps us tailor your recommendations</small></div>
+            <div class="options" data-step="12" data-field="industry">
+                <button class="option-btn" data-value="automotive"><span class="opt-label">Automotive / Dealership</span></button>
+                <button class="option-btn" data-value="realestate"><span class="opt-label">Real Estate / Property</span></button>
+                <button class="option-btn" data-value="healthcare"><span class="opt-label">Healthcare / Medical</span></button>
+                <button class="option-btn" data-value="finance"><span class="opt-label">Finance / Accounting / Legal</span></button>
+                <button class="option-btn" data-value="food"><span class="opt-label">Food Service / Restaurant</span></button>
+                <button class="option-btn" data-value="other"><span class="opt-label">Other</span></button>
+            </div>
+            <div class="nav-btns">
+                <button class="btn-back" onclick="prevStep(12)">← Back</button>
+                <button class="btn-next" onclick="showResults()">See My Results →</button>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div class="results hidden" id="results">
+            <h2>Your AI Audit Report</h2>
+            <p class="subtitle">Based on your answers, here's where AI can transform your business.</p>
+            
+            <div id="score-ring" class="score-ring score-mid">62</div>
+            <div class="score-label">
+                <div class="big" id="score-title">Moderate Automation Opportunity</div>
+                <div class="small" id="score-subtitle">You're doing some things right — AI can take you much further</div>
+            </div>
+
+            <div id="findings"></div>
+
+            <div class="cta-section">
+                <h3>🚀 Ready to Automate?</h3>
+                <p>Get a custom AI agent built for your business.</p>
+                <a href="../consulting/" class="btn">Explore AI Agent Setup →</a>
+            </div>
+
+            <div class="email-capture">
+                <h3>📧 Get Your Full Report</h3>
+                <p>We'll email you a detailed PDF with personalized AI recommendations, ROI estimates, and a step-by-step automation roadmap.</p>
+                <form class="email-form" action="https://formspree.io/f/xaqlrrna" method="POST">
+                    <input type="email" name="email" placeholder="your@email.com" required>
+                    <input type="hidden" name="source" value="ai-audit-tool">
+                    <input type="hidden" name="audit_score" id="audit-score-input">
+                    <input type="hidden" name="business_type" id="audit-business-type">
+                    <button type="submit">Send Report</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    

@@ -1,0 +1,92 @@
+
+
+  <script>
+    var LS_KEY = 'ppllc-irs-pen-v1';
+    function $id(id) { return document.getElementById(id); }
+    function parseNum(s) {
+      var n = parseFloat(String(s).replace(/[^0-9.]/g, ''));
+      return (isNaN(n) || n < 0) ? 0 : n;
+    }
+    function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+    function calc() {
+      var T = parseNum($id('inp-tax').value);
+      var B = Math.round(parseNum($id('inp-filemonths').value)); // months late filing
+      var C = Math.round(parseNum($id('inp-paymonths').value));  // months unpaid total
+      if (B < 0) B = 0; if (B > 60) B = 60;
+      if (C < 0) C = 0; if (C > 120) C = 120;
+      if (T > 0 && B > 0 && C < B) C = B; // can't pay before you file late
+      var ftfM = Math.min(B, 5);          // FTF caps at 5 months
+      var ftpM = Math.min(C, 50);         // FTP caps at 25% = 50 months
+      // Combined months 1..ftfM run 5% total net: FTF net 4.5% + FTP 0.5% (IRC 6651(c) offset)
+      var ftp = 0.005 * ftpM * T;
+      var ftf = 0.045 * ftfM * T;         // net of offset
+      var minApplies = (B >= 3 && T > 0);  // >60 days late -> minimum
+      var minPen = minApplies ? Math.min(525, T) : 0;
+      if (ftf < minPen) ftf = minPen;
+      var days = C * 30.4375;
+      var interest = T > 0 ? T * (Math.pow(1 + 0.07 / 365, days) - 1) : 0;
+      var extra = ftf + ftp + interest;
+      var total = T + extra;
+      var pct = T > 0 ? (extra / T) * 100 : null;
+      var perMonthNow = (B < 5 && T > 0) ? 0.05 * T : 0; // cost of one more unfiled month
+      return { T: T, B: B, C: C, ftf: ftf, ftp: ftp, interest: interest, extra: extra, total: total, pct: pct, minApplies: minApplies, perMonthNow: perMonthNow, ftfM: ftfM };
+    }
+    function render() {
+      var r = calc();
+      $id('out-extra').textContent = fmt(r.extra);
+      $id('out-pct').textContent = r.pct !== null ? Math.round(r.pct * 10) / 10 + '% of the unpaid tax — on top of the tax itself' : '\u2014';
+      $id('out-ftf').textContent = fmt(r.ftf);
+      $id('out-ftp').textContent = fmt(r.ftp);
+      $id('out-int').textContent = fmt(r.interest);
+      $id('out-total').textContent = fmt(r.total);
+      // 60-day minimum warning
+      if (r.minApplies) {
+        $id('warn-min').style.display = 'block';
+        $id('warn-min').textContent = 'More than 60 days late filing: the $525 minimum failure-to-file penalty is in play (shown if it exceeds the calculated amount). If you owe less than $525, the penalty is 100% of the tax instead.';
+      } else {
+        $id('warn-min').style.display = 'none';
+      }
+      // on-time-filed info
+      if (r.T > 0 && r.B === 0) {
+        $id('info-ontime').style.display = 'block';
+        $id('info-ontime').textContent = 'Filing on time: zero failure-to-file penalty. You carry only the 0.5%/month pay penalty + interest — and an approved installment agreement drops the pay penalty to 0.25%/month.';
+      } else {
+        $id('info-ontime').style.display = 'none';
+      }
+      // offset note visibility
+      $id('offset-note').style.display = r.ftfM > 0 ? 'block' : 'none';
+      // cost of waiting
+      if (r.T > 0) {
+        if (r.B === 0) {
+          $id('wait-line').textContent = 'File by the deadline and the 5%/month failure-to-file penalty never starts. Waiting one month past it adds ' + fmt(0.05 * r.T) + ' on this balance (5% combined) — every month, for five months.';
+        } else if (r.B < 5) {
+          $id('wait-line').textContent = 'Each additional month you stay unfiled adds about ' + fmt(r.perMonthNow) + ' (5% combined) while the failure-to-file clock runs \u2014 ' + (5 - r.B) + ' more month(s) until the 25% cap.';
+        } else {
+          $id('wait-line').textContent = 'The failure-to-file penalty is maxed at 25%. Each further month now adds only ' + fmt(0.005 * r.T) + ' of pay penalty plus interest \u2014 but filing still stops interest on penalties and clears the compliance bar for relief.';
+        }
+      } else {
+        $id('wait-line').textContent = 'Enter your numbers to see what each additional month of not filing costs.';
+      }
+      try { localStorage.setItem(LS_KEY, JSON.stringify({ t: r.T, b: r.B, c: r.C })); } catch (e) {}
+    }
+    function resetCalc() {
+      $id('inp-tax').value = '';
+      $id('inp-filemonths').value = '';
+      $id('inp-paymonths').value = '';
+      try { localStorage.removeItem(LS_KEY); } catch (e) {}
+      render();
+    }
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+        if (s) {
+          if (s.t) $id('inp-tax').value = String(s.t);
+          if (s.b) $id('inp-filemonths').value = String(s.b);
+          if (s.c) $id('inp-paymonths').value = String(s.c);
+        }
+      } catch (e) {}
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+
+<script>
+function fpl(n) { return 15960 + 5680 * (n - 1); }
+function ap2027(pct) {
+  if (pct < 133) return 2.15;
+  if (pct < 150) return 3.23 + (4.30 - 3.23) * ((pct - 133) / 17);
+  if (pct < 200) return 4.30 + (6.78 - 4.30) * ((pct - 150) / 50);
+  if (pct < 250) return 6.78 + (8.66 - 6.78) * ((pct - 200) / 50);
+  if (pct < 300) return 8.66 + (10.22 - 8.66) * ((pct - 250) / 50);
+  if (pct <= 400) return 10.22;
+  return null;
+}
+function ap2026(pct) {
+  if (pct < 133) return 2.10;
+  if (pct < 150) return 3.14 + (4.19 - 3.14) * ((pct - 133) / 17);
+  if (pct < 200) return 4.19 + (6.60 - 4.19) * ((pct - 150) / 50);
+  if (pct < 250) return 6.60 + (8.44 - 6.60) * ((pct - 200) / 50);
+  if (pct < 300) return 8.44 + (9.96 - 8.44) * ((pct - 250) / 50);
+  if (pct <= 400) return 9.96;
+  return null;
+}
+function fmt(x) { return '$' + Math.round(x).toLocaleString('en-US'); }
+function calc(size, income, premiumMonthly) {
+  size = Math.max(1, Math.min(10, Math.round(Number(size) || 2)));
+  income = Math.max(0, Number(income) || 0);
+  premiumMonthly = Math.max(0, Number(premiumMonthly) || 0);
+  var f = fpl(size);
+  var pct = income > 0 ? (income / f) * 100 : 0;
+  var ap = ap2027(pct);
+  var prevAp = ap2026(pct);
+  var res = { size: size, income: income, fpl: f, pct: pct, premium: premiumMonthly };
+  if (income <= 0) return null;
+  if (ap === null) {
+    res.cliff = true;
+    res.overBy = income - 4 * f;
+    res.contribAnnual = null;
+    res.ptcAnnual = 0;
+    res.prevAp = null;
+    return res;
+  }
+  res.cliff = false;
+  res.ap = Math.round(ap * 100) / 100;
+  res.contribAnnual = (ap / 100) * income;
+  res.contribMonthly = res.contribAnnual / 12;
+  res.prevAp = prevAp === null ? null : Math.round(prevAp * 100) / 100;
+  if (premiumMonthly > 0) {
+    var benchAnnual = premiumMonthly * 12;
+    res.ptcAnnual = Math.max(0, benchAnnual - res.contribAnnual);
+    res.ptcMonthly = res.ptcAnnual / 12;
+    res.netMonthly = premiumMonthly - res.ptcMonthly;
+  } else {
+    res.ptcAnnual = null;
+  }
+  return res;
+}
+function recalc() {
+  var size = document.getElementById('hh-size').value;
+  var income = document.getElementById('income').value;
+  var premium = document.getElementById('premium').value;
+  localStorage.setItem('aca2027', JSON.stringify({ s: size, i: income, p: premium }));
+  var r = calc(size, income, premium);
+  var out = document.getElementById('result');
+  if (r === null) { out.style.display = 'block'; out.innerHTML = '<p class="sub">Enter your annual household income above to see your 2027 subsidy.</p>'; return; }
+  var h = '';
+  if (r.cliff) {
+    h += '<div class="warn"><strong>⚠ Over the 400% FPL subsidy cliff — your federal premium tax credit is $0.</strong><br>';
+    h += 'Your income is ' + fmt(r.overBy) + ' above the cliff line of ' + fmt(4 * r.fpl) + ' (400% FPL for a household of ' + r.size + '). ';
+    h += 'Reducing MAGI by ' + fmt(r.overBy) + ' (retirement contributions, HSA, or the self-employed health insurance deduction) restores eligibility for the entire year\'s credit. ';
+    h += 'New Jersey residents: GetCoveredNJ adds a state-funded subsidy that reaches above the federal cliff — check it before giving up.</div>';
+    h += '<div class="line"><span>Federal poverty line (your size)</span><span>' + fmt(r.fpl) + ' / yr</span></div>';
+    h += '<div class="line"><span>Income as % of FPL</span><span>' + r.pct.toFixed(1) + '%</span></div>';
+  } else {
+    var heroTxt = (r.ptcAnnual !== null && r.ptcAnnual > 0) ? 'About ' + fmt(r.ptcMonthly) + '/mo' : (r.ptcAnnual === 0 ? '$0/mo' : '—');
+    h += '<div class="hero">Estimated credit: ' + heroTxt + '</div>';
+    h += '<div class="sub">2027 premium tax credit, benchmark-Silver formula (Rev. Proc. 2026-26)</div>';
+    h += '<div class="line"><span>Federal poverty line (your size)</span><span>' + fmt(r.fpl) + ' / yr</span></div>';
+    h += '<div class="line"><span>Income as % of FPL</span><span>' + r.pct.toFixed(1) + '%</span></div>';
+    h += '<div class="line"><span>2027 applicable %</span><span>' + r.ap.toFixed(2) + '% of income</span></div>';
+    if (r.prevAp !== null) h += '<div class="line"><span>2026 applicable % (was)</span><span>' + r.prevAp.toFixed(2) + '%</span></div>';
+    h += '<div class="line"><span>Your expected premium contribution</span><span>' + fmt(r.contribMonthly) + ' / mo (' + fmt(r.contribAnnual) + ' / yr)</span></div>';
+    if (r.ptcAnnual !== null) {
+      h += '<div class="line"><span>Est. annual credit</span><span>' + fmt(r.ptcAnnual) + '</span></div>';
+      h += '<div class="line"><span>You pay for benchmark Silver</span><span>' + fmt(r.netMonthly) + ' / mo</span></div>';
+      if (r.ptcAnnual === 0) h += '<div class="note"><strong>Note:</strong> your expected contribution already exceeds the benchmark premium, so the credit is $0 — but you\'re still under the cliff. Cheaper plans than the benchmark may still be fully or partly covered.</div>';
+    }
+    if (r.pct < 138) h += '<div class="note"><strong>NJ FamilyCare check:</strong> below 138% FPL (' + fmt(1.38 * r.fpl) + ' for your size), New Jersey\'s Medicaid expansion usually covers you instead — enroll there before paying Marketplace premiums.</div>';
+    var distToCliff = 4 * r.fpl - r.income;
+    if (distToCliff > 0 && distToCliff < 12000) h += '<div class="warn"><strong>⚠ Close to the cliff:</strong> only ' + fmt(distToCliff) + ' of MAGI separates you from $0 credit. A bonus, side income, or Roth conversion crossing that line forfeits the whole year\'s subsidy — plan November now, not April.</div>';
+  }
+  out.innerHTML = h;
+  out.style.display = 'block';
+}
+function resetTool() {
+  document.getElementById('income').value = '';
+  document.getElementById('premium').value = '';
+  document.getElementById('result').style.display = 'none';
+  localStorage.removeItem('aca2027');
+}
+(function () {
+  try {
+    var saved = JSON.parse(localStorage.getItem('aca2027') || 'null');
+    if (saved) {
+      document.getElementById('hh-size').value = saved.s || '2';
+      document.getElementById('income').value = saved.i || '';
+      document.getElementById('premium').value = saved.p || '';
+      if (saved.i) recalc();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

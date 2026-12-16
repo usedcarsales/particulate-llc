@@ -1,0 +1,141 @@
+
+
+  <script>
+    var LS_KEY = 'ppllc-est-tax-v1';
+    function $id(id) { return document.getElementById(id); }
+    function parseNum(s) {
+      var n = parseFloat(String(s).replace(/[^0-9.]/g, ''));
+      return (isNaN(n) || n < 0) ? 0 : n;
+    }
+    function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+    function fmtY(n) { return n.toFixed(2) + '%'; }
+    function calc() {
+      var CUR = parseNum($id('inp-cur').value);   // expected 2026 tax
+      var PRI = parseNum($id('inp-prior').value);  // 2025 tax
+      var PAID = parseNum($id('inp-paid').value);  // timely paid by Jan 15
+      var AGI = parseNum($id('inp-agi').value);    // 2025 AGI
+      var highAGI = AGI > 150000;
+      var priorPct = highAGI ? 1.10 : 1.00;
+      var t90 = 0.90 * CUR;
+      var tPrior = priorPct * PRI;
+      // Required annual payment = smallest of 90% current or 100/110% prior.
+      // If prior-year tax was zero and return was a full 12-month year,
+      // no required payment (exemption) — handled in render().
+      var cands = [];
+      if (CUR > 0) cands.push({ req: t90, name: '90% of 2026 tax' });
+      if (PRI > 0) cands.push({ req: tPrior, name: (highAGI ? '110%' : '100%') + ' of 2025 tax' });
+      var req = 0, reqName = '';
+      if (cands.length) {
+        cands.sort(function (a, b) { return a.req - b.req; });
+        req = cands[0].req; reqName = cands[0].name;
+      }
+      // $1,000 federal de minimis: penalty base only above this
+      var gap = Math.max(0, req - PAID);
+      var penBase = Math.max(0, gap - 1000);
+      // Penalty estimate: shortfall spread evenly across 4 quarters,
+      // average shortfall outstanding ~ half the year => 7%/yr daily accrual
+      // Approximate per-period average: Q1 8.5mo, Q2 6.5mo, Q3 4.5mo, Q4 2.5mo (incl. partial months)
+      // Use per-quarter shortfall = gap/4; months outstanding 8.5/6.5/4.5/2.5 (conservative rounding up)
+      var months = [8.5, 6.5, 4.5, 2.5];
+      var pen = 0, i;
+      if (penBase > 0) {
+        for (i = 0; i < 4; i++) {
+          var qShort = Math.min(penBase / 4, Math.max(0, penBase / 4));
+          pen += qShort * (0.07 / 12) * months[i];
+        }
+      }
+      // Q4 remaining under equal-installment plan toward the required payment
+      var q4 = Math.max(0, req * 0.25 - (PAID - req * 0.75));
+      if (PAID >= req) q4 = 0;
+      else q4 = Math.max(0, req - PAID); // if behind, catch-up needed by Jan 15
+      return {
+        CUR: CUR, PRI: PRI, PAID: PAID, AGI: AGI, highAGI: highAGI,
+        t90: t90, tPrior: tPrior, req: req, reqName: reqName,
+        gap: gap, pen: pen, q4: q4, exempt: (PRI === 0 && cands.length > 0)
+      };
+    }
+    function render() {
+      var r = calc();
+      // Required payment line
+      if (r.CUR === 0 && r.PRI === 0) {
+        $id('out-req').textContent = '—';
+        $id('out-reqsub').textContent = 'Enter your expected 2026 tax to compute the safe harbor.';
+      } else if (r.PRI === 0 && r.CUR > 0) {
+        $id('out-req').textContent = '$0 (likely exempt)';
+        $id('out-reqsub').textContent = 'If you had no 2025 tax liability (full 12-month year, US citizen/resident), no estimated payments are required — only the 90% target exists for planning.';
+      } else {
+        $id('out-req').textContent = fmt(r.req);
+        $id('out-reqsub').textContent = 'Smaller of: 90% of 2026 tax (' + fmt(r.t90) + ') vs ' + (r.highAGI ? '110%' : '100%') + ' of 2025 tax (' + fmt(r.tPrior) + ') — met via ' + r.reqName;
+      }
+      // Shortfall
+      if (r.req > 0) {
+        $id('out-gap').textContent = r.gap > 0 ? fmt(r.gap) : '$0';
+        $id('out-gapsub').textContent = r.gap > 1000 ? 'Above the $1,000 de minimis — penalty zone' : (r.gap > 0 ? 'Within the $1,000 de minimis cushion — penalty typically $0' : 'Safe harbor met ✓');
+      } else {
+        $id('out-gap').textContent = '—';
+        $id('out-gapsub').textContent = '';
+      }
+      // Penalty
+      if (r.req > 0 && r.gap > 0) {
+        $id('out-pen').textContent = r.gap > 1000 ? fmt(r.pen) : '$0';
+        $id('out-pensub').textContent = r.gap > 1000 ? 'At ~7% annualized, per-quarter accrual (estimate)' : 'De minimis protects you';
+      } else {
+        $id('out-pen').textContent = r.req > 0 ? '$0' : '—';
+        $id('out-pensub').textContent = '';
+      }
+      // Q4 remaining
+      if (r.req > 0) {
+        if (r.PAID >= r.req) {
+          $id('out-q4').textContent = '$0';
+          $id('out-q4sub').textContent = 'Annual target already covered';
+          $id('info-q4done').style.display = 'block';
+          $id('info-q4done').textContent = 'Your timely payments meet the required annual payment — no Q4 payment needed to stay penalty-proof for 2026.';
+        } else {
+          $id('out-q4').textContent = fmt(r.q4);
+          $id('out-q4sub').textContent = 'Catch-up: total still short of the annual target (per-quarter timing affects the actual penalty)';
+          $id('info-q4done').style.display = 'none';
+        }
+      } else {
+        $id('out-q4').textContent = '—';
+        $id('out-q4sub').textContent = '';
+      }
+      // 90% target
+      $id('out-90').textContent = r.CUR > 0 ? fmt(r.t90) : '—';
+      // Warnings / info
+      if (r.req > 0 && r.gap > 1000) {
+        $id('warn-gap').style.display = 'block';
+        $id('warn-gap').textContent = 'Short ' + fmt(r.gap) + ' of the ' + fmt(r.req) + ' required payment. A single January 15 payment stops further accrual but cannot erase penalties already charged on Q1–Q3 shortfalls — those are computed per quarter. Send the catch-up as a 2026 Form 1040-ES payment.';
+      } else if (r.req > 0 && r.PAID >= r.req) {
+        $id('warn-gap').style.display = 'none';
+        $id('info-safe').style.display = 'block';
+        $id('info-safe').textContent = 'Safe harbor met: timely payments (' + fmt(r.PAID) + ') cover the required annual payment (' + fmt(r.req) + '). Any remaining 2026 tax is due at filing — no penalty, just the balance in April.';
+      } else {
+        $id('warn-gap').style.display = 'none';
+        $id('info-safe').style.display = 'none';
+        $id('info-q4done').style.display = 'none';
+      }
+      try { localStorage.setItem(LS_KEY, JSON.stringify({ c: r.CUR, p: r.PRI, d: r.PAID, a: r.AGI })); } catch (e) {}
+    }
+    function resetCalc() {
+      $id('inp-cur').value = ''; $id('inp-prior').value = ''; $id('inp-paid').value = ''; $id('inp-agi').value = '';
+      try { localStorage.removeItem(LS_KEY); } catch (e) {}
+      render();
+    }
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+        if (s) {
+          if (s.c) $id('inp-cur').value = s.c;
+          if (s.p) $id('inp-prior').value = s.p;
+          if (s.d) $id('inp-paid').value = s.d;
+          if (s.a) $id('inp-agi').value = s.a;
+        }
+      } catch (e) {}
+      ['inp-cur', 'inp-prior', 'inp-paid', 'inp-agi'].forEach(function (id) {
+        $id(id).addEventListener('input', render);
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

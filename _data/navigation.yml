@@ -1,0 +1,58 @@
+# Shared hub navigation and footer links.
+# Phase 1: only destinations that exist today are listed, so nothing links to a 404.
+# Books (/books/) and Apps (/apps/) are added in Phase 2 once those pages are built.
+sections:
+  - label: 3D Prints
+    url: https://layeredup.net
+    external: true
+  - label: Games
+    url: https://vindomgames.com
+    external: true
+  - label: Blog
+    url: /blog/
+  - label: Work with us
+    url: /consulting.html
+
+footer:
+  - label: Home
+    url: /
+  - label: Blog
+    url: /blog/
+  - label: Work with us
+    url: /consulting.html
+  - label: Services
+    url: /services.html
+  - label: Free Audit
+    url: /audit/
+  - label: Layered Up
+    url: https://layeredup.net
+    external: true
+  - label: Vindom Games
+    url: https://vindomgames.com
+    external: true
+  - label: Privacy Policy
+    url: /privacy-policy/
+  - label: Terms
+    url: /terms-and-conditions/
+
+# Consulting service pages that the old consulting footers linked to. Kept so the
+# shared footer does not drop existing internal links.
+consulting_links:
+  - label: AI Agents
+    url: /consulting/
+  - label: Agent Setup
+    url: /consulting/agent-setup/
+  - label: Retirement
+    url: /consulting/retirement/
+  - label: Tax & Accounting
+    url: /consulting/tax/
+  - label: Debt & Credit
+    url: /consulting/debt-credit/
+  - label: Health Nav
+    url: /consulting/health-nav/
+  - label: Home Buyer
+    url: /consulting/home-buyer/
+  - label: SEO & Growth
+    url: /consulting/seo-growth/
+  - label: Estate & Probate
+    url: /consulting/estate-probate/

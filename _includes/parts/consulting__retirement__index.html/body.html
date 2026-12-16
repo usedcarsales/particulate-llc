@@ -1,0 +1,201 @@
+
+
+  <section class="hero">
+    <h1>AI Retirement Planning <span>Consultation</span></h1>
+    <p>AI-powered analysis to help you organize your retirement accounts, optimize contributions, and identify tax-advantaged strategies — all in plain English.</p>
+    <div class="disclaimer">
+      <strong>⚠️ Important:</strong> This is an educational and organizational service. We are not registered investment advisors (RIA), fiduciaries, or financial planners. We do not provide investment advice, manage assets, or recommend specific securities. We help you understand and organize your options so you can make informed decisions — or bring better questions to your financial advisor.
+    </div>
+  </section>
+
+  <section class="tiers" id="tiers">
+    <div class="tier-card">
+      <div class="tier-name">Snapshot</div>
+      <div class="tier-desc">Clear picture of where you stand</div>
+      <ul class="tier-features">
+        <li>Account inventory & organization</li>
+        <li>Contribution limit analysis</li>
+        <li>Tax bracket assessment</li>
+        <li>3 actionable next steps</li>
+        <li>Plain-English summary report</li>
+        <li>Delivered in 48 hours</li>
+      </ul>
+      <button class="tier-cta" onclick="checkout('price_1TLxq5FCjIsAzbKcxZE29Yi9', { successUrl: window.location.origin + '/consulting/retirement/?success=true', cancelUrl: window.location.origin + '/consulting/retirement/?canceled=true' })">Get Your Snapshot</button>
+    </div>
+
+    <div class="tier-card featured">
+      <div class="tier-name">Full Analysis</div>
+      <div class="tier-desc">Comprehensive strategy roadmap</div>
+      <ul class="tier-features">
+        <li>Everything in Snapshot</li>
+        <li>Multi-account optimization plan</li>
+        <li>Roth conversion analysis</li>
+        <li>Catch-up contribution strategy</li>
+        <li>Social Security timing overview</li>
+        <li>Tax-loss harvesting opportunities</li>
+        <li>30-min review call</li>
+      </ul>
+      <button class="tier-cta" onclick="checkout('price_1TLxq5FCjIsAzbKcxBVccCzX', { successUrl: window.location.origin + '/consulting/retirement/?success=true', cancelUrl: window.location.origin + '/consulting/retirement/?canceled=true' })">Start Analysis</button>
+    </div>
+
+    <div class="tier-card">
+      <div class="tier-name">Quarterly Check-In</div>
+      <div class="tier-desc">Stay on track year-round</div>
+      <ul class="tier-features">
+        <li>Quarterly account review</li>
+        <li>Contribution tracking updates</li>
+        <li>Tax-law change alerts</li>
+        <li>Rebalancing reminders</li>
+        <li>Year-end tax optimization prep</li>
+        <li>Cancel anytime</li>
+      </ul>
+      <button class="tier-cta" onclick="checkout('price_1TLxq5FCjIsAzbKcwHXBz1qW', { successUrl: window.location.origin + '/consulting/retirement/?success=true', cancelUrl: window.location.origin + '/consulting/retirement/?canceled=true' })">Subscribe</button>
+    </div>
+  </section>
+
+
+  <!-- HOW IT WORKS -->
+  <section class="process">
+    <h2>How It Works</h2>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>Choose Your Plan</h3>
+        <p>Select the tier that fits your situation and click Get Started. You'll pay securely via Stripe.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>Complete Your Intake</h3>
+        <p>After payment, fill out a short form about your retirement goals, current accounts, and timeline.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>Get Your Analysis</h3>
+        <p>We deliver a full written analysis with your account inventory, strategy recommendations, and next steps.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>Ask Follow-Up Questions</h3>
+        <p>Not sure about something in the report? Reply to your analysis email anytime with questions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section" id="intake">
+    <h2>Get Your Retirement Analysis</h2>
+    <p class="subtitle">Tell us about your situation. Everything you share is confidential.</p>
+
+    <form id="retirementIntake" action="https://formspree.io/f/xaqlrrna" method="POST">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Your Name *</label>
+          <input type="text" id="name" name="name" required placeholder="Jane Smith" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" required placeholder="jane@email.com" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="age">Current Age *</label>
+          <input type="number" id="age" name="age" required min="18" max="100" placeholder="45" />
+        </div>
+        <div class="form-group">
+          <label for="retire-age">Target Retirement Age</label>
+          <input type="number" id="retire-age" name="target_retirement_age" min="50" max="100" placeholder="65" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="tier">Which service interests you? *</label>
+        <select id="tier" name="tier" required>
+          <option value="" disabled selected>Select a service</option>
+          <option value="snapshot">Snapshot</option>
+          <option value="full-analysis">Full Analysis</option>
+          <option value="quarterly">Quarterly Check-In</option>
+          <option value="unsure">Not sure — help me decide</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="employment">Employment Status *</label>
+        <select id="employment" name="employment_status" required>
+          <option value="" disabled selected>Select status</option>
+          <option value="w2-employee">W-2 Employee</option>
+          <option value="self-employed">Self-Employed / LLC</option>
+          <option value="both">Both (W-2 + Side Business)</option>
+          <option value="retired">Already Retired</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="accounts">What retirement accounts do you currently have?</label>
+        <textarea id="accounts" name="current_accounts" placeholder="Examples: 401(k) with employer match, Traditional IRA, Roth IRA, SEP-IRA, HSA, brokerage account, pension..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="concerns">What's your biggest retirement concern? *</label>
+        <textarea id="concerns" name="primary_concern" required placeholder="Example: I don't know if I'm saving enough. Or: I'm not sure whether to do Roth conversions. Or: I have accounts scattered everywhere and don't know my total picture."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="advisor">Do you currently work with a financial advisor?</label>
+        <select id="advisor" name="has_advisor">
+          <option value="" disabled selected>Select</option>
+          <option value="yes">Yes — I want a second perspective</option>
+          <option value="no">No — I manage everything myself</option>
+          <option value="looking">No — I'm looking for one</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="how-found">How did you hear about us?</label>
+        <input type="text" id="how-found" name="referral_source" placeholder="Google, referral, Moltbook, etc." />
+      </div>
+
+      <input type="text" name="_gotcha" style="display:none" />
+
+      <button type="submit" class="submit-btn">Submit — Get Your Retirement Analysis</button>
+      <p class="form-note">We'll review your information and respond within 24 hours. All information is kept strictly confidential.</p>
+    </form>
+  </section>
+
+
+  <section class="faq">
+    <h2>Common Questions</h2>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <h3>Is this investment advice?</h3>
+        <p>No. We don't recommend specific stocks, funds, or investment strategies. We help you organize your retirement picture, understand your options (401k, IRA, Roth, Social Security timing), and create a plan you can take to a fiduciary financial advisor.</p>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <h3>What's the difference between this and a financial advisor?</h3>
+        <p>A financial advisor manages your money and charges 1%+ of assets under management. We charge a flat fee to analyze your situation, explain your options, and give you a written roadmap. Think of us as the prep work before (or alongside) professional management.</p>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <h3>Can you help with Social Security timing?</h3>
+        <p>Yes — this is one of the most impactful retirement decisions. Claiming at 62 vs. 67 vs. 70 can mean $100,000+ difference in lifetime benefits. We analyze your situation and show you the math.</p>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <h3>Do you cover NJ-specific retirement considerations?</h3>
+        <p>Yes. NJ has some of the highest property taxes in the US, no Social Security tax but high income tax on retirement withdrawals, and specific pension exclusion rules. We factor all of this into your plan.</p>
+      </div>
+  </section>
+
+  
+    <section class="related-reading" style="margin-top:3rem;padding:1.5rem;background:#f8f9fa;border-radius:8px;">
+      <h2 style="margin-top:0;">Related Reading</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin:0.5rem 0;">📖 <a href="/blog/nj-retirement-planning-overlooked/" style="color:#2563eb;text-decoration:underline;font-weight:500;">NJ Retirement Planning: What Most People Overlook</a></li>
+      </ul>
+    </section>
+
+  

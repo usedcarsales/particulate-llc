@@ -1,0 +1,239 @@
+
+
+  <script>
+// ============================================================
+// NJ Estate Settlement Checklist — vanilla-JS port of the
+// EstateDoc Navigator engine (Particulate LLC). Filters the
+// 30-step master checklist by phase and situation, tracks
+// progress in localStorage, estimates Surrogate filing fees.
+// ============================================================
+const PHASES = {
+  now: { label: 'Death just occurred', hint: 'Immediate, time-sensitive steps in priority order.' },
+  plan: { label: 'Planning ahead', hint: 'Get affairs in order before the need arises.' },
+};
+
+const SITUATIONS = [
+  { id: 'realestate', tag: 'realestate' },
+  { id: 'vehicle', tag: 'vehicle' },
+  { id: 'business', tag: 'business' },
+  { id: 'minor', tag: 'minor' },
+  { id: 'trust', tag: 'trust' },
+  { id: 'nostate', tag: 'nostate' },
+  { id: 'digital', tag: 'digital' },
+];
+
+const CHECKLIST = [
+  { cat: 'The First Week', id: 'dcert', title: 'Order certified death certificates', prio: 1, phase: 'now',
+    why: 'Banks, insurers, DMV, and the Surrogate\u2019s Court all require certified copies \u2014 photocopies are never accepted.',
+    detail: 'Order more than you think you need: one per account, one per property, plus spares. NJ Vital Records fees are set by statute \u2014 confirm current rates when ordering.', tags: [] },
+  { cat: 'The First Week', id: 'willcopy', title: 'Locate the original Will (and any codicils)', prio: 1, phase: 'now',
+    why: 'The original signed Will must be delivered to the county Surrogate promptly \u2014 commonly within 10 days of being informed of the death.',
+    detail: 'Check safe deposit boxes, home files, the family attorney. If no Will exists, the estate follows NJ intestacy rules \u2014 the Surrogate\u2019s Court explains the process.', tags: [] },
+  { cat: 'The First Week', id: 'notify', title: 'Notify key institutions of the death', prio: 1, phase: 'now',
+    why: 'Social Security (1-800-772-1213), employer/pension, insurers, and banks must be notified promptly; SS benefits paid after death must be returned.',
+    detail: 'Ask each institution exactly what they need \u2014 requirements vary. Keep a call log with dates and names.', tags: [] },
+  { cat: 'The First Week', id: 'funeral', title: 'Handle funeral / burial arrangements & payments', prio: 1, phase: 'now',
+    why: 'Funeral costs are a top-priority estate expense and often due immediately; itemized contracts prevent disputes.',
+    detail: 'NJ allows reasonable funeral expenses to be paid from the estate before most other claims.', tags: [] },
+  { cat: 'The First Week', id: 'mail', title: 'Secure the home and redirect mail', prio: 2, phase: 'now',
+    why: 'Vacant homes attract break-ins; unredirected mail invites identity theft and missed bills.',
+    detail: 'USPS forwarding, a trusted caretaker, and a property check schedule. Keep utilities on if the home will be sold.', tags: [] },
+  { cat: 'The First Week', id: 'obit', title: 'Write and place the obituary', prio: 3, phase: 'now',
+    why: 'Newspapers have word limits and deadlines; some creditors use published notice timelines.',
+    detail: 'Keep a master version \u2014 you can shorten for print but keep the full text for memorial sites.', tags: [] },
+
+  { cat: 'Court & Probate', id: 'surrogate', title: 'File for probate / administration at county Surrogate\u2019s Court', prio: 1, phase: 'now',
+    why: 'This is the legal step that gives the executor/administrator authority to act for the estate.',
+    detail: 'NJ filing fees are tiered by gross estate value and are modest relative to other states \u2014 the Surrogate\u2019s office posts the current schedule. Bring the Will, death certificate, and a proposed executor ID.', tags: [] },
+  { cat: 'Court & Probate', id: 'shortcert', title: 'Obtain Letters Testamentary / Letters of Administration', prio: 1, phase: 'now',
+    why: 'These "short certificates" are what banks and agencies actually ask for \u2014 without them you cannot touch estate accounts.',
+    detail: 'Order several short certificates or ask institutions if they accept a plain copy; they expire after 6 months in common practice.', tags: [] },
+  { cat: 'Court & Probate', id: 'bond', title: 'Post administrator bond (if required)', prio: 2, phase: 'now',
+    why: 'NJ often requires a bond when there is no Will; the amount is set by the Surrogate.',
+    detail: 'Bonds are bought through an insurance agent; premiums are an estate expense.', tags: ['!trust'] },
+  { cat: 'Court & Probate', id: 'idtheft', title: 'Notify credit bureaus & IRS of the death', prio: 2, phase: 'now',
+    why: 'Equifax/Experian/TransUnion death notices and IRS Form 56 lock the deceased\u2019s credit and tax identity.',
+    detail: 'Send copies of the death certificate by certified mail; note the EIN you\u2019ll need for the estate.', tags: [] },
+  { cat: 'Court & Probate', id: 'ein', title: 'Get an EIN for the estate bank account', prio: 2, phase: 'now',
+    why: 'The estate needs its own tax ID and account before any funds move.',
+    detail: 'Free and instant at irs.gov; never use your personal SSN for estate funds.', tags: [] },
+
+  { cat: 'Property & Vehicles', id: 'deed', title: 'Locate the deed(s) and title(s)', prio: 1, phase: 'both',
+    why: 'Title documents drive the transfer process; some pass outside probate entirely.',
+    detail: 'Check how title is held \u2014 joint tenancy and transfer-on-death deeds bypass probate; solely-held property goes through the estate.', tags: ['realestate', 'vehicle'] },
+  { cat: 'Property & Vehicles', id: 'propins', title: 'Keep homeowners & auto insurance active', prio: 1, phase: 'now',
+    why: 'An estate-owned home or car must stay insured; a lapse during vacancy can void coverage.',
+    detail: 'Tell the insurer the situation \u2014 vacant-property endorsements exist.', tags: ['realestate', 'vehicle'] },
+  { cat: 'Property & Vehicles', id: 'dmv', title: 'Transfer vehicle title at NJ MVC', prio: 3, phase: 'now',
+    why: 'NJ MVC needs the death certificate, the title, and the Surrogate\u2019s certificate to transfer or sell estate vehicles.',
+    detail: 'Surviving-spouse transfers are simplified; estate sales need the Letters document.', tags: ['vehicle'] },
+  { cat: 'Property & Vehicles', id: 'util', title: 'Move utilities to estate control', prio: 3, phase: 'now',
+    why: 'Prevents frozen pipes, service shutoff fees, and disputed final bills.',
+    detail: 'Simple account-holder change with a death certificate and Letters document.', tags: ['realestate'] },
+
+  { cat: 'Money & Accounts', id: 'inventory', title: 'Build the full asset & liability inventory', prio: 1, phase: 'both',
+    why: 'The inventory drives probate fees, tax filings, and the final distribution \u2014 and heirs disagree less when the list is written.',
+    detail: 'Bank accounts, retirement, life insurance, annuities, securities, crypto, business interests, real estate, debts. Note beneficiary designations \u2014 those pass outside the Will.', tags: [] },
+  { cat: 'Money & Accounts', id: 'benes', title: 'Claim life insurance & beneficiary-designation assets', prio: 2, phase: 'now',
+    why: 'Life insurance, POD bank accounts, and most retirement balances pay beneficiaries directly \u2014 no probate needed.',
+    detail: 'Insurer claim forms require a certified death certificate; funds usually arrive within weeks.', tags: [] },
+  { cat: 'Money & Accounts', id: 'taxes', title: 'File final personal + estate income tax returns', prio: 2, phase: 'now',
+    why: 'The final 1040, NJ final return, and estate 1041/NJ-1041 each have their own deadlines.',
+    detail: 'NJ has its own inheritance tax for many non-spouse beneficiaries \u2014 timing rules matter; consult a professional.', tags: [] },
+
+  { cat: 'Business & Special Cases', id: 'busplan', title: 'Execute the business succession / buy-sell plan', prio: 1, phase: 'both',
+    why: 'Operating agreements and buy-sell contracts often have notice deadlines measured in days.',
+    detail: 'If no plan exists, day-to-day authority falls to the executor \u2014 get professional help fast.', tags: ['business'] },
+  { cat: 'Business & Special Cases', id: 'guardian', title: 'Confirm guardianship & trusts for minor children', prio: 1, phase: 'now',
+    why: 'Named guardians must formally accept; children\u2019s inheritances usually require a trust or custodianship.',
+    detail: 'Without a Will naming a guardian, a court decides. Funds for minors cannot simply be handed to relatives.', tags: ['minor'] },
+  { cat: 'Business & Special Cases', id: 'trustadmin', title: 'Retake inventory of trust assets (trust funding check)', prio: 1, phase: 'plan',
+    why: 'A trust only avoids probate for assets actually titled to it \u2014 unfunded assets slip back into the estate.',
+    detail: 'Verify every account, deed, and policy lists the trust as owner or beneficiary.', tags: ['trust'] },
+  { cat: 'Business & Special Cases', id: 'ancillary', title: 'Handle out-of-state property (ancillary probate)', prio: 2, phase: 'now',
+    why: 'Real estate outside NJ needs a separate probate in that state, with its own forms and fees.',
+    detail: 'Some states accept the NJ executor with minimal paperwork; others require local counsel.', tags: ['nostate'] },
+
+  { cat: 'Digital & Personal', id: 'digital', title: 'Secure accounts, passwords, and digital assets', prio: 2, phase: 'both',
+    why: 'Email access is the recovery key for everything else; digital assets have their own access law (RUFADAA, adopted in NJ).',
+    detail: 'Inventory devices, email, financial logins, social accounts, cloud storage, and crypto wallets (seed phrases!).', tags: ['digital'] },
+  { cat: 'Digital & Personal', id: 'crypto', title: 'Locate cryptocurrency wallets & exchange accounts', prio: 1, phase: 'now',
+    why: 'Crypto is unrecoverable without keys \u2014 check hardware wallets, exchange statements, and password managers.',
+    detail: 'Exchange-held crypto can follow normal beneficiary/estate processes; self-custodied needs the keys.', tags: ['digital'] },
+  { cat: 'Digital & Personal', id: 'pets', title: 'Arrange pet care & personal property disposition', prio: 3, phase: 'now',
+    why: 'The Will\u2019s "tangible personal property" clause (NJ allows separate signed lists) governs heirlooms \u2014 conflicts start here.',
+    detail: 'A written, signed personal-property list referenced by the Will is valid in NJ even if not notarized.', tags: [] },
+
+  { cat: 'Planning Ahead', id: 'will', title: 'Execute an updated, properly witnessed Will', prio: 1, phase: 'plan',
+    why: 'NJ requires two witnesses; self-proving notarized affidavits speed up probate dramatically.',
+    detail: 'Review every 3\u20135 years or after births, deaths, marriage, divorce, or moves.', tags: [] },
+  { cat: 'Planning Ahead', id: 'poa', title: 'Sign financial & medical powers of attorney', prio: 1, phase: 'plan',
+    why: 'Powers of attorney expire at death but prevent a guardianship battle if you become incapacitated first.',
+    detail: 'Agents named in POAs have no authority after death \u2014 they hand off to the executor.', tags: [] },
+  { cat: 'Planning Ahead', id: 'directive', title: 'Complete an advance directive / living will', prio: 2, phase: 'plan',
+    why: 'Documents your end-of-life wishes so your family isn\u2019t guessing in a hospital hallway.',
+    detail: 'In NJ your agent designation and instructions can be in one combined directive document.', tags: [] },
+  { cat: 'Planning Ahead', id: 'benef', title: 'Refresh beneficiary designations everywhere', prio: 2, phase: 'plan',
+    why: 'Beneficiary forms override the Will \u2014 an ex-spouse or dead parent on an old form still inherits.',
+    detail: 'Check every retirement account, life policy, bank POD, and investment TOD annually.', tags: [] },
+  { cat: 'Planning Ahead', id: 'letter', title: 'Write a letter of instruction & document map', prio: 3, phase: 'plan',
+    why: 'The single most helpful thing you can leave: where everything is, who to call, what you want.',
+    detail: 'This checklist can serve as your map \u2014 update it once a year.', tags: [] },
+];
+
+const NJ_SURROGATE_FEES = [
+  [10000, 100], [20000, 150], [50000, 200], [200000, 250],
+  [500000, 300], [750000, 350], [1000000, 400], [Infinity, 450],
+];
+
+let phase = 'now';
+let situations = loadJSON('njesc-answers-v1') || {};
+let done = loadJSON('njesc-checked-v1') || {};
+
+function loadJSON(k) { try { return JSON.parse(localStorage.getItem(k)) } catch (e) { return null } }
+function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} }
+
+function setPhase(p) {
+  phase = p;
+  document.getElementById('mode-now').classList.toggle('active', p === 'now');
+  document.getElementById('mode-plan').classList.toggle('active', p === 'plan');
+  document.getElementById('phase-hint').textContent = PHASES[p].hint;
+  render();
+}
+
+function toggleSit(id) { situations[id] = !situations[id]; saveJSON('njesc-answers-v1', situations); render(); }
+function toggleDone(id) { done[id] = !done[id]; saveJSON('njesc-checked-v1', done); render(); }
+function resetDone() { if (confirm('Reset all progress?')) { done = {}; saveJSON('njesc-checked-v1', done); render(); } }
+
+function activeTags() { return SITUATIONS.filter(s => situations[s.id]).map(s => s.tag); }
+
+function items() {
+  const tags = activeTags();
+  return CHECKLIST
+    .filter(it => it.phase === phase || it.phase === 'both')
+    .filter(it => it.tags.length === 0 || it.tags.some(t =>
+      t.startsWith('!') ? !tags.includes(t.slice(1)) : tags.includes(t)));
+}
+
+function fee() {
+  const v = Number(document.getElementById('estate-value').value);
+  if (!Number.isFinite(v) || v <= 0) return null;
+  return NJ_SURROGATE_FEES.find(([cap]) => v <= cap)[1];
+}
+
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+
+function render() {
+  // situation checkbox states
+  SITUATIONS.forEach(s => { document.getElementById('sit-' + s.id).checked = !!situations[s.id]; });
+
+  // fee
+  const f = fee();
+  document.getElementById('esc-fee').textContent = f !== null
+    ? 'Est. Surrogate filing fee: $' + f + ' (confirm with the county)' : '';
+
+  // progress + counts (over ALL items for this phase/tags, done or not)
+  const its = items();
+  const doneCount = its.filter(it => done[it.id]).length;
+  const visible = its.filter(it => !done[it.id]);
+  const pct = its.length ? Math.round(doneCount / its.length * 100) : 0;
+  document.getElementById('esc-pct').textContent = pct + '%';
+  document.getElementById('esc-count').textContent = doneCount + ' of ' + its.length + ' steps complete';
+  document.getElementById('esc-bar').style.width = pct + '%';
+  document.getElementById('n-p1').textContent = visible.filter(i => i.prio === 1).length;
+  document.getElementById('n-p2').textContent = visible.filter(i => i.prio === 2).length;
+  document.getElementById('n-p3').textContent = visible.filter(i => i.prio === 3).length;
+
+  // grouped by category, items sorted by prio, categories by min prio
+  const cats = [];
+  for (const it of visible) {
+    let c = cats.find(x => x.name === it.cat);
+    if (!c) { c = { name: it.cat, items: [] }; cats.push(c); }
+    c.items.push(it);
+  }
+  for (const c of cats) c.items.sort((a, b) => a.prio - b.prio);
+  cats.sort((a, b) => Math.min(...a.items.map(i => i.prio)) - Math.min(...b.items.map(i => i.prio)));
+
+  const PRIO = { 1: ['p1', 'Do first'], 2: ['p2', 'Important'], 3: ['p3', 'Can wait'] };
+  let html = '';
+  for (const c of cats) {
+    html += '<div class="cat-name">' + esc(c.name) + '</div>';
+    for (const it of c.items) {
+      html += '<div class="chk-item">'
+        + '<input type="checkbox" onchange="toggleDone(\'' + it.id + '\')" ' + (done[it.id] ? 'checked' : '') + '>'
+        + '<div class="body"><div class="t">' + esc(it.title)
+        + ' <span class="badge ' + PRIO[it.prio][0] + '">' + PRIO[it.prio][1] + '</span></div>'
+        + '<div class="w">' + esc(it.why) + '</div>'
+        + '<div class="d">' + esc(it.detail) + '</div></div></div>';
+    }
+  }
+  document.getElementById('checklist-body').innerHTML = html;
+  document.getElementById('all-done').style.display = visible.length === 0 ? 'block' : 'none';
+}
+
+function exportTxt() {
+  const lines = ['NJ Estate Settlement Checklist \u2014 Particulate LLC', '='.repeat(48),
+    'Mode: ' + PHASES[phase].label, 'Generated: ' + new Date().toLocaleDateString(), ''];
+  const its = items().sort((a, b) => a.prio - b.prio);
+  const byCat = {};
+  for (const it of its) { (byCat[it.cat] = byCat[it.cat] || []).push(it); }
+  for (const c of Object.keys(byCat)) {
+    lines.push('## ' + c);
+    for (const it of byCat[c]) {
+      const lbl = it.prio === 1 ? 'Do first' : it.prio === 2 ? 'Important' : 'Can wait';
+      lines.push('  [' + lbl + '] ' + it.title, '      ' + it.why, '');
+    }
+  }
+  lines.push('General information only \u2014 not legal advice. Particulate LLC \u00B7 particulatellc.com');
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'nj-estate-checklist.txt';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+render();
+  </script>
+  </body>
+</html>

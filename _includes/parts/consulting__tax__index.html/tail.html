@@ -1,0 +1,79 @@
+
+
+  <script type="application/ld+json">[
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Particulate LLC \u2014 AI Tax & Accounting",
+    "description": "AI-powered bookkeeping, tax preparation help, and deduction discovery for solopreneurs, small businesses, and side hustle owners.",
+    "url": "https://particulatellc.com/consulting/tax/",
+    "email": "hello@particulatellc.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New Jersey",
+      "addressRegion": "NJ",
+      "addressCountry": "US"
+    },
+    "areaServed": "US",
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "Particulate LLC",
+      "url": "https://particulatellc.com"
+    },
+    "serviceType": "AI Tax Consulting"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://particulatellc.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Consulting",
+        "item": "https://particulatellc.com/consulting.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "AI Tax & Accounting"
+      }
+    ]
+  }
+]</script>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    const form = document.getElementById('taxIntake');
+    form.addEventListener('submit', function(e) {
+      const btn = form.querySelector('.submit-btn');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+    });
+
+  </script>
+<script src="../../js/checkout.js"></script>
+<div id="intake-bot"></div>
+<script>
+  window.INTAKE_CONFIG = { service: 'tax', autoOpenDelay: 10000 };
+  // Auto-open checkout from intake bot redirect
+  (function(){
+    var p=new URLSearchParams(window.location.search);
+    var c=p.get("checkout");
+    if(c){var pm={'tax':{'tax-chat':'price_1TLxRXFCjIsAzbKcNO6tPGS4','bookkeeping':'price_1TLxRXFCjIsAzbKcquSr2wNp','business-suite':'price_1TLxRXFCjIsAzbKcM5BDVOJF'}};var pid=pm['tax'][c];if(pid)checkout(pid,{mode:'subscription'});}
+  })();
+</script>
+<script src="/js/intake-bot.js"></script>
+</body>
+</html>

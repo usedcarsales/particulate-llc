@@ -1,0 +1,147 @@
+
+
+  <script>
+  // ---- Affordability engine (ported from Particulate's HomeKey tool, verified Oct 2026) ----
+  // 2026 caps: FHFA conforming $832,750 / ceiling $1,249,125 · FHA floor $541,287
+  // FHA MIP 1.75% upfront + 0.55%/yr · DTI caps 31% front / 43% back
+  var CLL_BASE = 832750, CLL_CEIL = 1249125, FHA_FLOOR = 541287;
+
+  function monthRate(apr) { return apr / 100 / 12 }
+  function pmt(principal, apr, years) {
+    var r = monthRate(apr), n = years * 12;
+    if (principal <= 0) return 0;
+    if (r === 0) return principal / n;
+    return principal * r / (1 - Math.pow(1 + r, -n));
+  }
+  function loanTypeCap(type) {
+    if (type === 'conforming') return CLL_BASE;
+    if (type === 'jumbo') return CLL_CEIL;
+    return FHA_FLOOR;
+  }
+  function mipMonthly(type, loan) { return type !== 'fha' ? 0 : (loan * 0.0055) / 12 }
+  function mipUpfront(type, loan) { return type !== 'fha' ? 0 : loan * 0.0175 }
+
+  function solveAffordability(i) {
+    var monthlyIncome = i.income / 12;
+    var capFront = monthlyIncome * 0.31;
+    var capBack = Math.max(monthlyIncome * 0.43, 0) - i.debts;
+    var budgetP = Math.max(0, Math.min(capFront, capBack));
+    var taxInsHoa = i.otherHousing + i.insAnnual / 12 + i.hoa;
+    var cap = loanTypeCap(i.type);
+    var piRate = pmt(1, i.rate, i.term);
+    var extraRate = i.type === 'fha' ? 0.0055 / 12 : 0;
+    var loan = (budgetP - taxInsHoa) / (piRate + extraRate);
+    if (loan < 0) loan = 0;
+    var ltv = (loan + i.down) > 0 ? loan / (loan + i.down) : 1;
+    if (i.type !== 'fha' && ltv > 0.8) {
+      loan = (budgetP - taxInsHoa) / (piRate + i.pmiRate / 100 / 12);
+      if (loan < 0) loan = 0;
+      ltv = (loan + i.down) > 0 ? loan / (loan + i.down) : 1;
+      if (ltv <= 0.8) loan = (budgetP - taxInsHoa) / piRate;
+    }
+    loan = Math.max(0, Math.min(loan, cap));
+    var price = loan + i.down;
+    var ltvF = price > 0 ? loan / price : 1;
+    var piM = pmt(loan, i.rate, i.term);
+    var mipM = mipMonthly(i.type, loan);
+    var pmiM = (i.type !== 'fha' && ltvF > 0.8) ? (loan * i.pmiRate / 100) / 12 : 0;
+    var totalHousing = piM + mipM + pmiM + i.otherHousing + i.insAnnual / 12 + i.hoa;
+    var front = monthlyIncome > 0 ? (totalHousing / monthlyIncome) * 100 : 0;
+    var back = monthlyIncome > 0 ? ((totalHousing + i.debts) / monthlyIncome) * 100 : 0;
+    var closeCosts = price * (i.closeCostPct / 100);
+    var upfront = mipUpfront(i.type, loan);
+    var cashNeeded = i.down + closeCosts + upfront;
+    var propTaxAnnual = i.otherHousing * 12;
+    var interestY1 = loan * monthRate(i.rate) * 12 * 0.85;
+    var itemized = propTaxAnnual + interestY1;
+    var stdDeduction = 15200;
+    var taxSavingsMonthly = Math.max(0, itemized - stdDeduction) * (i.taxRate / 100) / 12;
+    return { budgetP: budgetP, loan: loan, price: price, ltv: ltvF, piM: piM, mipM: mipM, pmiM: pmiM,
+      totalHousing: totalHousing, front: front, back: back, closeCosts: closeCosts, upfront: upfront,
+      cashNeeded: cashNeeded, capHit: loan >= cap, taxSavingsMonthly: taxSavingsMonthly,
+      fhaMipForLife: i.type === 'fha' && ltvF > 0.9 };
+  }
+
+  function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function val(id) { return parseFloat(document.getElementById(id).value) || 0; }
+
+  function getInputs() {
+    return {
+      income: Math.max(0, val('income')),
+      debts: Math.max(0, val('debts')),
+      down: Math.max(0, val('down')),
+      rate: Math.max(0, val('rate')),
+      term: parseInt(document.getElementById('term').value, 10),
+      type: document.getElementById('type').value,
+      otherHousing: Math.max(0, val('tax')),
+      insAnnual: Math.max(0, val('ins')),
+      hoa: Math.max(0, val('hoa')),
+      closeCostPct: Math.max(0, val('closing')),
+      pmiRate: Math.max(0, val('pmi')),
+      taxRate: Math.max(0, val('trate'))
+    };
+  }
+
+  function dtiColor(pct, cap) {
+    if (pct <= cap * 0.95) return '#10b981';
+    if (pct <= cap * 1.05) return '#f59e0b';
+    return '#ef4444';
+  }
+
+  function calc() {
+    var i = getInputs();
+    var r = solveAffordability(i);
+
+    document.getElementById('price').textContent = fmt(r.price);
+    document.getElementById('loan').textContent = fmt(r.loan);
+    document.getElementById('capnote').textContent = r.capHit ? 'loan-limit cap hit' : '';
+    document.getElementById('housing').textContent = fmt(r.totalHousing);
+    document.getElementById('cash').textContent = fmt(r.cashNeeded);
+    document.getElementById('cashnote').textContent = '(' + fmt(r.closeCosts) + ' closing' + (i.type === 'fha' ? ' + ' + fmt(r.upfront) + ' upfront MIP' : '') + ')';
+
+    var barF = document.getElementById('bar-front');
+    barF.style.width = Math.min(100, (r.front / 50) * 100) + '%';
+    barF.style.background = dtiColor(r.front, 31);
+    document.getElementById('v-front').textContent = r.front.toFixed(1) + '%';
+    var barB = document.getElementById('bar-back');
+    barB.style.width = Math.min(100, (r.back / 50) * 100) + '%';
+    barB.style.background = dtiColor(r.back, 43);
+    document.getElementById('v-back').textContent = r.back.toFixed(1) + '%';
+
+    // three-paths comparison table
+    var tbody = document.getElementById('paths');
+    tbody.innerHTML = '';
+    ['conforming', 'fha', 'jumbo'].forEach(function (t) {
+      var rr = solveAffordability(Object.assign({}, i, { type: t }));
+      var tr = document.createElement('tr');
+      if (t === i.type) tr.style.background = 'rgba(16,185,129,0.12)';
+      var name = t === 'fha' ? 'FHA' : (t === 'jumbo' ? 'Jumbo' : 'Conforming');
+      tr.innerHTML = '<td>' + name + (t === i.type ? ' ●' : '') + '</td><td>' + fmt(rr.loan) +
+        '</td><td>' + fmt(rr.mipM + rr.pmiM) + '</td><td>' + fmt(rr.cashNeeded) +
+        '</td><td>' + rr.front.toFixed(1) + '%</td>';
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById('breakdown').textContent =
+      'P&I ' + fmt(r.piM) + ' · MI ' + fmt(r.mipM + r.pmiM) + ' · tax+ins ' +
+      fmt(i.otherHousing + i.insAnnual / 12) + ' · budget ' + fmt(r.budgetP) + '/mo (31%/43% caps) · LTV ' +
+      (r.ltv * 100).toFixed(1) + '% · est. deduction tax savings ' + fmt(r.taxSavingsMonthly) + '/mo';
+
+    var warn = document.getElementById('warn');
+    var msgs = [];
+    if (r.capHit) msgs.push('Loan limit cap reached for this loan type — the ceiling won\'t rise with more income here.');
+    if (r.fhaMipForLife) msgs.push('FHA at >90% LTV: MIP lasts for the life of the loan — the only exit is refinancing to conventional.');
+    if (i.type !== 'fha' && r.ltv > 0.8 && r.ltv <= 0.85) msgs.push('You\'re close to 20% down: a bit more down payment kills the PMI line entirely.');
+    warn.style.display = msgs.length ? 'block' : 'none';
+    warn.textContent = msgs.join(' ');
+  }
+
+  ['income', 'debts', 'down', 'rate', 'term', 'type', 'tax', 'ins', 'hoa', 'closing', 'pmi', 'trate'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+  calc();
+  </script>
+</body>
+</html>

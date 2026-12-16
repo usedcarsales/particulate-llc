@@ -1,0 +1,36 @@
+{%- comment -%}
+  Shared hub footer (consulting pages in Phase 1).
+  Page-specific legal disclaimers from the original footer are kept via page.footer_notes.
+  The Amazon Associates disclosure is only shown when site.amazon_associates_links is true
+  (no tagged links exist yet). No prices, no personal or founder references.
+{%- endcomment -%}
+<style>
+  footer.hub-footer{all:revert;box-sizing:border-box;display:block;margin:3rem 0 0;padding:2rem 1.5rem;background:#0a0a2e;border-top:1px solid #23235a;color:#a0c4ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.85rem;line-height:1.6;text-align:center}
+  footer.hub-footer *{box-sizing:border-box}
+  footer.hub-footer p,footer.hub-footer div{margin:.4rem 0;color:inherit}
+  footer.hub-footer a{color:#a0c4ff;text-decoration:none}
+  footer.hub-footer a:hover,footer.hub-footer a:focus{color:#fff;text-decoration:underline}
+  footer.hub-footer .hub-footer__links{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1.1rem}
+  footer.hub-footer .hub-footer__note{max-width:760px;margin:.6rem auto 0;font-size:.75rem;opacity:.9}
+  footer.hub-footer .hub-footer__note p,footer.hub-footer .hub-footer__note div{margin:.3rem 0;font-size:inherit;color:inherit}
+</style>
+<footer class="hub-footer">
+  <div class="hub-footer__links">
+    {%- for item in site.data.navigation.footer %}
+    <a href="{{ item.url }}"{% if item.external %} rel="noopener"{% endif %}>{{ item.label }}</a>
+    {%- endfor %}
+  </div>
+  <nav class="hub-footer__links hub-footer__consulting" aria-label="Consulting services">
+    {%- for item in site.data.navigation.consulting_links %}
+    <a href="{{ item.url }}">{{ item.label }}</a>
+    {%- endfor %}
+  </nav>
+  {%- if page.footer_notes %}
+  <div class="hub-footer__notes">
+{% include {{ page.footer_notes }} %}  </div>
+  {%- endif %}
+  {%- if site.amazon_associates_links %}
+  <p class="hub-footer__disclosure">As an Amazon Associate, Particulate LLC earns from qualifying purchases.</p>
+  {%- endif %}
+  <p class="hub-footer__copy">&copy; {{ site.time | date: "%Y" }} Particulate LLC &middot; New Jersey</p>
+</footer>

@@ -1,0 +1,165 @@
+
+  </div>
+
+  <script>
+  // ===== Claim Clock engine port — vanilla JS, 2026 figures =====
+  var ET_LOWER_2026 = 24480;
+  var ET_HIGHER_2026 = 65160;
+  var TAX_BASE = { single: 25000, mfj: 32000 };
+  var TAX_UPPER = { single: 34000, mfj: 44000 };
+  function num(v) { var f = parseFloat(v); return isNaN(f) ? 0 : f; }
+  function usd(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+  function fraYears(birthYear) {
+    var y = Math.round(num(birthYear));
+    if (y <= 1954) return 66;
+    if (y === 1955) return 66 + 2 / 12;
+    if (y === 1956) return 66 + 4 / 12;
+    if (y === 1957) return 66 + 6 / 12;
+    if (y === 1958) return 66 + 8 / 12;
+    if (y === 1959) return 66 + 10 / 12;
+    return 67;
+  }
+  function benefitAt(claimAgeYears, pia, fraY) {
+    var claimMonths = Math.round(claimAgeYears * 12);
+    var fraMonths = Math.round(fraY * 12);
+    var piaM = Math.max(0, num(pia));
+    var factor = 1;
+    if (claimMonths < fraMonths) {
+      var early = fraMonths - claimMonths;
+      var first = Math.min(early, 36);
+      var rest = Math.max(0, early - 36);
+      factor = 1 - (first * 5) / 900 - (rest * 5) / 1200;
+    } else {
+      var delayed = Math.min(claimMonths - fraMonths, (70 - fraY) * 12);
+      factor = 1 + delayed * (2 / 3) / 100;
+    }
+    return { monthly: piaM * factor, factor: factor };
+  }
+  function cumulative(claimAgeYears, monthly, endAgeYears, r) {
+    var startM = Math.round(claimAgeYears * 12);
+    var endM = Math.round(endAgeYears * 12);
+    var cum = 0, wealth = 0;
+    var mr = num(r) / 100 / 12;
+    for (var m = startM; m < endM; m++) {
+      cum += monthly;
+      wealth += monthly * Math.pow(1 + mr, endM - m);
+    }
+    return { cum: cum, wealth: wealth };
+  }
+  function breakEvenVs62(claimAgeYears, pia, fraY) {
+    var bx = benefitAt(claimAgeYears, pia, fraY);
+    var b62 = benefitAt(62, pia, fraY);
+    if (claimAgeYears <= 62 || bx.monthly <= b62.monthly) return null;
+    var startX = Math.round(claimAgeYears * 12);
+    var sumX = 0, sum62 = 0;
+    for (var m = 62 * 12; m < 62 * 12 + 50 * 12; m++) {
+      if (m >= startX) sumX += bx.monthly;
+      sum62 += b62.monthly;
+      if (m >= startX && sumX >= sum62) return m / 12;
+    }
+    return null;
+  }
+
+  function calc() {
+    var birthYear = num(document.getElementById('birthYear').value);
+    var pia = num(document.getElementById('pia').value);
+    var claim = Math.min(70, Math.max(62, num(document.getElementById('claimAge').value)));
+    var work = Math.max(0, num(document.getElementById('workIncome').value));
+    var married = document.getElementById('filing').value === 'mfj';
+    var otherInc = Math.max(0, num(document.getElementById('otherIncome').value));
+    var ret = num(document.getElementById('returnPct').value);
+
+    document.getElementById('claimAgeVal').textContent = claim;
+
+    var fraY = fraYears(birthYear);
+    var bx = benefitAt(claim, pia, fraY);
+    var b62 = benefitAt(62, pia, fraY);
+    var annual = bx.monthly * 12;
+
+    // Earnings test (2026)
+    var etWithheld = 0, etNote = '';
+    if (claim < fraY - 0.001 && work > ET_LOWER_2026 && pia > 0) {
+      var rawW = (work - ET_LOWER_2026) / 2;
+      etWithheld = Math.min(rawW, annual);
+      etNote = 'earnings test: ' + usd(etWithheld) + ' withheld this yr (recalculated at FRA)';
+    } else if (Math.abs(claim - fraY) < 0.75 && claim < fraY && work > ET_HIGHER_2026 && pia > 0) {
+      var rawW2 = (work - ET_HIGHER_2026) / 3;
+      etWithheld = Math.min(rawW2, annual * 0.75);
+      etNote = 'FRA-year earnings test: ' + usd(etWithheld) + ' withheld';
+    } else {
+      etNote = 'no withholding (past FRA or under the $24,480 limit)';
+    }
+
+    // Tax torpedo
+    var base = married ? TAX_BASE.mfj : TAX_BASE.single;
+    var upper = married ? TAX_UPPER.mfj : TAX_UPPER.single;
+    var provisional = otherInc + 0.5 * annual;
+    var pct = 0;
+    if (provisional > upper) pct = 85; else if (provisional > base) pct = 50;
+
+    // Break-even + wealth
+    var be = breakEvenVs62(claim, pia, fraY);
+    var wX = cumulative(claim, bx.monthly, 85, ret);
+    var w62 = cumulative(62, b62.monthly, 85, ret);
+    var c80 = cumulative(claim, bx.monthly, 80, 0);
+    var c85 = cumulative(claim, bx.monthly, 85, 0);
+    var c80_62 = cumulative(62, b62.monthly, 80, 0).cum;
+    var c85_62 = cumulative(62, b62.monthly, 85, 0).cum;
+
+    document.getElementById('v-monthly').textContent = usd(bx.monthly);
+    document.getElementById('v-factor').textContent = (bx.factor * 100).toFixed(1) + '% of your ' + usd(pia) + ' PIA';
+    document.getElementById('v-fra').textContent = fraY % 1 === 0 ? String(fraY) : (Math.floor(fraY) + ' yr ' + Math.round((fraY % 1) * 12) + ' mo');
+    document.getElementById('v-fraSub').textContent = 'born ' + birthYear;
+    document.getElementById('v-be').textContent = be ? be.toFixed(1) : '—';
+    document.getElementById('v-beSub').textContent = claim === 62 ? 'this IS age 62' : (be ? 'claim at 62 wins before ' + be.toFixed(1) : '');
+    document.getElementById('v-wealth').textContent = usd(wX.wealth);
+    document.getElementById('v-wealthSub').textContent = wX.wealth >= w62.wealth ? 'vs ' + usd(w62.wealth) + ' claiming at 62' : 'vs ' + usd(w62.wealth) + ' at 62 (62 invested wins)';
+    document.getElementById('v-annual').textContent = usd(annual);
+    document.getElementById('v-et').textContent = etNote;
+    document.getElementById('v-prov').textContent = usd(provisional);
+    document.getElementById('v-tax').textContent = pct === 0 ? '0% of SS taxable (under ' + usd(base) + ')' : pct + '% of SS taxable (' + usd(annual * pct / 100) + '/yr)';
+    document.getElementById('v-cum80').textContent = usd(c80.cum);
+    document.getElementById('v-cum80Sub').textContent = '62-claim: ' + usd(c80_62) + (c80.cum >= c80_62 ? ' (early ahead)' : ' (delay ahead)');
+    document.getElementById('v-cum85').textContent = usd(c85.cum);
+    document.getElementById('v-cum85Sub').textContent = '62-claim: ' + usd(c85_62) + (c85.cum >= c85_62 ? ' (delay ahead)' : ' (early ahead)');
+
+    // ages table
+    var tbody = document.getElementById('ages');
+    tbody.innerHTML = '';
+    for (var a = 62; a <= 70; a++) {
+      var b = benefitAt(a, pia, fraY);
+      var abe = a === 62 ? null : breakEvenVs62(a, pia, fraY);
+      var w = cumulative(a, b.monthly, 85, ret);
+      var cum80 = cumulative(a, b.monthly, 80, 0).cum;
+      var tr = document.createElement('tr');
+      if (a === claim) tr.style.background = 'rgba(16,185,129,0.12)';
+      var fraNote = Math.abs(a - fraY) < 0.51 ? ' (FRA)' : '';
+      tr.innerHTML = '<td>' + a + fraNote + (a === claim ? ' ●' : '') + '</td><td>' + usd(b.monthly) +
+        '</td><td>' + (b.factor * 100).toFixed(1) + '%</td><td>' + usd(cum80) +
+        '</td><td>' + usd(w.wealth) + '</td><td>' + (abe ? abe.toFixed(1) : '—') + '</td>';
+      tbody.appendChild(tr);
+    }
+
+    document.getElementById('breakdown').textContent =
+      'Claim ' + claim + ': ' + usd(bx.monthly) + '/mo · collected by 85: ' + usd(c85.cum) +
+      ' · wealth at 85 @ ' + ret + '% real: ' + usd(wX.wealth) + ' vs ' + usd(w62.wealth) + ' (62) · provisional ' +
+      usd(provisional) + ' vs ' + usd(base) + '/' + usd(upper) + ' bands';
+
+    var warn = document.getElementById('warn');
+    var msgs = [];
+    if (claim < fraY - 0.001 && work > ET_LOWER_2026 && pia > 0) msgs.push('Earnings test active: ' + usd(etWithheld) + ' of benefits withheld at ' + usd(work) + ' income. Withheld benefits are recalculated at FRA — not lost, but claiming early while working often loses twice.');
+    if (claim === 62 && fraY === 67) msgs.push('Claiming at 62 with FRA 67 locks in the full 30% reduction — the largest haircut in the schedule.');
+    if (pct === 85) msgs.push('85% of benefits taxable at this income level — extra SS is taxed at your full marginal rate either way.');
+    warn.style.display = msgs.length ? 'block' : 'none';
+    warn.textContent = msgs.join(' ');
+  }
+
+  ['birthYear', 'pia', 'claimAge', 'workIncome', 'filing', 'otherIncome', 'returnPct'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+  calc();
+  </script>
+</body>
+</html>

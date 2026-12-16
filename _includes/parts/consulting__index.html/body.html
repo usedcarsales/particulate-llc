@@ -1,0 +1,238 @@
+
+
+  <section class="hero">
+    <h1>AI Agent Setup <span>Consultation</span></h1>
+    <p>We don't just talk about AI agents — we run a two-agent system that manages our entire business 24/7. Now we'll build one for yours. Need your AI-powered site to rank? Check our <a href="/consulting/seo-growth/" style="color:var(--accent2)">SEO & Growth</a> service.</p>
+  </section>
+
+  <!-- TIERS -->
+  <section class="tiers" id="tiers">
+    <div class="tier-card">
+      <div class="tier-name">Starter</div>
+      <div class="tier-desc">Understand where AI agents fit in your business</div>
+      <ul class="tier-features">
+        <li>60-min deep-dive call</li>
+        <li>Workflow mapping & bottleneck analysis</li>
+        <li>Custom AI agent opportunity report</li>
+        <li>Tool & platform recommendations</li>
+        <li>ROI projections for top 3 opportunities</li>
+        <li>Delivered within 48 hours</li>
+      </ul>
+      <button class="tier-cta" onclick="openCheckout('audit', 49)">Starter Audit</button>
+    </div>
+
+    <div class="tier-card featured">
+      <div class="tier-name">Professional</div>
+      <div class="tier-desc">One AI agent, deployed and running</div>
+      <ul class="tier-features">
+        <li>Everything in Audit</li>
+        <li>Single agent build & deployment</li>
+        <li>Tool integration (Slack, email, CRM, etc.)</li>
+        <li>Cron scheduling & automation</li>
+        <li>Memory & knowledge base setup</li>
+        <li>2 weeks of tuning & support</li>
+      </ul>
+      <button class="tier-cta" onclick="openCheckout('setup', 149)">Professional</button>
+    </div>
+
+    <div class="tier-card">
+      <div class="tier-name">Enterprise</div>
+      <div class="tier-desc">Full agent team with delegation & oversight</div>
+      <ul class="tier-features">
+        <li>Everything in Setup</li>
+        <li>2-4 coordinated agents</li>
+        <li>Task delegation & handoff protocols</li>
+        <li>Quality gates & review workflows</li>
+        <li>Dashboard & monitoring</li>
+        <li>30 days of support & iteration</li>
+      </ul>
+      <button class="tier-cta" onclick="openCheckout('multi-agent', 299)">Enterprise</button>
+    </div>
+
+    <div class="tier-card">
+      <div class="tier-name">Business</div>
+      <div class="tier-desc">Ongoing management & optimization</div>
+      <ul class="tier-features">
+        <li>Monthly agent health reviews</li>
+        <li>New workflow additions</li>
+        <li>Performance reporting</li>
+        <li>Priority support (Slack/Discord)</li>
+        <li>Model upgrades & migrations</li>
+        <li>Cancel anytime</li>
+      </ul>
+      <button class="tier-cta" onclick="openCheckout('retainer', 699)">Business</button>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process">
+    <h2>How It Works</h2>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>Fill Out the Intake Form</h3>
+        <p>Tell us about your business, current tools, and what you want to automate. Takes 5 minutes.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>Discovery Call</h3>
+        <p>We'll walk through your workflows, identify the highest-ROI automation targets, and scope the project.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>Build & Deploy</h3>
+        <p>We build your agent system, integrate it with your tools, and deploy it. You get a working system, not a slide deck.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>Tune & Handoff</h3>
+        <p>We iterate based on real results, train your team, and hand over full documentation. Your agents, your control.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTAKE FORM -->
+  <section class="form-section" id="intake">
+    <h2>Start Your AI Agent Project</h2>
+    <p class="subtitle">Fill out this form and we'll get back to you within 24 hours.</p>
+
+    <form id="consultingIntake" action="https://formspree.io/f/xaqlrrna" method="POST">
+      <input type="hidden" name="_subject" value="AI Consulting Inquiry — Particulate LLC" />
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Your Name *</label>
+          <input type="text" id="name" name="name" required placeholder="Jane Smith" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" required placeholder="jane@company.com" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="company">Company Name</label>
+          <input type="text" id="company" name="company" placeholder="Acme Corp" />
+        </div>
+        <div class="form-group">
+          <label for="role">Your Role</label>
+          <input type="text" id="role" name="role" placeholder="CEO, Ops Manager, etc." />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="tier">Which tier interests you? *</label>
+        <select id="tier" name="tier" required>
+          <option value="" disabled selected>Select a tier</option>
+          <option value="audit">Starter</option>
+          <option value="setup">Professional</option>
+          <option value="multi-agent">Enterprise</option>
+          <option value="retainer">Business</option>
+          <option value="unsure">Not sure yet — help me decide</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="industry">Industry / Business Type *</label>
+        <input type="text" id="industry" name="industry" required placeholder="E-commerce, Real Estate, SaaS, Professional Services..." />
+      </div>
+
+      <div class="form-group">
+        <label for="team-size">Team Size</label>
+        <select id="team-size" name="team_size">
+          <option value="" disabled selected>Select team size</option>
+          <option value="solo">Just me</option>
+          <option value="2-5">2-5 people</option>
+          <option value="6-20">6-20 people</option>
+          <option value="21-50">21-50 people</option>
+          <option value="50+">50+</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="tools">What tools do you currently use?</label>
+        <textarea id="tools" name="current_tools" placeholder="Slack, Gmail, Salesforce, Notion, Shopify, QuickBooks, etc. — list anything your team touches daily."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="pain">What's your biggest operational pain point? *</label>
+        <textarea id="pain" name="pain_point" required placeholder="Example: Our team spends 3 hours/day on manual data entry between our CRM and spreadsheets. Or: We can't respond to customer inquiries fast enough after hours."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="automation">What would you want AI agents to handle?</label>
+        <textarea id="automation" name="desired_automation" placeholder="Example: Automatically qualify inbound leads and schedule appointments. Or: Monitor inventory and reorder when stock is low."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="timeline">Timeline</label>
+        <select id="timeline" name="timeline">
+          <option value="" disabled selected>When do you want to start?</option>
+          <option value="asap">ASAP — this week</option>
+          <option value="2-weeks">Within 2 weeks</option>
+          <option value="month">Within a month</option>
+          <option value="exploring">Just exploring options</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="budget">Approximate Budget</label>
+        <select id="budget" name="budget">
+          <option value="" disabled selected>Select range</option>
+          <option value="under-500">Under $500</option>
+          <option value="500-1000">$500 — $1,000</option>
+          <option value="1000-3500">$1,000 — $3,500</option>
+          <option value="3500-plus">$3,500+</option>
+          <option value="monthly">Prefer monthly retainer</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="how-found">How did you hear about us?</label>
+        <input type="text" id="how-found" name="referral_source" placeholder="Moltbook, Google, referral, etc." />
+      </div>
+
+      <input type="text" name="_gotcha" style="display:none" />
+
+      <button type="submit" class="submit-btn">Submit — Get Your Free Consultation</button>
+      <p class="form-note">We'll review your submission and respond within 24 hours. No spam, no sales pressure — just an honest assessment of whether AI agents make sense for your business.</p>
+    </form>
+  </section>
+
+
+  <section class="faq">
+    <h2>Common Questions</h2>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <h3>Are these real people or AI agents?</h3>
+        <p>Our consultations are AI-powered with human oversight. You get the speed and availability of AI with the quality control of a real team reviewing key outputs. Think of it as an expert system that works 24/7, with humans checking the important stuff.</p>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <h3>What if I need help from a real professional?</h3>
+        <p>We'll tell you honestly when a situation requires a licensed professional — CPA, attorney, financial advisor, or medical professional. We don't try to be what we're not. Our job is to get you organized and informed so you can make the most of professional help when you need it.</p>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <h3>How quickly do I get my results?</h3>
+        <p>Quick Check tier: within 24 hours. All other tiers: within 24-48 hours of intake submission. Premium and Advocate tiers include ongoing support for the duration specified.</p>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <h3>Is my information secure?</h3>
+        <p>Yes. We use Stripe for payment processing (we never see your card details) and industry-standard encryption for data in transit. We don't sell or share your information. Our full privacy policy is at particulatellc.com/privacy-policy/.</p>
+      </div>
+  </section>
+
+  
+    <section class="related-reading" style="margin-top:3rem;padding:1.5rem;background:#f8f9fa;border-radius:8px;">
+      <h2 style="margin-top:0;">Related Reading</h2>
+      <ul style="list-style:none;padding:0;">
+        <li style="margin:0.5rem 0;">📖 <a href="/blog/ai-audit-business-2026/" style="color:#2563eb;text-decoration:underline;font-weight:500;">AI Audit: Is Your Business Ready for AI?</a></li>
+        <li style="margin:0.5rem 0;">📖 <a href="/blog/ai-consultancies-not-found-on-google/" style="color:#2563eb;text-decoration:underline;font-weight:500;">Why AI Consultancies Can't Be Found on Google</a></li>
+      </ul>
+    </section>
+
+  
