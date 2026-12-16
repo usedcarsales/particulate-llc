@@ -1,0 +1,122 @@
+
+<div class="container">
+  <span class="tag">Estate &amp; Probate</span>
+  <h1>NJ Inheritance Tax Calculator 2026: Who Actually Owes (and Who Doesn't)</h1>
+  <p class="meta">October 20, 2026 · Particulate LLC · 9-minute read</p>
+
+  <p>Ask most people about death taxes in New Jersey and you'll hear that NJ is "the worst state to die in." That nickname was earned decades ago — and half of it is now <strong>obsolete</strong>. Here's the 2026 reality, straight from the New Jersey Division of Taxation:</p>
+  <ul>
+    <li><strong>Estate tax: $0.</strong> No New Jersey estate tax is imposed on the estates of residents dying on or after <strong>January 1, 2018</strong>. If your aunt's neighbor told you the state takes a cut of the whole estate, that neighbor's information is at least eight years old.</li>
+    <li><strong>Inheritance tax: alive and well.</strong> What NJ kept is a tax on the <em>beneficiary</em>, not the estate. Whether you owe depends entirely on your relationship to the person who died. Spouse, kids, grandkids, parents, grandparents: <strong>$0</strong>. Sibling: <strong>11–16%</strong> on amounts above $25,000. Niece, nephew, friend, partner: <strong>15–16%</strong> from the first $700,000 and 16% above.</li>
+  </ul>
+  <div class="highlight"><strong>The confusion is expensive.</strong> Families routinely assume one of two wrong things: "NJ taxes everything" (false — most beneficiaries pay nothing) or "NJ abolished its death tax" (false — it only abolished the estate half). Enter what you're receiving and your relationship below to see which side of the line you're on.</div>
+
+  <div class="tool" id="calc">
+    <h3>2026 New Jersey Inheritance Tax Calculator</h3>
+    <div class="row">
+      <div>
+        <label for="rel">Your relationship to the person who died</label>
+        <select id="rel">
+          <option value="A">Class A — Spouse, child, grandchild, parent, grandparent (exempt)</option>
+          <option value="C">Class C — Sibling, daughter-/son-in-law</option>
+          <option value="D">Class D — Niece, nephew, friend, partner, everyone else</option>
+          <option value="E">Class E — Charity, religious or government entity (exempt)</option>
+        </select>
+      </div>
+      <div>
+        <label for="amt">Amount you're receiving ($)</label>
+        <input type="number" id="amt" min="0" step="1000" inputmode="numeric" placeholder="e.g. 250000" />
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" type="button" onclick="recalc()">Calculate my inheritance tax</button>
+      <button class="btn btn-secondary" type="button" onclick="resetTool()">Reset</button>
+    </div>
+    <div class="result" id="result" style="display:none;"></div>
+    <p class="fineprint">Rate tables from the NJ Division of Taxation (nj.gov/treasury/taxation). Educational estimate for New Jersey resident decedents — not legal, tax, or accounting advice. Nonresident estates and gifts within 3 years of death follow special rules; see a professional.</p>
+  </div>
+
+  <h2>Estate tax vs inheritance tax: the two-minute primer</h2>
+  <p>The two taxes sound interchangeable and are almost opposites:</p>
+  <table>
+    <tr><th></th><th>Estate tax</th><th>Inheritance tax</th></tr>
+    <tr><td>Who pays</td><td>The estate (before distribution)</td><td>Each beneficiary (after receiving)</td></tr>
+    <tr><td>What it's based on</td><td>Total estate size</td><td>Amount each person receives + relationship</td></tr>
+    <tr><td>New Jersey in 2026</td><td><strong>$0 — repealed for deaths on/after 1/1/2018</strong></td><td><strong>Still due — unless you're Class A or E</strong></td></tr>
+    <tr><td>Federal</td><td>Applies only above the $15M per-person exemption (2026, set by the One Big Beautiful Bill Act of 2025 — no sunset)</td><td>None — the federal government has no inheritance tax</td></tr>
+  </table>
+  <p>So when a website or assistant tells you "New Jersey's estate tax exemption is $675,000" or warns about a <em>sunset</em> cutting the federal exemption back to ~$5 million at the end of 2025 — that content predates the two biggest changes in this area: NJ's 2018 estate tax repeal, and the 2025 federal law that permanently set the exemption at <strong>$15 million per person ($30M per couple)</strong>. The sunset everyone feared for eight years did not happen.</p>
+  <p>For almost every New Jersey family, the federal estate tax is now irrelevant — $15M is far above the typical estate. The tax that actually bites is the <strong>state inheritance tax</strong>, and it can bite on small estates, because it has <em>no minimum estate size</em>. A $150,000 bank account left entirely to a nephew owes roughly $22,500.</p>
+
+  <h2>The four beneficiary classes (official rates)</h2>
+  <p>New Jersey sorts every beneficiary into a class, and the class — not the estate — sets the bill. From the Division of Taxation's rate schedule:</p>
+  <table>
+    <tr><th>Class</th><th>Who's in it</th><th>Tax</th></tr>
+    <tr><td><strong>A</strong></td><td>Spouse, domestic partner (as defined), children, grandchildren, great-grandchildren, stepchildren, parents, grandparents</td><td><strong>Fully exempt — $0</strong></td></tr>
+    <tr><td><strong>C</strong></td><td>Brothers, sisters, daughters-in-law, sons-in-law</td><td>First $25,000 exempt; then 11% → 13% → 14% → 16% (progressive, see below)</td></tr>
+    <tr><td><strong>D</strong></td><td>Nieces, nephews, aunts, uncles, cousins, friends, unmarried partners — everyone else</td><td>15% on the first $700,000; 16% above</td></tr>
+    <tr><td><strong>E</strong></td><td>Charities, religious organizations, educational/medical institutions, government entities</td><td><strong>Fully exempt — $0</strong></td></tr>
+  </table>
+
+  <h3>Class C brackets in full</h3>
+  <table>
+    <tr><th>Amount received</th><th>Rate on this slice</th></tr>
+    <tr><td>First $25,000</td><td>0%</td></tr>
+    <tr><td>Next $1,075,000 (to $1.1M)</td><td>11%</td></tr>
+    <tr><td>Next $300,000 (to $1.4M)</td><td>13%</td></tr>
+    <tr><td>Next $300,000 (to $1.7M)</td><td>14%</td></tr>
+    <tr><td>Over $1,700,000</td><td>16%</td></tr>
+  </table>
+
+  <h3>Class D brackets in full</h3>
+  <table>
+    <tr><th>Amount received</th><th>Rate on this slice</th></tr>
+    <tr><td>First $700,000</td><td>15%</td></tr>
+    <tr><td>Over $700,000</td><td>16%</td></tr>
+  </table>
+  <p>Two traps hide in the class definitions:</p>
+  <ul>
+    <li><strong>The "sibling vs everyone else" cliff:</strong> a brother pays 11% above $25K; a nephew pays 15% from dollar one of the first $700K. Same family, same asset, materially different tax — pure relationship classification.</li>
+    <li><strong>Marriage changes the class, not just the exemption:</strong> a long-term unmarried partner is Class D (15–16%) while a spouse is Class A ($0). A daughter-in-law is Class C; if the marriage ends, she drops to Class D.</li>
+  </ul>
+
+  <h2>Why the tax bill arrives with an 8-month clock</h2>
+  <p>The inheritance tax return (<strong>Form IT-R</strong> for New Jersey residents) and payment are due <strong>within 8 months of the date of death</strong>. But the deadline families actually feel is enforced by the banks: financial institutions and county recording offices won't release or transfer most assets without a <strong>waiver</strong> from the Division of Taxation (or Form L-8, the self-executing waiver available when all beneficiaries are Class A). In practice:</p>
+  <ul>
+    <li><strong>All Class A + spouse:</strong> Form L-8 can release bank accounts quickly — no tax due, minimal wait.</li>
+    <li><strong>Any Class C or D beneficiary:</strong> the estate must file the return, pay the tax, and wait for the Division to issue waivers before frozen accounts and real estate transfers clear. Real money, sitting behind paperwork, for months.</li>
+    <li><strong>Real estate:</strong> Form L-9 handles the waiver for the primary residence when it passes to a Class A beneficiary (typically the surviving spouse).</li>
+  </ul>
+  <p>For a step-by-step walkthrough of everything that happens in the first weeks after a death — death certificates, probate, the county surrogate, freezing and unfreezing accounts — see our <a href="/blog/what-to-do-when-someone-dies-nj/">New Jersey checklist for when someone dies</a>.</p>
+
+  <h2>What actually counts as "received"</h2>
+  <p>The tax base isn't just the bank account. NJ looks broadly at transfers at death, including:</p>
+  <ul>
+    <li><strong>Jointly held assets:</strong> the decedent's share of joint accounts with a Class C/D co-owner is generally taxable (joint accounts with a spouse are Class A).</li>
+    <li><strong>Gifts made within 3 years of death:</strong> NJ presumes certain transfers "in contemplation of death" are taxable — one of the few places gifting doesn't cleanly escape.</li>
+    <li><strong>TOD/POD designations and trusts:</strong> a payable-on-death account naming a nephew is a Class D transfer even though it never passes through probate. The inheritance tax follows the beneficiary, not the probate process.</li>
+  </ul>
+  <p>That last point is why this tax sneaks up on families: avoiding probate (with TOD designations, trusts, or joint titling) avoids the <em>probate process</em>, not the <em>inheritance tax</em>. A fully "probate-free" estate can still owe in full.</p>
+
+  <h2>Five moves that change the number</h2>
+  <ol>
+    <li><strong>Check the class before you plan, not after.</strong> The difference between "my sibling" and "my sibling's kid" as beneficiary on the same asset is 11–16% vs 15–16% with a smaller exemption — or vs 0% if a Class A child stands between them.</li>
+    <li><strong>Pay the tax early if you can.</strong> Interest runs on unpaid inheritance tax, and waivers release assets once the Division is satisfied — paying sooner unfreezes the estate sooner.</li>
+    <li><strong>File on time even if unsure.</strong> An accurate return with payment within 8 months avoids penalties and interest stacking on top of the tax itself.</li>
+    <li><strong>Charitable residuary:</strong> bequests to Class E entities are exempt — a charitable remainder gift reduces the taxable shares of Class C/D beneficiaries dollar for dollar.</li>
+    <li><strong>Get the marital steps right:</strong> assets passing outright to a surviving spouse are Class A ($0). Complex second-marriage plans that route money through trusts should be reviewed with a professional, because the class of the ultimate recipient is what the Division cares about.</li>
+  </ol>
+  <p>Executor note: inheritance tax is one of several statutory duties with its own deadlines. Our <a href="/blog/nj-executor-fee-calculator-2026/">NJ executor fee calculator</a> covers the commission side, and the <a href="/blog/nj-probate-checklist-2026/">NJ probate checklist</a> sequences the whole estate administration.</p>
+
+  <h2>The federal side in 2026 (the part that changed)</h2>
+  <p>For completeness: the federal <em>estate</em> tax exemption for deaths in 2026 is <strong>$15 million per person</strong> (indexed for inflation starting in 2027), set permanently by the One Big Beautiful Bill Act signed July 4, 2025. The annual gift exclusion for 2026 is <strong>$19,000</strong> per recipient. The widely-feared "TCJA sunset" — which would have dropped the exemption to roughly $5–7 million in 2026 — did not occur, which is why pre-2025 estate-planning content (and plenty of AI summaries trained on it) is now wrong on the numbers.</p>
+  <p>For estates under $15M per person, the practical planning question in New Jersey is no longer "how do I dodge the federal estate tax" — it's "how do my beneficiaries' classes come out, and does the 8-month clock get handled properly." That's a much smaller, much more fixable problem.</p>
+
+  <div class="cta-box">
+    <h3>An inheritance with a sibling, in-law, or friend in it?</h3>
+    <p>Class C and D beneficiaries are exactly where families misjudge the number — or discover it only when the bank account won't release. Our Estate &amp; Probate service walks the classification, the forms, the waivers, and the filing calendar with the actual account statements in front of us.</p>
+    <a class="cta-btn" href="/consulting/estate-probate/">Explore Estate &amp; Probate services →</a>
+  </div>
+
+  <p>Related reading: <a href="/blog/nj-probate-checklist-2026/">The NJ probate checklist</a> · <a href="/blog/what-to-do-when-someone-dies-nj/">What to do when someone dies in NJ</a> · <a href="/blog/nj-executor-fee-calculator-2026/">NJ executor fee calculator</a></p>
+</div>

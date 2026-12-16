@@ -1,0 +1,99 @@
+
+
+  <script type="application/ld+json">[
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Particulate LLC \u2014 AI Agent Setup Consultation",
+    "description": "Custom AI agent systems designed, built, and deployed for your business. From audit to full deployment.",
+    "url": "https://particulatellc.com/consulting/",
+    "email": "hello@particulatellc.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New Jersey",
+      "addressRegion": "NJ",
+      "addressCountry": "US"
+    },
+    "priceRange": "$49-$199",
+    "areaServed": "US",
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "Particulate LLC",
+      "url": "https://particulatellc.com"
+    },
+    "serviceType": "AI Agent Consulting"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://particulatellc.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Consulting",
+        "item": "https://particulatellc.com/consulting.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "AI Agent Setup"
+      }
+    ]
+  }
+]</script>
+
+  <script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Form submission feedback
+    const form = document.getElementById('consultingIntake');
+    form.addEventListener('submit', function(e) {
+      const btn = form.querySelector('.submit-btn');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      // Form submits normally to Formspree
+    });
+
+    const tierMap = {
+      'audit':       { name: 'Starter Audit — $49',     price: 49,   priceId: 'price_1TLxN5FCjIsAzbKcp8chnOSh' },
+      'setup':       { name: 'Professional — $149',    price: 149,  priceId: 'price_1TLxN5FCjIsAzbKcYElw34Q4' },
+      'multi-agent': { name: 'Enterprise — $299',       price: 299,  priceId: 'price_1TLxN5FCjIsAzbKc7EONPzBe' },
+      'retainer':    { name: 'Business — $699',         price: 699,  priceId: 'price_1TLxN5FCjIsAzbKcOfOoe7Wq' }
+    };
+
+    function openCheckout(tier, price) {
+      const info = tierMap[tier];
+      if (!info) return;
+      const stripe = Stripe('pk_live_51TB62iFCjIsAzbKc3N4sb0Lox13aM81B8wZ1Fy5jE2dX88xyygC0KIPxt1spwxbnrFl3Mjb1JI3ZG1pTu0BpYz2y00tthYqsmS');
+      stripe.redirectToCheckout({
+        lineItems: [{ price: info.priceId, quantity: 1 }],
+        mode: 'payment',
+        successUrl: window.location.origin + '/consulting/?success=true',
+        cancelUrl: window.location.origin + '/consulting/?canceled=true'
+      }).then(function(result) {
+        if (result.error) { alert(result.error.message); }
+      });
+    }
+  </script>
+
+    <script src="https://js.stripe.com/v3/" defer></script>
+<div id="intake-bot"></div>
+<script>
+  window.INTAKE_CONFIG = { service: 'general', autoOpenDelay: 10000 };
+</script>
+<script src="/js/intake-bot.js"></script>
+</body>
+</html>

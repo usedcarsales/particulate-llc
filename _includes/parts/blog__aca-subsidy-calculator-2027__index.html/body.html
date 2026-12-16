@@ -1,0 +1,113 @@
+
+<div class="container">
+  <span class="tag">Health Navigation</span>
+  <h1>ACA Subsidy Calculator 2027: Did You Fall Off the 400% Cliff?</h1>
+  <p class="meta">October 15, 2026 · Particulate LLC · 9-minute read</p>
+
+  <p>Open enrollment for 2027 health coverage starts <strong>November 1, 2026</strong> — and this year it arrives with the biggest change to Marketplace subsidies since 2021: <strong>the enhanced premium tax credits expired</strong>. The American Rescue Plan temporarily removed the ACA's infamous "subsidy cliff," capping premiums for every income level and letting high earners qualify for a credit. Those rules ended with 2025. For 2027 coverage, if your household income exceeds <strong>400% of the federal poverty line</strong>, your premium tax credit is <strong>zero</strong> — no matter how expensive premiums get in your area.</p>
+  <p>At the same time, the IRS published its 2027 indexing adjustments in <a href="https://www.irs.gov/pub/irs-drop/rp-26-26.pdf" rel="nofollow">Rev. Proc. 2026-26</a>: the share of income you're expected to contribute toward a benchmark Silver plan now runs from 2.15% (up from 2.10%) to <strong>10.22% (up from 9.96%)</strong>. Median proposed individual-market rate increases for 2027 are around <strong>15%</strong>, and the maximum out-of-pocket limit rises to <strong>$12,000</strong>. Translation: full-price premiums up, and more of the premium on you.</p>
+  <p>The calculator below runs the actual 2027 formula — benchmark Silver premium minus the applicable percentage of your household income — using the official Rev. Proc. 2026-26 table and the 2026 federal poverty guidelines that govern 2027 coverage.</p>
+
+  <div class="tool" id="calc">
+    <h3>2027 ACA Premium Tax Credit Calculator</h3>
+    <div class="row">
+      <div>
+        <label for="hh-size">Household size</label>
+        <select id="hh-size">
+          <option value="1">1 person</option>
+          <option value="2" selected>2 people</option>
+          <option value="3">3 people</option>
+          <option value="4">4 people</option>
+          <option value="5">5 people</option>
+          <option value="6">6 people</option>
+          <option value="7">7 people</option>
+          <option value="8">8 people</option>
+        </select>
+      </div>
+      <div>
+        <label for="income">Annual household income (MAGI, $)</label>
+        <input type="number" id="income" min="0" step="100" placeholder="e.g. 87000" />
+      </div>
+      <div>
+        <label for="premium">Monthly benchmark Silver premium ($, optional)</label>
+        <input type="number" id="premium" min="0" step="10" placeholder="e.g. 650" />
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" type="button" onclick="recalc()">Calculate my subsidy</button>
+      <button class="btn btn-secondary" type="button" onclick="resetTool()">Reset</button>
+    </div>
+    <div class="result" id="result" style="display:none;"></div>
+    <p class="fineprint">Estimates only — your actual credit depends on your rating area's benchmark premium and final MAGI. Figures use the 2026 HHS poverty guidelines ($15,960 for one person, +$5,680 each additional, 48 contiguous states &amp; DC) that govern 2027 coverage, per 26 CFR §1.36B-1(h). Alaska and Hawaii use higher guidelines. New Jersey residents: see the state subsidy section below — NJ layers its own subsidy on top.</p>
+  </div>
+
+  <h2>How the premium tax credit formula works</h2>
+  <p>Your monthly premium tax credit is:</p>
+  <div class="highlight"><strong>Benchmark Silver premium − (applicable percentage × household income) ÷ 12</strong></div>
+  <p>The "benchmark" is the second-lowest-cost Silver plan available to you in your rating area. The applicable percentage is set by the IRS table below — it's the slice of your income the law expects you to pay for that benchmark before the credit kicks in. If your expected contribution already exceeds the benchmark premium, your credit is $0 even below the cliff. If your income exceeds 400% of the poverty line, the applicable percentage column simply stops — the credit is $0 and you pay the full premium, which is why crossing the line by even a dollar is so expensive.</p>
+
+  <h2>The 2027 applicable percentage table (Rev. Proc. 2026-26)</h2>
+  <p>The IRS published these percentages in July 2026 (Internal Revenue Bulletin 2026-31). Within each band, the percentage ramps linearly from the first column to the second:</p>
+  <table>
+    <tr><th>Household income (% of FPL)</th><th>2027 initial %</th><th>2027 final %</th><th>2026 (for comparison)</th></tr>
+    <tr><td>Under 133%</td><td>2.15%</td><td>2.15%</td><td>2.10%–2.10%</td></tr>
+    <tr><td>133% – 150%</td><td>3.23%</td><td>4.30%</td><td>3.14%–4.19%</td></tr>
+    <tr><td>150% – 200%</td><td>4.30%</td><td>6.78%</td><td>4.19%–6.60%</td></tr>
+    <tr><td>200% – 250%</td><td>6.78%</td><td>8.66%</td><td>6.60%–8.44%</td></tr>
+    <tr><td>250% – 300%</td><td>8.66%</td><td>10.22%</td><td>8.44%–9.96%</td></tr>
+    <tr><td>300% – 400%</td><td>10.22%</td><td>10.22%</td><td>9.96%–9.96%</td></tr>
+    <tr><td>Over 400%</td><td colspan="3">No credit — the cliff</td></tr>
+  </table>
+  <p class="fineprint">Source: IRS Rev. Proc. 2026-26, §3.01 (applicable percentage table under §36B(b)(3)(A)(i)). Percentages rounded to the nearest 0.01% on Form 8962, per 26 CFR §1.36B-3(g).</p>
+  <p>Every band rose for 2027. The floor went from 2.10% to 2.15%, and the ceiling crossed into double digits: at 300–400% of FPL you're now expected to spend <strong>10.22% of household income</strong> on the benchmark premium before any credit. On a $90,000 income, that's an expected contribution of $9,198 a year — $234 more than under the 2026 table, before any premium increase.</p>
+
+  <h2>The 2027 subsidy cliff, in dollars</h2>
+  <p>For 2027 coverage the federal poverty line is the <strong>2026 HHS guideline</strong> — $15,960 for a household of one plus $5,680 for each additional person in the 48 contiguous states. That makes the cliff fully knowable before enrollment opens:</p>
+  <table>
+    <tr><th>Household size</th><th>100% FPL</th><th>138% FPL (NJ FamilyCare line)</th><th>150% FPL</th><th>200% FPL</th><th>300% FPL</th><th>400% FPL (the cliff)</th></tr>
+    <tr><td>1</td><td>$15,960</td><td>$22,025</td><td>$23,940</td><td>$31,920</td><td>$47,880</td><td>$63,840</td></tr>
+    <tr><td>2</td><td>$21,640</td><td>$29,863</td><td>$32,460</td><td>$43,280</td><td>$64,920</td><td>$86,560</td></tr>
+    <tr><td>3</td><td>$27,320</td><td>$37,702</td><td>$40,980</td><td>$54,640</td><td>$81,960</td><td>$109,280</td></tr>
+    <tr><td>4</td><td>$33,000</td><td>$45,540</td><td>$49,500</td><td>$66,000</td><td>$99,000</td><td>$132,000</td></tr>
+    <tr><td>5</td><td>$38,680</td><td>$53,378</td><td>$58,020</td><td>$77,360</td><td>$116,040</td><td>$154,720</td></tr>
+    <tr><td>6</td><td>$44,360</td><td>$61,217</td><td>$66,540</td><td>$88,720</td><td>$133,080</td><td>$177,440</td></tr>
+    <tr><td>7</td><td>$50,040</td><td>$69,055</td><td>$75,060</td><td>$100,080</td><td>$150,120</td><td>$200,160</td></tr>
+    <tr><td>8</td><td>$55,720</td><td>$76,934</td><td>$83,580</td><td>$111,440</td><td>$167,160</td><td>$222,880</td></tr>
+  </table>
+  <p>A single person earning $63,900 stays eligible; at $63,900 <em>plus one dollar</em> the entire credit vanishes. With benchmark Silver premiums commonly running $600–$800 a month at full price in 2027, that dollar can be worth $7,000–$9,600 a year in lost subsidy.</p>
+
+  <h2>What changed for 2027 (and what to do about it)</h2>
+  <ul>
+    <li><strong>The cliff is back.</strong> Income over 400% FPL = $0 federal credit. If you're near the line, November is when you should be planning MAGI, not filing-season April.</li>
+    <li><strong>The expected contribution rose at every band</strong> — from +0.05 points at the bottom to +0.26 points at the top. Your credit shrinks even if premiums didn't move (and they moved up: median proposed increases are around 15%, reaching 29% in some states).</li>
+    <li><strong>Repayment caps are gone.</strong> The ARPA-era limits on repaying excess advance credits expired with the enhanced subsidies. If you take advance credits based on an income estimate, then your actual MAGI lands above 400% FPL, you repay <strong>the entire credit</strong> with your return via Form 8962. Below the cliff, repayment follows the statutory sliding scale.</li>
+    <li><strong>Out-of-pocket maximums rose to $12,000</strong> (from $10,600) for a single person, so plan metal levels and HSAs deserve a fresh look — a cheap Silver after subsidy can still leave you exposed.</li>
+    <li><strong>Insurers are exiting in 20+ states.</strong> Don't rely on auto-renewal: if your carrier leaves, the exchange algorithm picks your replacement plan. Hundreds of thousands of enrollees will need to actively choose.</li>
+  </ul>
+
+  <h3>Engineering your MAGI before the cliff</h3>
+  <p>The cliff turns ordinary tax planning into subsidy planning. Contributions that reduce MAGI — traditional 401(k)/IRA/SEP contributions, HSA contributions, and the self-employed health insurance deduction — now directly protect a credit worth up to five figures. One caution for the pre-Medicare retirement crowd: a <strong>Roth conversion</strong> that nudges MAGI over the cliff line forfeits the entire year's credit, so size conversions against the 400% boundary (see our <a href="/blog/nj-retirement-planning-overlooked/">New Jersey retirement planning guide</a> and the <a href="/blog/social-security-claiming-age-calculator-2026/">Social Security claiming calculator</a> for how the pieces interact).</p>
+
+  <h2>The reconciliation trap: Form 1095-A and Form 8962</h2>
+  <p>If you take advance credits (most enrollees do — they're applied directly to the monthly premium), you reconcile at tax time. Your Marketplace sends <strong>Form 1095-A</strong>; the credit gets recomputed on <strong>Form 8962</strong> using your actual income. Estimate too low and you owe the difference — uncapped if actual income crossed 400% FPL. Estimate too high and you get the excess back as a refundable credit. Given the 15% premium hikes and the removed repayment caps, this is the year to update your income projection on the Marketplace the moment your pay changes — not when you file. And if you're already cleaning up a missed-filing or late-payment mess, our <a href="/blog/irs-late-filing-penalty-calculator-2026/">IRS late filing &amp; late payment penalty calculator</a> shows what the IRS charges while you sort it out.</p>
+
+  <h2>New Jersey: the longest enrollment window and a state subsidy on top</h2>
+  <p>Get Covered NJ runs its own exchange, and New Jersey announced that open enrollment for the 2027 plan year runs <strong>November 1, 2026 through January 31, 2027</strong> — two weeks longer than the federal window, one of the longest in the country. The state also layers its own state-funded subsidy on top of the federal credit (historically reaching households above the federal cliff), so if the calculator above shows $0 because you're over 400% FPL, <strong>don't assume you're out of options</strong> — run your numbers on GetCoveredNJ's own tool. And below 138% FPL, New Jersey's Medicaid expansion means NJ FamilyCare, not Marketplace subsidies, is usually the right door — which is why the dollar table above includes the 138% line.</p>
+
+  <h2>2027 open enrollment deadlines</h2>
+  <table>
+    <tr><th>Date</th><th>What happens</th></tr>
+    <tr><td>November 1, 2026</td><td>Open enrollment opens on HealthCare.gov and GetCoveredNJ</td></tr>
+    <tr><td>December 15, 2026</td><td>Last day on HealthCare.gov for coverage starting January 1, 2027</td></tr>
+    <tr><td>January 15, 2027</td><td>Open enrollment closes on HealthCare.gov</td></tr>
+    <tr><td>January 31, 2027</td><td>Open enrollment closes on GetCoveredNJ (New Jersey's extended window)</td></tr>
+  </table>
+
+  <div class="cta-box">
+    <h3>Need help choosing a 2027 plan or fixing a MAGI problem?</h3>
+    <p>Particulate LLC's Health Navigation service helps you compare plans against your actual healthcare usage, model your MAGI against the subsidy cliff, and avoid the advance-credit repayment trap. A Basic Roadmap is $9; a Premium guided plan is $79.</p>
+    <a class="cta-btn" href="/consulting/health-nav/">Explore Health Navigation →</a>
+  </div>
+
+  <p>Related reading: <a href="/blog/urgent-care-vs-er-overpaying/">How to navigate urgent care vs the ER without overpaying</a> · <a href="/blog/irs-late-filing-penalty-calculator-2026/">IRS penalty calculator</a></p>
+</div>

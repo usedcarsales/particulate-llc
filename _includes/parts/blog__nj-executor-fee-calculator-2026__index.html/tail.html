@@ -1,0 +1,75 @@
+
+
+  <script>
+    var LS_KEY = 'ppllc-exec-fee-v1';
+    function $id(id) { return document.getElementById(id); }
+    function parseNum(s) {
+      var n = parseFloat(String(s).replace(/[^0-9.]/g, ''));
+      return (isNaN(n) || n < 0) ? 0 : n;
+    }
+    function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+    function corr(v) {
+      if (v <= 0) return 0;
+      var t1 = Math.min(v, 200000);
+      var t2 = Math.min(Math.max(0, v - 200000), 800000);
+      var t3 = Math.max(0, v - 1000000);
+      return t1 * 0.05 + t2 * 0.035 + t3 * 0.02;
+    }
+    function calc() {
+      var corpus = parseNum($id('inp-corpus').value);
+      var income = parseNum($id('inp-income').value);
+      var n = Math.round(parseNum($id('inp-coexec').value)) || 1;
+      if (n < 1) n = 1; if (n > 10) n = 10;
+      var base = corr(corpus);
+      var extra = n > 1 ? corpus * 0.01 * (n - 1) : 0;
+      var incomeC = income * 0.06;
+      var total = base + extra + incomeC;
+      var each = total / n;
+      var eff = corpus > 0 ? (total / corpus) * 100 : null;
+      return { corpus: corpus, income: income, n: n, base: base, extra: extra, incomeC: incomeC, total: total, each: each, eff: eff };
+    }
+    function render() {
+      var r = calc();
+      $id('out-total').textContent = fmt(r.total);
+      $id('out-eff').textContent = r.eff !== null ? (Math.round(r.eff * 100) / 100) + '% of corpus (all-in)' : '\u2014';
+      $id('out-corpus').textContent = fmt(r.base);
+      $id('out-income').textContent = fmt(r.incomeC);
+      $id('out-extra').textContent = fmt(r.extra);
+      $id('out-each').textContent = fmt(r.each);
+      if (r.n > 1) {
+        $id('warn-coexec').style.display = 'block';
+        $id('warn-coexec').textContent = r.n + ' executors add ' + fmt(r.extra) + ' to the estate\u2019s cost (1% of corpus per extra executor). Confirm the work genuinely needs the hands \u2014 beneficiaries pay this.';
+        $id('coexec-note').textContent = 'Even split shown. Statute caps each co-executor at their sole-executor rate and nudges shares \u2014 expect small deviations from even.';
+      } else {
+        $id('warn-coexec').style.display = 'none';
+        $id('coexec-note').textContent = 'A sole executor earns the full statutory commission.';
+      }
+      if (r.corpus > 0) {
+        var netAfter = r.corpus - r.total;
+        $id('benef-line').textContent = 'A $' + Math.round(r.corpus).toLocaleString('en-US') + ' probate estate minus the ' + fmt(r.total) + ' commission leaves $' + Math.round(netAfter).toLocaleString('en-US') + ' \u2014 $' + Math.round(netAfter / 2).toLocaleString('en-US') + ' each to two beneficiaries (before debts, expenses, and taxes).';
+      } else {
+        $id('benef-line').textContent = 'Enter an estate value to see the after-commission split.';
+      }
+      try { localStorage.setItem(LS_KEY, JSON.stringify({ c: r.corpus, i: r.income, n: r.n })); } catch (e) {}
+    }
+    function resetCalc() {
+      $id('inp-corpus').value = '';
+      $id('inp-income').value = '';
+      $id('inp-coexec').value = '1';
+      try { localStorage.removeItem(LS_KEY); } catch (e) {}
+      render();
+    }
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+        if (s) {
+          if (s.c) $id('inp-corpus').value = String(s.c);
+          if (s.i) $id('inp-income').value = String(s.i);
+          if (s.n && s.n > 1) $id('inp-coexec').value = String(s.n);
+        }
+      } catch (e) {}
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+
+<script>
+var STANDARD_B = 202.90;
+// CMS 2026 brackets. Top-tier thresholds are INCLUSIVE (\u2265 $500k single, \u2265 $750k joint, \u2265 $391k MFS),
+// so the second-to-last bracket's logical max is one dollar below the threshold edge.
+var BRACKETS = {
+  single: [
+    { max: 109000, b: 0, d: 0, edge: 109000 },
+    { max: 137000, b: 81.20, d: 14.50, edge: 137000 },
+    { max: 171000, b: 202.90, d: 37.50, edge: 171000 },
+    { max: 205000, b: 324.60, d: 60.40, edge: 205000 },
+    { max: 499999, b: 446.30, d: 83.30, edge: 500000 },
+    { max: Infinity, b: 487.00, d: 91.00, edge: Infinity }
+  ],
+  joint: [
+    { max: 218000, b: 0, d: 0, edge: 218000 },
+    { max: 274000, b: 81.20, d: 14.50, edge: 274000 },
+    { max: 342000, b: 202.90, d: 37.50, edge: 342000 },
+    { max: 410000, b: 324.60, d: 60.40, edge: 410000 },
+    { max: 749999, b: 446.30, d: 83.30, edge: 750000 },
+    { max: Infinity, b: 487.00, d: 91.00, edge: Infinity }
+  ],
+  mfs: [
+    { max: 109000, b: 0, d: 0, edge: 109000 },
+    { max: 390999, b: 446.30, d: 83.30, edge: 391000 },
+    { max: Infinity, b: 487.00, d: 91.00, edge: Infinity }
+  ]
+};
+function fmt(n) {
+  if (n === Infinity) return '$∞';
+  return '$' + Math.round(n).toLocaleString('en-US');
+}
+function calc(status, magi) {
+  magi = Math.max(0, Number(magi) || 0);
+  var brackets = BRACKETS[status];
+  var tier = brackets.length;
+  for (var i = 0; i < brackets.length; i++) {
+    if (magi <= brackets[i].max) { tier = i + 1; break; }
+  }
+  var cur = brackets[tier - 1];
+  var nextMax = cur.edge;
+  var prevMax = tier > 1 ? brackets[tier - 2].edge : 0;
+  var res = {
+    status: status, magi: magi, tier: tier,
+    bSurcharge: cur.b, dSurcharge: cur.d,
+    bTotal: STANDARD_B + cur.b,
+    combinedMonthly: cur.b + cur.d,
+    combinedAnnual: (cur.b + cur.d) * 12,
+    bAnnual: cur.b * 12,
+    nextBoundary: nextMax,
+    overPrevBy: magi - prevMax
+  };
+  return res;
+}
+function recalc() {
+  var status = document.getElementById('filing').value;
+  var magi = document.getElementById('magi').value;
+  localStorage.setItem('irmaa2026', JSON.stringify({ f: status, m: magi }));
+  var r = calc(status, magi);
+  var out = document.getElementById('result');
+  var h = '';
+  if (r.combinedMonthly === 0) {
+    h += '<div class="hero">No surcharge</div>';
+    h += '<div class="sub">Standard Part B premium of $202.90/mo applies (2026, CMS)</div>';
+    h += '<div class="line"><span>Your bracket</span><span>1 of 6 — standard premium</span></div>';
+    if (r.magi > 0) {
+      var gap = r.nextBoundary - r.magi;
+      if (gap > 0 && gap < 12000) {
+        var jump = (BRACKETS[r.status][1].b + BRACKETS[r.status][1].d) * 12;
+        h += '<div class="warn"><strong>⚠ Only ' + fmt(gap) + ' below the first bracket.</strong> Crossing ' + fmt(r.nextBoundary) + ' of 2024 MAGI adds ' + fmt(jump) + '/yr in surcharges. If a 2024 amendment is still possible, or when planning this year\'s MAGI for 2028, keep discretionary income under the edge.</div>';
+      }
+    }
+  } else {
+    h += '<div class="hero">+' + fmt(r.combinedMonthly) + '/mo</div>';
+    h += '<div class="sub">Combined Part B + Part D surcharge (2026, CMS brackets)</div>';
+    h += '<div class="line"><span>Your bracket</span><span>' + r.tier + ' of ' + BRACKETS[r.status].length + '</span></div>';
+    h += '<div class="line"><span>Part B surcharge</span><span>' + fmt(r.bSurcharge) + ' / mo</span></div>';
+    h += '<div class="line"><span>Part B total premium</span><span>' + fmt(r.bTotal) + ' / mo</span></div>';
+    h += '<div class="line"><span>Part D surcharge</span><span>' + fmt(r.dSurcharge) + ' / mo</span></div>';
+    h += '<div class="line"><span>Combined surcharge, annual</span><span>' + fmt(r.combinedAnnual) + ' / yr</span></div>';
+    h += '<div class="line"><span>Of which is the $1-over effect</span><span>' + fmt(r.combinedAnnual) + ' for the ' + fmt(r.overPrevBy) + ' above the edge</span></div>';
+    if (r.status === 'mfs' && r.tier >= 2) {
+      h += '<div class="note"><strong>MFS trap:</strong> married-filing-separately has no middle brackets — above ' + fmt(109000) + ' you jump straight to the near-top surcharge. Many couples save four figures a year by filing jointly instead; run both with a tax pro before the next filing deadline.</div>';
+    }
+    if (r.nextBoundary !== Infinity) {
+      var nb = BRACKETS[r.status][r.tier] || null;
+      if (nb) {
+        var nextJump = (nb.b + nb.d) - (r.bSurcharge + r.dSurcharge);
+        var dist = r.nextBoundary - r.magi;        if (dist > 0 && dist < 12000) {
+          h += '<div class="warn"><strong>⚠ Close to the next bracket:</strong> ' + fmt(dist) + ' of MAGI below the ' + fmt(r.nextBoundary) + ' edge. Crossing it adds another ' + fmt(nextJump) + '/mo (' + fmt(nextJump * 12) + '/yr).</div>';
+        }
+      }
+    } else {
+      h += '<div class="note"><strong>Top bracket:</strong> this is the maximum 2026 surcharge — ' + fmt(r.combinedAnnual) + '/yr above the standard premium.</div>';
+    }
+    h += '<div class="note"><strong>Two-year lookback:</strong> these surcharges come from your <strong>2024</strong> MAGI. If your income has since dropped because of a life-changing event (retirement, work reduction, divorce, loss of pension), file <strong>Form SSA-44</strong> with Social Security to request a redetermination using current income.</div>';
+  }
+  out.innerHTML = h;
+  out.style.display = 'block';
+}
+function resetTool() {
+  document.getElementById('magi').value = '';
+  document.getElementById('result').style.display = 'none';
+  localStorage.removeItem('irmaa2026');
+}
+(function () {
+  try {
+    var saved = JSON.parse(localStorage.getItem('irmaa2026') || 'null');
+    if (saved) {
+      document.getElementById('filing').value = saved.f || 'single';
+      document.getElementById('magi').value = saved.m || '';
+      if (saved.m) recalc();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

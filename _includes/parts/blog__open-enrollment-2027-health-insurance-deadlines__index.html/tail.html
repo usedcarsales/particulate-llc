@@ -1,0 +1,73 @@
+
+<script>
+var D = {
+  aca: { name: 'HealthCare.gov (ACA Marketplace)', open: new Date(2026, 10, 1), jan1Cut: new Date(2026, 11, 15), final: new Date(2027, 0, 15), jan1Start: new Date(2027, 0, 1), lateStart: new Date(2027, 1, 1) },
+  nj:  { name: 'Get Covered NJ (ACA Marketplace)', open: new Date(2026, 10, 1), jan1Cut: new Date(2026, 11, 31), final: new Date(2027, 0, 31), jan1Start: new Date(2027, 0, 1), lateStart: new Date(2027, 1, 1) },
+  med: { name: 'Medicare Annual Enrollment Period', open: new Date(2026, 9, 15), final: new Date(2026, 11, 7), eff: new Date(2027, 0, 1) }
+};
+function fmtD(d) { return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); }
+function daysBetween(a, b) { return Math.ceil((b - a) / 86400000); }
+function recalc() {
+  var prog = document.getElementById('program').value;
+  var dv = document.getElementById('whendate').value;
+  var out = document.getElementById('result');
+  localStorage.setItem('oe2027', JSON.stringify({ p: prog, d: dv }));
+  if (!dv) { out.style.display = 'block'; out.innerHTML = '<p class="sub">Pick an enrollment date to see your coverage start.</p>'; return; }
+  var p = D[prog];
+  var when = new Date(dv + 'T12:00:00');
+  var today = new Date(); today.setHours(12, 0, 0, 0);
+  var h = '';
+  if (when < p.open) {
+    h += '<div class="warn"><strong>⚠ That date is before this enrollment opens.</strong><br>' + p.name + ' opens ' + fmtD(p.open) + '. Come back then — applications don\'t queue.</div>';
+    h += '<div class="line"><span>Opens</span><span>' + fmtD(p.open) + '</span></div>';
+  } else if (prog === 'med') {
+    if (when <= p.final) {
+      var dLeft = daysBetween(today, p.final);
+      h += '<div class="hero">Effective January 1, 2027</div>';
+      h += '<div class="sub">Medicare plan changes made by December 7 take effect ' + fmtD(p.eff) + '</div>';
+      h += '<div class="line"><span>AEP closes</span><span>' + fmtD(p.final) + (dLeft > 0 ? ' (' + dLeft + ' days from today)' : '') + '</span></div>';
+      h += '<div class="note"><strong>The plan must receive your request by Dec 7</strong> — not "you started it." Confirm the confirmation number before you close the tab.</div>';
+    } else {
+      h += '<div class="warn"><strong>⚠ Past the December 7 Medicare wall.</strong><br>Changes are locked until next October. One exception: if you\'re already in a Medicare Advantage plan, the MA Open Enrollment Period (Jan 1 – Mar 31, 2027) allows a single switch to another MA plan or back to Original Medicare.</div>';
+    }
+  } else {
+    if (when > p.final) {
+      h += '<div class="warn"><strong>⚠ You missed ' + p.name + '\'s final deadline (' + fmtD(p.final) + ').</strong><br>2027 Marketplace coverage now requires a qualifying life event — losing job coverage, turning 26, marriage, birth/adoption, or a coverage-affecting move — which opens a 60-day Special Enrollment Period.</div>';
+    } else {
+      var startsJan1 = when <= p.jan1Cut;
+      var start = startsJan1 ? p.jan1Start : p.lateStart;
+      var gapDays = startsJan1 ? 0 : daysBetween(p.jan1Start, p.lateStart);
+      var cutLeft = daysBetween(today, p.jan1Cut);
+      var finLeft = daysBetween(today, p.final);
+      h += '<div class="hero">Coverage starts ' + fmtD(start) + '</div>';
+      h += '<div class="sub">Based on a ' + fmtD(when) + ' enrollment through ' + p.name + '</div>';
+      h += '<div class="line"><span>For January 1 coverage, enroll by</span><span>' + fmtD(p.jan1Cut) + (cutLeft > 0 ? ' (' + cutLeft + ' days from today)' : '') + '</span></div>';
+      h += '<div class="line"><span>Final deadline</span><span>' + fmtD(p.final) + (finLeft > 0 ? ' (' + finLeft + ' days from today)' : '') + '</span></div>';
+      if (!startsJan1) {
+        h += '<div class="warn"><strong>⚠ ' + gapDays + '-day coverage gap:</strong> you are uninsured for all of January unless you keep other coverage. If you\'re leaving a job-based plan December 31, this gap is exactly the expensive kind — budget for January at cash prices or move your enrollment date earlier.</div>';
+      } else {
+        h += '<div class="note"><strong>First premium rule:</strong> coverage isn\'t live until the first payment clears. Pay the binder payment right after enrolling — an unpaid January 1 start is no start at all.</div>';
+      }
+    }
+  }
+  out.innerHTML = h;
+  out.style.display = 'block';
+}
+function resetTool() {
+  document.getElementById('whendate').value = '';
+  document.getElementById('result').style.display = 'none';
+  localStorage.removeItem('oe2027');
+}
+(function () {
+  try {
+    var saved = JSON.parse(localStorage.getItem('oe2027') || 'null');
+    if (saved) {
+      document.getElementById('program').value = saved.p || 'aca';
+      document.getElementById('whendate').value = saved.d || '';
+      if (saved.d) recalc();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

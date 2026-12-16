@@ -1,0 +1,22 @@
+# Jekyll configuration for particulatellc.com (GitHub Pages, legacy build from main).
+# Phase 1 of the hub rebuild: shared layout/includes, every existing URL unchanged.
+title: Particulate LLC
+url: "https://particulatellc.com"
+
+# Show the Amazon Associates disclosure in the shared footer only once tagged
+# affiliate links exist on the site. None exist yet.
+amazon_associates_links: false
+
+# Keep the hand-maintained sitemap.xml (real lastmod dates) instead of a generated one.
+# jekyll-sitemap / jekyll-feed / jekyll-seo-tag are added in later phases if wanted.
+plugins: []
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - tools/
+  - vendor/
+  - node_modules/
+
+# Files and folders that start with "_" are not published by default.

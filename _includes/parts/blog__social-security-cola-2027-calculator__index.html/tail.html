@@ -1,0 +1,108 @@
+
+  </div>
+
+  <script>
+  // ===== 2027 COLA engine — SSA-announced figures, vanilla JS =====
+  var COLA_2027 = 0.036;
+  var ET_LOWER_2027 = 25560;   // under FRA, per year
+  var ET_HIGHER_2027 = 67920;  // FRA year, months before FRA only
+  var TAX_BASE = { single: 25000, mfj: 32000 };
+  var TAX_UPPER = { single: 34000, mfj: 44000 };
+  function num(v) { var f = parseFloat(v); return isNaN(f) ? 0 : f; }
+  function usd(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+
+  // SSA rounding: unrounded benefit < 889.90 rounds DOWN to whole dollar; >= 890 rounds UP.
+  function ssaRound(unrounded) {
+    return unrounded < 889.90 ? Math.floor(unrounded) : Math.ceil(unrounded);
+  }
+
+  // Tax torpedo: marginal taxable share of SS given provisional income (0%, 50%, 85% bands)
+  function torpedoBand(prov, filing) {
+    if (prov <= TAX_BASE[filing]) return { pct: 0, label: 'Below the base — benefits not taxed' };
+    if (prov <= TAX_UPPER[filing]) return { pct: 0.50, label: '50% band — half of the raise newly taxable' };
+    return { pct: 0.85, label: '85% band — most of the raise was already taxable' };
+  }
+
+  function calc() {
+    var cur = num(document.getElementById('currentBenefit').value);
+    var type = document.getElementById('benefitType').value;
+    var curB = num(document.getElementById('medicareB').value);
+    var newB = num(document.getElementById('partb2027').value);
+    var filing = document.getElementById('filing').value;
+    var other = num(document.getElementById('otherIncome').value);
+    var age = num(document.getElementById('workAge').value);
+    var work = num(document.getElementById('workIncome').value);
+
+    var newMonthly = ssaRound(cur * (1 + COLA_2027));
+    var raiseMonth = newMonthly - cur;
+    var raiseYear = raiseMonth * 12;
+
+    document.getElementById('v-newMonthly').textContent = usd(newMonthly) + '/mo';
+    document.getElementById('v-raiseMonth').textContent = '+' + usd(raiseMonth) + '/mo';
+    document.getElementById('v-raiseYear').textContent = '+' + usd(raiseYear) + '/yr';
+    document.getElementById('r-current').textContent = usd(cur) + '/mo';
+    document.getElementById('r-cola').textContent = '+' + usd(raiseMonth) + '/mo';
+    document.getElementById('r-gross').textContent = usd(newMonthly) + '/mo';
+
+    // Part B line: only meaningful for OASDI (SSI checks don't carry Part B withholding)
+    var bLine = '—';
+    var net = null;
+    var netChange = null;
+    if (type === 'oasdi' && newB > 0) {
+      net = newMonthly - newB;
+      netChange = net - (cur - curB);
+      bLine = '−' + usd(newB) + '/mo';
+      document.getElementById('r-net').textContent = usd(net) + '/mo';
+      document.getElementById('r-netChange').textContent = (netChange >= 0 ? '+' : '−') + usd(Math.abs(netChange)) + '/mo';
+    } else {
+      document.getElementById('r-net').textContent = usd(newMonthly) + '/mo (no Part B modeled)';
+      document.getElementById('r-netChange').textContent = '+' + usd(raiseMonth) + '/mo';
+    }
+    document.getElementById('r-partb').textContent = bLine;
+
+    // Hold-harmless warning
+    var hw = document.getElementById('holdWarn');
+    if (type === 'oasdi' && newB > 0 && netChange !== null && netChange < 0) {
+      hw.style.display = 'block';
+      hw.textContent = '⚠ Modeled net check FALLS by ' + usd(Math.abs(netChange)) + '/mo — your premium assumption rises faster than the COLA. Hold-harmless may cap this for standard-premium beneficiaries, but not for IRMAA surcharge payers or new enrollees.';
+    } else { hw.style.display = 'none'; }
+
+    // Tax torpedo on new benefit
+    var prov = other + (newMonthly * 12) / 2;
+    var band = torpedoBand(prov, filing);
+    document.getElementById('v-prov').textContent = usd(prov) + '/yr';
+    document.getElementById('v-torpedo').textContent = band.label;
+
+    // Earnings test
+    var etEl = document.getElementById('v-et');
+    var etSub = document.getElementById('v-etSub');
+    if (work <= 0 || age >= 70) {
+      etEl.textContent = 'N/A';
+      etSub.textContent = age >= 70 ? 'At/after FRA — no withholding' : 'No work earnings entered';
+    } else if (age < 66) {
+      var over1 = Math.max(0, work - ET_LOWER_2027);
+      var withheld1 = Math.floor(over1 / 2);
+      etEl.textContent = usd(ET_LOWER_2027) + ' limit';
+      etSub.textContent = over1 > 0 ? '≈ ' + usd(withheld1) + '/yr withheld ($1 per $2 over)' : 'Under the limit — no withholding';
+    } else if (age < 67) {
+      // FRA is 67 for those born 1960+; treat 66-67 as FRA-year if turning FRA in 2027
+      var over2 = Math.max(0, work - ET_HIGHER_2027);
+      var withheld2 = Math.floor(over2 / 3);
+      etEl.textContent = usd(ET_HIGHER_2027) + ' limit';
+      etSub.textContent = over2 > 0 ? '≈ ' + usd(withheld2) + '/yr withheld ($1 per $3 over, months before FRA)' : 'Under the limit — no withholding';
+    } else {
+      etEl.textContent = 'N/A';
+      etSub.textContent = 'At/after FRA — no withholding';
+    }
+  }
+
+  ['currentBenefit','medicareB','partb2027','otherIncome','workAge','workIncome'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', calc);
+  });
+  ['benefitType','filing'].forEach(function(id){
+    document.getElementById(id).addEventListener('change', calc);
+  });
+  calc();
+  </script>
+</body>
+</html>

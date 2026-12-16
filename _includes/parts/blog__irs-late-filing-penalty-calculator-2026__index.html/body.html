@@ -1,0 +1,107 @@
+
+
+  <div class="container">
+    <div class="tag">Tax &amp; Accounting</div>
+    <h1>IRS Late Filing &amp; Late Payment Penalty Calculator: What Missing October 15 Costs</h1>
+    <p class="meta">October 14, 2026 · 7 min read · By <a href="/">Particulate LLC</a></p>
+
+    <p>The October 15, 2026 extension deadline has passed, and the IRS punishes missing it faster than almost any other mistake in the tax system. File late and the failure-to-file penalty runs at <strong>5% of your unpaid tax per month, up to 25%</strong>. Can't pay on top of that? The failure-to-pay penalty adds <strong>0.5% per month</strong> on the same money — combined, a net <strong>5% per month</strong> while both clocks run, because the IRS credits the pay penalty against the file penalty. And interest at 7% compounded daily sits on top of all of it.</p>
+    <p>On a $10,000 unpaid tax bill, every month of not filing costs about $500. Miss the deadline by 60 days and a <strong>$525 minimum penalty</strong> locks in even if you owe almost nothing. Run your numbers below — the calculator applies the actual IRS penalty rules, including the offset that keeps the two penalties from double-counting.</p>
+
+    <div class="calc" id="calc">
+      <div class="calc-head">IRS Late Filing &amp; Late Payment Penalty Calculator — IRC &sect;6651</div>
+      <div class="inputs">
+        <div>
+          <label for="inp-tax">Unpaid tax ($)</label>
+          <input type="number" id="inp-tax" min="0" step="100" placeholder="e.g. 10000" oninput="render()">
+        </div>
+        <div>
+          <label for="inp-filemonths">Months late FILING (0 = will file on time)</label>
+          <input type="number" id="inp-filemonths" min="0" max="60" step="1" placeholder="e.g. 2" oninput="render()">
+        </div>
+        <div>
+          <label for="inp-paymonths">Total months tax stays UNPAID (from April 15)</label>
+          <input type="number" id="inp-paymonths" min="0" max="120" step="1" placeholder="e.g. 8" oninput="render()">
+        </div>
+      </div>
+      <div class="statute-strip">Failure to file: 5%/month, max 25% (<code>IRC &sect;6651(a)(1)</code>) — Failure to pay: 0.5%/month, max 25% (<code>&sect;6651(a)(2)</code>) — 60-day minimum: $525 for returns due after 12/31/2025 — Interest: 7% compounded daily (Q4 2026, <code>&sect;6621</code>)</div>
+
+      <div class="warn-box" id="warn-min"></div>
+      <div class="info-box" id="info-ontime"></div>
+
+      <div class="results">
+        <div class="rbox hero">
+          <div class="l">Penalties + interest you're adding</div>
+          <div class="v" id="out-extra">$0</div>
+          <div class="l" id="out-pct" style="margin-top:0.2rem">&mdash;</div>
+        </div>
+        <div class="rbox">
+          <div class="l">Failure-to-file penalty</div>
+          <div class="v" id="out-ftf">$0</div>
+        </div>
+        <div class="rbox">
+          <div class="l">Failure-to-pay penalty</div>
+          <div class="v" id="out-ftp">$0</div>
+        </div>
+        <div class="rbox">
+          <div class="l">Interest (7% compounded daily)</div>
+          <div class="v" id="out-int">$0</div>
+        </div>
+        <div class="rbox">
+          <div class="l">Estimated total bill (with tax)</div>
+          <div class="v" id="out-total">$0</div>
+        </div>
+      </div>
+      <p class="calc-note" id="offset-note">Failure-to-file is shown net of the failure-to-pay offset (&sect;6651(c)) — the IRS charges 5% but credits the 0.5% pay penalty against it in the same months, so combined they run at a net 5%/month while both clocks run.</p>
+
+      <div class="wait-box">
+        <div class="t">The cost of waiting</div>
+        <div class="d" id="wait-line">Enter your numbers to see what each additional month of not filing costs.</div>
+      </div>
+
+      <div class="calc-btns">
+        <button class="sbtn" onclick="resetCalc()">Reset</button>
+      </div>
+      <div class="calc-note">Estimate only — penalties are charged per month or <em>partial</em> month (one day late = one full month), and the IRS charges the full month even if you pay mid-month. Interest is estimated on the unpaid tax from the original April due date at the Q4 2026 individual rate (7%/year, compounded daily); the IRS also charges interest on penalties once assessed, so real totals run slightly higher. The rate equals the federal short-term rate + 3 points and resets quarterly. Not tax advice.</div>
+    </div>
+
+    <h2>How the two penalty clocks actually work</h2>
+    <p>The IRS charges two separate penalties for two separate failures, and they interact in a way most people get wrong:</p>
+    <table>
+      <tr><th>Penalty</th><th>Rate</th><th>Runs on</th><th>Cap</th><th>Stops when</th></tr>
+      <tr><td>Failure to file</td><td>5% / month (or partial month)</td><td>Unpaid tax after timely payments &amp; credits</td><td>25% (5 months)</td><td>You file the return</td></tr>
+      <tr><td>Failure to pay</td><td>0.5% / month (or partial month)</td><td>Same unpaid tax</td><td>25% (~50 months)</td><td>You pay in full</td></tr>
+    </table>
+    <p>Because both penalties run on the same dollars in the same months, <code>IRC &sect;6651(c)</code> subtracts the failure-to-pay amount from the failure-to-file charge — that's why the combined rate is a net 5% per month, not the 5.5% you'd get by adding the gross rates. After five months the failure-to-file penalty maxes out (22.5% net of offset, plus the 2.5% of pay penalty that ran alongside it — 25% of the unpaid tax in those months), but the failure-to-pay penalty <em>keeps running</em> at 0.5% per month until it hits its own 25% cap years later. The clocks are ruthless about partial months: file one day into a new month and that month counts in full.</p>
+
+    <h2>The $525 trap at 60 days</h2>
+    <p>Here's the rule that catches people with small balances: for returns due after December 31, 2025, once your return is <strong>more than 60 days late</strong>, the failure-to-file penalty becomes the greater of the calculated amount or <strong>$525</strong> (or 100% of the unpaid tax, if less). Owe $300 in tax? The minimum doesn't apply — but owe $2,000 and go 60+ days past the deadline, and you're paying $525 for the privilege even though the calculated 5%-per-month figure might be lower.</p>
+    <p>This is why the universal advice is: <strong>always file something</strong>. An extension you can't fully pay, a return with a balance due you'll set up payments on, even a return you know has errors — filing stops the 5%-per-month clock entirely and caps your exposure at the far cheaper 0.5%-per-month pay penalty plus interest.</p>
+
+    <h2>Interest: the part nobody budgets for</h2>
+    <p>Penalties aren't the end. Underpayment interest runs from the original April due date until the balance is gone — including through any payment plan — at the federal rate: short-term rate plus 3 percentage points, adjusted quarterly. For the quarter beginning October 1, 2026, that's <strong>7% per year, compounded daily</strong> for individuals. Compounded daily adds a few tenths of a percent over the year versus simple interest, and interest runs on penalties once they're assessed too.</p>
+    <p>The compounding is why tax debt feels like it grows faster than the stated rates. A balance left alone for a year at 7% compounded daily grows about 7.25% — on top of penalties that may have added 25% or more.</p>
+
+    <h2>If you can't pay: the half-price escape hatch</h2>
+    <p>The penalty system has a built-in reward for staying in compliance:</p>
+    <ul>
+      <li><strong>File on time, pay later:</strong> zero failure-to-file penalty. You carry only the 0.5%/month pay penalty plus interest while you work it off.</li>
+      <li><strong>Approved installment agreement</strong> (for individuals who filed on time): the failure-to-pay penalty drops from 0.5% to <strong>0.25% per month</strong> — half price — for as long as the plan is active and you stay current.</li>
+      <li><strong>Intent-to-levy notice:</strong> ignore the IRS long enough and the pay penalty jumps to 1% per month — the escalation the 0.25% relief exists to prevent.</li>
+      <li><strong>Reasonable cause / first-time relief:</strong> penalties can be abated for documented reasonable cause, and the IRS has long offered administrative first-time relief for taxpayers with a clean three-year compliance history — ask before assuming you're stuck.</li>
+    </ul>
+    <p>The sequencing matters: <em>file first, then arrange payment</em>. The reverse order — paying without filing — leaves the 5%-per-month clock running on whatever's still due.</p>
+
+    <h2>Where this fits in your October 15 plan</h2>
+    <p>This calculator is the emergency-room version of our extension coverage. Start with <a href="/blog/october-15-tax-extension-deadline/">the full October 15 extension deadline explainer</a> — what's due, what the extension does and doesn't buy you, and the payment options for filing-with-a-balance. Then read <a href="/blog/q4-tax-moves-before-january-1/">the Q4 tax moves checklist</a> so this year's balance doesn't repeat next April — safe-harbor estimated payments are the difference between owing penalties again and owing nothing. Small businesses should also review <a href="/blog/2026-tax-season-nj-small-business/">the 2026 NJ small business tax season guide</a> for entity-level deadlines that have their own penalty clocks, and lock in your safe harbor with the January 15 estimated tax deadline guide and calculator so next year's quarterly payments don't drift into penalty territory.</p>
+
+    <div class="cta-box">
+      <h3>Owe more than you can pay?</h3>
+      <p>Penalty math, installment agreement strategy, abatement requests, and a payment plan that stops the 5%-per-month clock — we help NJ individuals and small businesses file first and negotiate from a compliant position. That's always the cheaper seat at the table.</p>
+      <a class="cta-btn" href="/consulting/tax/">Get tax &amp; accounting help &rarr;</a>
+    </div>
+
+    <div class="disclaimer">This calculator and article are for general information only, based on the failure-to-file and failure-to-pay penalty rules of IRC &sect;6651, the 60-day minimum penalty amounts published by the IRS for returns due after December 31, 2025, and the Q4 2026 underpayment interest rate (IR-2026-98). Rates and minimums change periodically. They are not tax, legal, or accounting advice. Confirm your specific situation with the IRS or a qualified practitioner before relying on any figure. Particulate LLC is a business management consultancy, not a law firm or CPA firm.</div>
+  </div>
+
+  

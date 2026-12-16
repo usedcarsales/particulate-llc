@@ -1,0 +1,127 @@
+
+
+    <script>
+    const answers = {};
+    let currentStep = 1;
+    const totalSteps = 12;
+
+    // Option selection handler
+    document.querySelectorAll('.options').forEach(group => {
+        group.addEventListener('click', (e) => {
+            const btn = e.target.closest('.option-btn');
+            if (!btn) return;
+            
+            // Deselect siblings
+            group.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            
+            // Store answer
+            const field = group.dataset.field;
+            answers[field] = btn.dataset.value;
+            
+            // Enable next button
+            const step = parseInt(group.dataset.step);
+            const nextBtn = document.getElementById(`step-${step}`).querySelector('.btn-next');
+            if (nextBtn) nextBtn.disabled = false;
+        });
+    });
+
+    function nextStep(step) {
+        if (step < totalSteps) {
+            document.getElementById(`step-${step}`).classList.add('hidden');
+            document.getElementById(`step-${step + 1}`).classList.remove('hidden');
+            currentStep = step + 1;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    function prevStep(step) {
+        if (step > 1) {
+            document.getElementById(`step-${step}`).classList.add('hidden');
+            document.getElementById(`step-${step - 1}`).classList.remove('hidden');
+            currentStep = step - 1;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    function showResults() {
+        document.getElementById(`step-12`).classList.add('hidden');
+        document.getElementById('results').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        
+        // Calculate score
+        let score = 30; // base
+        let findings = [];
+
+        // Admin hours
+        const adminMap = { '0-5': 5, '5-10': 12, '10-20': 20, '20+': 28 };
+        const adminScore = adminMap[answers.admin_hours] || 0;
+        score += adminScore;
+        if (adminScore >= 12) findings.push({ title: '📋 Administrative Automation', desc: `You're spending ${answers.admin_hours} hours/week on admin tasks. AI agents can handle email triage, scheduling, document processing, and data entry — saving you <span class="savings">${Math.round(adminScore * 0.6)}+ hours/week</span>.`, priority: 'high' });
+
+        // Customer communication
+        const commMap = { 'neglect': 15, 'manual': 12, 'partial': 7, 'auto': 2 };
+        const commScore = commMap[answers.customer_comm] || 0;
+        score += commScore;
+        if (commScore >= 7) findings.push({ title: '💬 AI Lead Qualification', desc: answers.customer_comm === 'neglect' ? 'Leads are falling through the cracks. An AI agent can qualify every lead 24/7 — no more missed opportunities.' : 'Your manual follow-up process is costing you time and conversions. An AI agent responds in under 60 seconds, 24/7.', priority: 'high' });
+
+        // Finance hours
+        const finMap = { '0-3': 3, '3-8': 8, '8-15': 14, '15+': 20 };
+        const finScore = finMap[answers.finance_hours] || 0;
+        score += finScore;
+        if (finScore >= 8) findings.push({ title: '💰 Financial Data Processing', desc: `AI can automate invoice processing, expense categorization, and report generation — saving you <span class="savings">${Math.round(finScore * 0.5)}+ hours/week</span> on financial tasks.`, priority: 'high' });
+
+        // Marketing
+        const mktMap = { 'none': 12, 'adhoc': 10, 'outsourced': 3, 'systematic': 1 };
+        const mktScore = mktMap[answers.marketing] || 0;
+        score += mktScore;
+        if (mktScore >= 3) findings.push({ title: '📢 AI Content & Marketing', desc: answers.marketing === 'none' ? 'You\'re invisible online. AI can generate SEO-optimized blog posts, social content, and email campaigns — consistently and affordably.' : 'AI can systematize your marketing, generating consistent content that drives organic traffic and leads.', priority: 'medium' });
+
+        // Scheduling
+        const schMap = { 'manual': 8, 'calendar': 5, 'none': 0, 'booking': 2 };
+        const schScore = schMap[answers.scheduling] || 0;
+        score += schScore;
+        if (schScore >= 5) findings.push({ title: '📅 Smart Scheduling', desc: 'AI-powered booking eliminates the back-and-forth. Customers book, confirm, and get reminders — all automated.', priority: 'medium' });
+
+        // Inventory
+        if (answers.inventory === 'yes-manual') {
+            score += 8;
+            findings.push({ title: '📦 Inventory & Pricing Intelligence', desc: 'Manual inventory tracking is error-prone and time-consuming. AI can monitor stock levels, track pricing, and flag reorder points automatically.', priority: 'medium' });
+        }
+
+        // Pain point
+        const painMap = { 'leads': 8, 'time': 12, 'money': 6, 'growth': 8, 'consistency': 5 };
+        score += painMap[answers.pain_point] || 0;
+        if (answers.pain_point === 'time') findings.push({ title: '⏰ Time Recovery System', desc: 'Your #1 pain is time. AI agents handle the repetitive 30-40% of your work so you can focus on high-value tasks that grow the business.' });
+        if (answers.pain_point === 'leads') findings.push({ title: '🎯 Lead Generation Engine', desc: 'AI can find, qualify, and follow up with leads while you sleep. No more cold calling — warm, qualified leads delivered to your inbox.' });
+
+        // Cap score
+        score = Math.min(score, 98);
+
+        // Render score ring
+        const ring = document.getElementById('score-ring');
+        ring.textContent = score;
+        ring.className = 'score-ring ' + (score < 40 ? 'score-low' : score < 70 ? 'score-mid' : 'score-high');
+
+        document.getElementById('score-title').textContent = score < 40 ? 'Low Automation — Big Opportunity' : score < 70 ? 'Moderate Automation Opportunity' : 'High Automation Potential';
+        document.getElementById('score-subtitle').textContent = score < 40 ? 'You have a lot to gain from AI automation' : score < 70 ? "You're doing some things right — AI can take you much further" : 'Your business is primed for AI transformation';
+
+        // Render findings (sorted by priority)
+        const priorityOrder = { 'high': 0, 'medium': 1, 'low': 2 };
+        findings.sort((a, b) => (priorityOrder[a.priority] || 3) - (priorityOrder[b.priority] || 3));
+
+        const findingsDiv = document.getElementById('findings');
+        findingsDiv.innerHTML = findings.map(f => `
+            <div class="finding" style="border-left-color: ${f.priority === 'high' ? '#e74c3c' : f.priority === 'medium' ? '#f39c12' : '#0f3460'}">
+                <h4>${f.title}</h4>
+                <p>${f.desc}</p>
+            </div>
+        `).join('');
+
+        // Fill hidden form fields
+        document.getElementById('audit-score-input').value = score;
+        document.getElementById('audit-business-type').value = answers.business_type || 'unknown';
+    }
+    </script>
+</body>
+</html>

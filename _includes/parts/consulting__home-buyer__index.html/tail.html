@@ -1,0 +1,73 @@
+
+
+  <script type="application/ld+json">[
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Particulate LLC \u2014 AI First-Time Home Buyer Consultation",
+    "description": "AI-powered home buying guidance \u2014 step-by-step roadmap, cost breakdowns, and red flags for first-time buyers.",
+    "url": "https://particulatellc.com/consulting/home-buyer/",
+    "email": "hello@particulatellc.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New Jersey",
+      "addressRegion": "NJ",
+      "addressCountry": "US"
+    },
+    "priceRange": "$9-$79",
+    "areaServed": "US",
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "Particulate LLC",
+      "url": "https://particulatellc.com"
+    },
+    "serviceType": "AI Home Buyer Consulting"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://particulatellc.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Consulting",
+        "item": "https://particulatellc.com/consulting.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "AI First-Time Home Buyer"
+      }
+    ]
+  }
+]</script>
+
+  <script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Form submission → Formspree
+    // Formspree AJAX library handles submission automatically
+    // See data-fs-success and data-fs-submit-btn attributes on the form
+  </script>
+  <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+<script src="../../js/checkout.js"></script>
+<div id="intake-bot"></div>
+<script>
+  window.INTAKE_CONFIG = { service: 'home-buyer', autoOpenDelay: 10000 };
+</script>
+<script src="/js/intake-bot.js"></script>
+</body>
+</html>

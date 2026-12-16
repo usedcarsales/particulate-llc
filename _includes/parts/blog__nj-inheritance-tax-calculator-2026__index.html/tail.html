@@ -1,0 +1,101 @@
+
+<script>
+// Official NJ Division of Taxation inheritance tax brackets (nj.gov/treasury/taxation/inheritance-estate/tax-rates.shtml)
+// Class C: first $25,000 exempt; 11% to $1.1M; 13% to $1.4M; 14% to $1.7M; 16% above.
+// Class D: 15% to $700,000; 16% above.
+var BRACKETS = {
+  C: [
+    { upTo: 25000, rate: 0.00 },
+    { upTo: 1100000, rate: 0.11 },
+    { upTo: 1400000, rate: 0.13 },
+    { upTo: 1700000, rate: 0.14 },
+    { upTo: Infinity, rate: 0.16 }
+  ],
+  D: [
+    { upTo: 700000, rate: 0.15 },
+    { upTo: Infinity, rate: 0.16 }
+  ]
+};
+function fmt(n) {
+  return '$' + Math.round(n).toLocaleString('en-US');
+}
+function computeTax(cls, amount) {
+  amount = Math.max(0, Number(amount) || 0);
+  if (cls === 'A' || cls === 'E') return { tax: 0, slices: [], marginal: 0 };
+  var brackets = BRACKETS[cls];
+  var tax = 0, prev = 0, slices = [], marginal = 0;
+  for (var i = 0; i < brackets.length; i++) {
+    if (amount <= prev) break;
+    var top = Math.min(amount, brackets[i].upTo);
+    var slice = top - prev;
+    if (slice > 0) {
+      var t = slice * brackets[i].rate;
+      tax += t;
+      if (brackets[i].rate > 0) {
+        slices.push({ from: prev, to: top, rate: brackets[i].rate, tax: t });
+        marginal = brackets[i].rate;
+      }
+    }
+    prev = brackets[i].upTo;
+  }
+  return { tax: tax, slices: slices, marginal: marginal };
+}
+function recalc() {
+  var cls = document.getElementById('rel').value;
+  var amt = document.getElementById('amt').value;
+  localStorage.setItem('njinh2026', JSON.stringify({ c: cls, a: amt }));
+  var amount = Math.max(0, Number(amt) || 0);
+  var r = computeTax(cls, amount);
+  var out = document.getElementById('result');
+  var h = '';
+  var clsName = { A: 'Class A', C: 'Class C', D: 'Class D', E: 'Class E' }[cls];
+  if (cls === 'A' || cls === 'E') {
+    h += '<div class="hero">$0 — fully exempt</div>';
+    h += '<div class="sub">' + clsName + ' beneficiaries owe no New Jersey inheritance tax on any amount received</div>';
+    h += '<div class="line"><span>What still applies</span><span>Waiver paperwork (L-8/L-9) to release assets</span></div>';
+    h += '<div class="note"><strong>Exempt ≠ paperwork-free:</strong> banks still require a waiver before releasing funds. Class A estates can usually self-execute Form L-8; real estate to a spouse uses Form L-9. See the <a href="/blog/what-to-do-when-someone-dies-nj/">when someone dies checklist</a>.</div>';
+  } else if (r.tax === 0) {
+    h += '<div class="hero">$0</div>';
+    h += '<div class="sub">Below the exempt floor (' + fmt(25000) + ' for Class C)</div>';
+    h += '<div class="line"><span>Amount received</span><span>' + fmt(amount) + '</span></div>';
+    var gap = 25000 - amount;
+    if (gap > 0 && amount > 0) {
+      h += '<div class="note"><strong>' + fmt(gap) + ' of room</strong> below the exemption. Anything beyond ' + fmt(25000) + ' starts at 11%.</div>';
+    }
+  } else {
+    h += '<div class="hero">' + fmt(r.tax) + '</div>';
+    h += '<div class="sub">Estimated New Jersey inheritance tax (' + clsName + ', resident decedent)</div>';
+    h += '<div class="line"><span>Amount received</span><span>' + fmt(amount) + '</span></div>';
+    h += '<div class="line"><span>Effective rate</span><span>' + (100 * r.tax / amount).toFixed(1) + '%</span></div>';
+    h += '<div class="line"><span>Marginal rate</span><span>' + (r.marginal * 100).toFixed(0) + '% on your top slice</span></div>';
+    for (var i = 0; i < r.slices.length; i++) {
+      var s = r.slices[i];
+      h += '<div class="line"><span>' + (s.from > 0 ? fmt(s.from + 1) : fmt(0)) + '–' + (s.to === Infinity ? '∞' : fmt(s.to)) + ' @ ' + (s.rate * 100).toFixed(0) + '%</span><span>' + fmt(s.tax) + '</span></div>';
+    }
+    h += '<div class="line"><span>You keep</span><span>' + fmt(amount - r.tax) + '</span></div>';
+    h += '<div class="warn"><strong>⚠ The 8-month clock:</strong> the return (Form IT-R) and payment are due within 8 months of death — and banks hold assets until a Division of Taxation waiver clears. Paying early unfreezes the estate early; interest runs on late payment.</div>';
+    if (cls === 'D') {
+      h += '<div class="note"><strong>Class D check:</strong> nieces, nephews, and friends pay 15% from dollar one up to $700K — no $25,000 exempt floor like siblings. If a Class A beneficiary (e.g., a child of the decedent) is in the chain instead, that share is $0.</div>';
+    }
+  }
+  out.innerHTML = h;
+  out.style.display = 'block';
+}
+function resetTool() {
+  document.getElementById('amt').value = '';
+  document.getElementById('result').style.display = 'none';
+  localStorage.removeItem('njinh2026');
+}
+(function () {
+  try {
+    var saved = JSON.parse(localStorage.getItem('njinh2026') || 'null');
+    if (saved) {
+      document.getElementById('rel').value = saved.c || 'A';
+      document.getElementById('amt').value = saved.a || '';
+      if (saved.a) recalc();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

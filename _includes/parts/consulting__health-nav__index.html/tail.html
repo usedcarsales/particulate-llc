@@ -1,0 +1,112 @@
+
+
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Particulate LLC — AI Health Navigation Consultation",
+    "description": "AI-powered health navigation — decode insurance, find providers, catch bill errors, and make informed healthcare decisions.",
+    "url": "https://particulatellc.com/consulting/health-nav/",
+    "email": "hello@particulatellc.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New Jersey",
+      "addressRegion": "NJ",
+      "addressCountry": "US"
+    },
+    "priceRange": "$9-$79",
+    "areaServed": "US",
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "Particulate LLC",
+      "url": "https://particulatellc.com"
+    },
+    "serviceType": "AI Health Navigation Consulting"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://particulatellc.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Consulting",
+        "item": "https://particulatellc.com/consulting.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "AI Health Navigation"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this medical advice?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. This is a navigation and information service. We help you understand the healthcare system, find providers, decode bills, and prepare for appointments. We never diagnose, prescribe, or replace your doctor's guidance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What insurance plans do you support?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We can navigate most major US health insurance plans including employer-sponsored, ACA marketplace, Medicare, and Medicaid. Bring your plan details and we'll decode them for you."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does bill review work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Send us your medical bill and we'll review it for common errors: duplicate charges, upcoding (charging for a more expensive procedure than you received), unbundling, and balance billing. If we find errors, we provide a dispute letter template and next steps."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you help during open enrollment?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes! Our Health Advocate tier includes annual open enrollment guidance. We compare plans available to you, estimate total costs, and recommend the best option for your health needs and budget."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How quickly will I hear back?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Quick Check: within 24 hours. Care Path: within 24 hours, with 30-day follow-up. Health Advocate: same business day, with 90-day unlimited support."
+        }
+      }
+    ]
+  }
+]
+  </script>
+  </script>
+<script src="../../js/checkout.js"></script>
+<div id="intake-bot"></div>
+<script>
+  window.INTAKE_CONFIG = { service: 'health-nav', autoOpenDelay: 10000 };
+  // Auto-open checkout from intake bot redirect
+  (function(){
+    var p=new URLSearchParams(window.location.search);
+    var c=p.get("checkout");
+    if(c){var pm={'health-nav':{'basic': 'price_1TLbZ4FCjIsAzbKcNPGmKA5d', 'full': 'price_1TLbZWFCjIsAzbKcdJcTivtq', 'guided': 'price_1TLbZdFCjIsAzbKcUj916SO8'}};var pid=pm['health-nav'][c];if(pid)checkout(pid);}
+  })();
+</script>
+<script src="/js/intake-bot.js"></script>
+</body>
+</html>

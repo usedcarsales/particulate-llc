@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="google-site-verification" content="J8Etv-BCo9S9OTZPcZtqaZY74nCPMvR35hrKmnPIlhM" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Particulate LLC provides AI-powered consulting services for NJ small businesses and individuals — tax & accounting, retirement, health navigation, home buying, debt & credit, SEO, and custom AI agent setup. Based in Burlington County, New Jersey." />
+  <meta property="og:title" content="Particulate LLC — AI Consulting & Business Services | Burlington County, NJ" />
+  <meta property="og:description" content="AI-powered consulting services for NJ small businesses — tax, retirement, health navigation, home buying, debt & credit, SEO, and AI agent setup. Burlington County, NJ." />
+  <meta property="og:type" content="website" />
+  <title>Particulate LLC — AI Consulting & Business Services | Burlington County, NJ</title>
+  <link rel="canonical" href="https://particulatellc.com/" />
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #050508;
+      --surface: #0c0c14;
+      --surface2: #10101a;
+      --border: #1a1a28;
+      --accent: #6366f1;
+      --accent2: #818cf8;
+      --accent3: #a5b4fc;
+      --glow: rgba(99, 102, 241, 0.15);
+      --text: #e8e8f4;
+      --muted: #7070a0;
+      --card: #0e0e18;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    body > nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(5, 5, 8, 0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.5px;
+      box-shadow: 0 0 20px rgba(99,102,241,0.3);
+    }
+
+    .brand-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand-name span {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 0.85em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.45rem 1rem;
+      border-radius: 7px;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); background: var(--surface2); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px; height: 600px;
+      background: radial-gradient(ellipse, rgba(99,102,241,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(99,102,241,0.1);
+      border: 1px solid rgba(99,102,241,0.25);
+      color: var(--accent3);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 2.25rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero-lockup {
+      width: 88px; height: 88px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: #fff;
+      margin: 0 auto 2.25rem;
+      box-shadow: 0 0 70px rgba(99,102,241,0.4);
+      letter-spacing: -0.5px;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 1.25rem;
+      background: linear-gradient(150deg, #fff 40%, var(--accent3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 1rem;
+      line-height: 1.75;
+    }
+
+    .hero-legal {
+      font-size: 0.78rem;
+      color: #3a3a58;
+      margin-bottom: 2.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.75rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      box-shadow: 0 4px 28px rgba(99,102,241,0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 36px rgba(99,102,241,0.55);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: rgba(99,102,241,0.4);
+      background: var(--surface2);
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── BRANDS SECTION ── */
+    .brands-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5.5rem 2rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent2);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 520px;
+      line-height: 1.75;
+      margin-bottom: 3rem;
+    }
+
+    .brands-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .brand-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .brand-card.vindom::after { background: radial-gradient(ellipse at top left, rgba(124,58,237,0.08), transparent 60%); }
+    .brand-card.layered::after { background: radial-gradient(ellipse at top left, rgba(0,229,255,0.06), transparent 60%); }
+    .brand-card.boba::after { background: radial-gradient(ellipse at top left, rgba(239,68,68,0.06), transparent 60%); }
+    .brand-card.games::after { background: radial-gradient(ellipse at top left, rgba(52,211,153,0.08), transparent 60%); }
+
+    .brand-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+    }
+
+    .brand-card:hover::after { opacity: 1; }
+
+    .brand-card.vindom:hover { border-color: rgba(124,58,237,0.45); }
+    .brand-card.layered:hover { border-color: rgba(0,229,255,0.35); }
+    .brand-card.boba:hover { border-color: rgba(239,68,68,0.35); }
+    .brand-card.games:hover { border-color: rgba(52,211,153,0.45); }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .brand-icon {
+      width: 52px; height: 52px;
+      border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .vindom .brand-icon { background: rgba(124,58,237,0.15); }
+    .layered .brand-icon { background: rgba(0,229,255,0.1); }
+    .boba .brand-icon { background: rgba(239,68,68,0.1); }
+    .games .brand-icon { background: rgba(52,211,153,0.12); }
+
+    .brand-name-tag h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-name-tag .brand-type {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-top: 0.15rem;
+    }
+
+    .vindom .brand-type { color: rgba(167,139,250,0.7); }
+    .layered .brand-type { color: rgba(0,229,255,0.6); }
+    .boba .brand-type { color: rgba(239,68,68,0.6); }
+    .games .brand-type { color: rgba(52,211,153,0.75); }
+
+    .brand-title-block {
+      margin-top: 0.15rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-title-block .titles-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(52,211,153,0.7);
+      margin-bottom: 0.4rem;
+    }
+
+    .brand-title-block h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.4rem;
+    }
+
+    .brand-title-block p {
+      margin-bottom: 0.85rem;
+    }
+
+    .brand-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+
+    .brand-links {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      text-decoration: none;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: all 0.18s;
+    }
+
+    .brand-link-chip:hover {
+      color: var(--text);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .brand-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      margin-left: auto;
+      align-self: flex-start;
+    }
+
+    /* Overlay so a card can link out without nesting <a> tags around the chips. */
+    .brand-card-link {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: 18px;
+    }
+    .brand-header,
+    .brand-card > p,
+    .brand-title-block,
+    .brand-links {
+      position: relative;
+      z-index: 2;
+    }
+    .brand-links,
+    .brand-card > p a {
+      z-index: 3;
+    }
+
+    .status-live { background: rgba(29,185,84,0.12); color: #1db954; border: 1px solid rgba(29,185,84,0.2); }
+    .status-building { background: rgba(251,191,36,0.1); color: #fbbf24; border: 1px solid rgba(251,191,36,0.2); }
+
+    /* ── ABOUT ── */
+    .about-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5.5rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-text .section-desc { max-width: 100%; }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--accent3);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ── SMS OPT-IN ── */
+    .optin-section {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 5.5rem 2rem;
+      text-align: center;
+    }
+
+    .optin-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin-top: 2rem;
+      text-align: left;
+    }
+
+    .optin-methods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .optin-method {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .optin-method-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .optin-method h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .optin-method p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .optin-disclosures {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+    }
+
+    .optin-disclosures h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--accent3);
+    }
+
+    .optin-disclosures ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1rem;
+    }
+
+    .optin-disclosures li {
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.65;
+      padding: 0.35rem 0;
+      padding-left: 0;
+    }
+
+    .optin-legal {
+      color: #3a3a58;
+      font-size: 0.78rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .optin-legal a {
+      color: var(--accent2);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .optin-methods { grid-template-columns: 1fr; }
+    }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 5.5rem 2rem;
+      text-align: center;
+    }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      margin-top: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px; height: 300px;
+      background: radial-gradient(ellipse, rgba(99,102,241,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-card h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .contact-card > p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--accent3);
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      min-width: 280px;
+      justify-content: center;
+    }
+
+    .contact-item:hover {
+      border-color: rgba(99,102,241,0.5);
+      background: rgba(99,102,241,0.08);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-brand .brand-mark {
+      width: 28px; height: 28px;
+      font-size: 0.72rem;
+      border-radius: 6px;
+      box-shadow: none;
+    }
+
+    .footer-brand span {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 5px;
+      transition: all 0.15s;
+    }
+
+    .footer-nav a:hover { color: var(--accent3); }
+
+    .footer-copy {
+      color: #2a2a48;
+      font-size: 0.78rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      body > nav { padding: 0.75rem 1.25rem; }
+      .nav-links { display: none; }
+      .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .brands-grid { grid-template-columns: 1fr; }
+      .contact-item { min-width: unset; width: 100%; }
+    }
+  </style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "Organization",
+    "LocalBusiness"
+  ],
+  "name": "Particulate LLC",
+  "alternateName": [
+    "Particulate",
+    "Particulate LLC Consulting"
+  ],
+  "url": "https://particulatellc.com",
+  "logo": "https://particulatellc.com/logo.png",
+  "telephone": "+1-856-335-5537",
+  "email": "contact@particulatellc.com",
+  "description": "AI-powered consulting services for individuals and small businesses. Tax & accounting, retirement planning, health navigation, home buying, debt & credit, SEO & growth, and custom AI agent deployment.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Burlington County",
+    "addressRegion": "NJ",
+    "addressCountry": "US"
+  },
+  "areaServed": "US",
+  "priceRange": "$9-$699",
+  "sameAs": [],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Consulting Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Home Buyer Consultation",
+          "url": "https://particulatellc.com/consulting/home-buyer/"
+        },
+        "price": "9",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Health Navigation",
+          "url": "https://particulatellc.com/consulting/health-nav/"
+        },
+        "price": "9",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Debt & Credit Navigation",
+          "url": "https://particulatellc.com/consulting/debt-credit/"
+        },
+        "price": "9",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Tax & Accounting",
+          "url": "https://particulatellc.com/consulting/tax/"
+        },
+        "price": "29",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Retirement Planning",
+          "url": "https://particulatellc.com/consulting/retirement/"
+        },
+        "price": "29",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "SEO & Growth",
+          "url": "https://particulatellc.com/consulting/seo-growth/"
+        },
+        "price": "9",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "AI Agent Setup",
+          "url": "https://particulatellc.com/consulting/"
+        },
+        "price": "49",
+        "priceCurrency": "USD"
+      }
+    ]
+  }
+}
+</script>
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Particulate LLC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Particulate LLC is a New Jersey AI consulting firm that provides affordable, data-driven consulting services for home buying, tax, debt, SEO, retirement, estate planning, and AI agent setup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Particulate AI consulting cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our services range from $9 for quick checks to $1,499 for comprehensive plans. Most popular tiers are $29-$79. All payments processed securely via Stripe."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What makes AI consulting different from traditional consulting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AI consulting analyzes your specific situation using data, regulations, and best practices \u2014 then delivers personalized recommendations at a fraction of the cost of $150-500/hour traditional consulting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you serve clients outside New Jersey?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our core services are NJ-focused. However, our AI agent setup and SEO services are available nationwide."
+      }
+    }
+  ]
+}</script>
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SpeakableSpecification",
+  "cssSelector": [
+    ".service-description",
+    ".pricing-card h3",
+    ".faq-item h3"
+  ],
+  "xpath": [
+    "/html/head/title",
+    "/html/head/meta[@name='description']/@content"
+  ]
+}</script>
+  </head>
+<body>
+
+  <!-- NAV -->
+  

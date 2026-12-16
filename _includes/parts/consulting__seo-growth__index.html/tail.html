@@ -1,0 +1,80 @@
+
+
+  <script type="application/ld+json">[
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Particulate LLC \u2014 AI SEO & Growth Consultant",
+    "description": "AI-powered SEO consulting \u2014 technical audits, content strategy, link building, and analytics setup tied to measurable revenue.",
+    "url": "https://particulatellc.com/consulting/seo-growth/",
+    "email": "hello@particulatellc.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New Jersey",
+      "addressRegion": "NJ",
+      "addressCountry": "US"
+    },
+    "priceRange": "$9-$250",
+    "areaServed": "US",
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "Particulate LLC",
+      "url": "https://particulatellc.com"
+    },
+    "serviceType": "AI SEO Consulting"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://particulatellc.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Consulting",
+        "item": "https://particulatellc.com/consulting.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "AI SEO & Growth"
+      }
+    ]
+  }
+]</script>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    const form = document.getElementById('seoIntake');
+    form.addEventListener('submit', function(e) {
+      const btn = form.querySelector('.submit-btn');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+    });
+
+  </script>
+<script src="../../js/checkout.js"></script>
+<div id="intake-bot"></div>
+<script>
+  window.INTAKE_CONFIG = { service: 'seo-growth', autoOpenDelay: 10000 };
+  // Auto-open checkout from intake bot redirect
+  (function(){
+    var p=new URLSearchParams(window.location.search);
+    var c=p.get("checkout");
+    if(c){var pm={'seo-growth':{'basic': 'price_1TLyk0FCjIsAzbKcjMegHLD3', 'full': 'price_1TLyk0FCjIsAzbKcxxmrdKCq', 'guided': 'price_1TLyk0FCjIsAzbKcDnZSl7Kk'}};var pid=pm['seo-growth'][c];if(pid)checkout(pid);}
+  })();
+</script>
+<script src="/js/intake-bot.js"></script>
+</body>
+</html>

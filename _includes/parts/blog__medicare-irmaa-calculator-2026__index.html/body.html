@@ -1,0 +1,97 @@
+
+<div class="container">
+  <span class="tag">Health Navigation</span>
+  <h1>Medicare IRMAA Calculator 2026: What the Income Surcharges Really Cost</h1>
+  <p class="meta">October 16, 2026 · Particulate LLC · 8-minute read</p>
+
+  <p>Medicare's Annual Enrollment Period opened <strong>October 15, 2026</strong> and closes <strong>December 7</strong> — and for roughly 8% of beneficiaries, the most expensive line in their healthcare budget isn't the plan they're comparing. It's <strong>IRMAA</strong>: the Income-Related Monthly Adjustment Amount that stacks surcharges on top of your Part B and Part D premiums based on a tax return you filed two years ago.</p>
+  <p>The 2026 standard Part B premium is <strong>$202.90/month</strong>. But if your 2024 modified adjusted gross income crossed <strong>$109,000</strong> as a single filer ($218,000 joint), you're paying up to <strong>$487.00 more per month</strong> for Part B alone — plus up to $91.00 more for Part D. That's as much as <strong>$6,936 a year</strong> in surcharges, and it follows you regardless of which plan you pick during enrollment.</p>
+  <div class="highlight"><strong>The bracket edges are cliffs, not slopes.</strong> Single filer with 2024 MAGI of $109,000: zero surcharge. At $109,001, Part B jumps $81.20/month and Part D jumps $14.50/month — <strong>$1,148.40 a year for one dollar of income</strong>. The calculator below shows exactly where you sit.</div>
+  <p>Enter your <strong>2024 MAGI</strong> (adjusted gross income plus tax-exempt interest — the figure the IRS sent to Social Security) to see your 2026 brackets:</p>
+
+  <div class="tool" id="calc">
+    <h3>2026 Medicare IRMAA Calculator</h3>
+    <div class="row">
+      <div>
+        <label for="filing">Filing status on your 2024 return</label>
+        <select id="filing">
+          <option value="single">Single / Head of household / Qualifying surviving spouse</option>
+          <option value="joint">Married filing jointly</option>
+          <option value="mfs">Married filing separately (lived with spouse)</option>
+        </select>
+      </div>
+      <div>
+        <label for="magi">2024 MAGI (annual, $)</label>
+        <input type="number" id="magi" min="0" step="1000" inputmode="numeric" placeholder="e.g. 120000" />
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" type="button" onclick="recalc()">Calculate my surcharges</button>
+      <button class="btn btn-secondary" type="button" onclick="resetTool()">Reset</button>
+    </div>
+    <div class="result" id="result" style="display:none;"></div>
+    <p class="fineprint">All figures from CMS's official 2026 release (Nov 14, 2025). Standard Part B premium: $202.90/mo, $283 annual deductible. Part D surcharges are added to your plan's own premium. Educational tool — not Medicare, tax, or investment advice.</p>
+  </div>
+
+  <h2>How IRMAA works: the two-year lookback</h2>
+  <p>IRMAA is determined by your <strong>modified adjusted gross income from two years earlier</strong>. Your 2026 surcharges are set by your 2024 tax return — the one you filed in spring 2025. Social Security receives that number directly from the IRS, matches it against the bracket table CMS publishes each fall, and sends you a notice (initial determination) if a surcharge applies.</p>
+  <p>This two-year gap is why IRMAA surprises people. The Roth conversion you did in 2024, the business you sold, the large capital gains harvest — all of it shows up in your Medicare bill in 2026, even if your income has since collapsed. And the moves you make on <em>this</em> year's return control your <strong>2028</strong> surcharges.</p>
+
+  <h2>The 2026 IRMAA brackets (official CMS tables)</h2>
+  <p>Full Part B coverage — your total monthly Part B premium is the standard $202.90 plus the surcharge:</p>
+  <table>
+    <tr><th>Single MAGI (2024)</th><th>Joint MAGI (2024)</th><th>Part B surcharge</th><th>Part B total</th><th>Part D surcharge</th></tr>
+    <tr><td>≤ $109,000</td><td>≤ $218,000</td><td>$0.00</td><td>$202.90</td><td>$0.00</td></tr>
+    <tr><td>$109,001–$137,000</td><td>$218,001–$274,000</td><td>$81.20</td><td>$284.10</td><td>$14.50</td></tr>
+    <tr><td>$137,001–$171,000</td><td>$274,001–$342,000</td><td>$202.90</td><td>$405.80</td><td>$37.50</td></tr>
+    <tr><td>$171,001–$205,000</td><td>$342,001–$410,000</td><td>$324.60</td><td>$527.50</td><td>$60.40</td></tr>
+    <tr><td>$205,001–$499,999</td><td>$410,001–$749,999</td><td>$446.30</td><td>$649.20</td><td>$83.30</td></tr>
+    <tr><td>≥ $500,000</td><td>≥ $750,000</td><td>$487.00</td><td>$689.90</td><td>$91.00</td></tr>
+  </table>
+  <p>Married beneficiaries who <strong>lived with their spouse but filed separately</strong> face the harshest table in the tax code: no middle brackets at all. Above $109,000, the surcharge is $446.30/month (Part B) plus $83.30 (Part D); at $391,000 and up, $487.00 plus $91.00. If you're in this category, the filing-status decision is worth more than any plan change.</p>
+
+  <h2>The $1-over problem: bracket edges are cliffs</h2>
+  <p>IRMAA brackets have no phase-in. Cross a threshold by a single dollar and the full surcharge applies for the <em>entire year</em> — all twelve months, both Part B and Part D. The first edge is the steepest in percentage terms:</p>
+  <ul>
+    <li><strong>$109,000 → $109,001 (single):</strong> $95.70/month more = <strong>$1,148.40/year</strong></li>
+    <li><strong>$137,000 → $137,001:</strong> $144.70/month more = $1,736.40/year</li>
+    <li><strong>$171,000 → $171,001:</strong> $145.00/month more = $1,740.00/year</li>
+    <li><strong>$205,000 → $205,001:</strong> $144.60/month more = $1,735.20/year</li>
+    <li><strong>$499,999 → $500,000:</strong> $48.40/month more = $580.80/year</li>
+  </ul>
+  <p>That's why MAGI management matters more than plan shopping for beneficiaries near a boundary. Deferring a year-end bonus, harvesting a capital loss, or pushing a discretionary Roth conversion below a bracket edge can save four figures — on top of whatever the conversion itself does to your taxes.</p>
+
+  <h2>What you can change during open enrollment — and what you can't</h2>
+  <p>Between <strong>October 15 and December 7, 2026</strong>, you can switch Medicare Advantage plans, drop Medicare Advantage for Original Medicare (or back), and change Part D drug plans. Changes take effect <strong>January 1, 2027</strong>. What you cannot do: escape IRMAA by switching plans. The surcharge rides on top of whatever Part B and Part D coverage you hold.</p>
+  <p>What you <em>can</em> change is the <strong>future</strong> surcharge. Your 2026 tax return (filed in 2027) sets your <strong>2028</strong> brackets. For households hovering near an edge, this year-end is the planning window:</p>
+  <ul>
+    <li>Size any Roth conversion to land under a bracket edge — the interaction with your overall retirement plan matters more than the conversion alone (see our <a href="/blog/nj-retirement-planning-overlooked/">New Jersey retirement planning guide</a>).</li>
+    <li>Once you're 70½ and taking required minimum distributions, direct charitable gifts (QCDs) reduce AGI in a way itemized deductions don't.</li>
+    <li>Time large capital gains across tax years instead of stacking them into one.</li>
+    <li>Max traditional (not Roth) 401(k)/IRA/SEP contributions for any year you're within reach of an edge — MAGI counts income <em>after</em> those deductions.</li>
+  </ul>
+
+  <h2>How to appeal: Form SSA-44</h2>
+  <p>If a <strong>life-changing event</strong> has cut your income well below your two-year-old MAGI, you can ask Social Security to recompute using current income with <strong>Form SSA-44</strong> (Medicare Income-Related Monthly Adjustment Amount – Life-Changing Event). Qualifying events include retirement or reduced work hours, loss of income-producing property, loss of pension, an employer settlement, or divorce, plus a broad "other" category for circumstances like a large income drop. Approved appeals can lower your surcharge retroactively to the month after the event.</p>
+  <p>You cannot appeal simply because the brackets feel unfair, or because a one-time gain inflated one year. The event must genuinely and durably reduce your income. If that's you, file it <em>this</em> fall — don't wait for the December 7 plan deadline to think about it, since the SSA-44 process runs on its own track at Social Security, separate from enrollment.</p>
+
+  <h2>Deadlines that matter</h2>
+  <table>
+    <tr><th>Date</th><th>What happens</th></tr>
+    <tr><td><strong>October 15, 2026</strong></td><td>Medicare Annual Enrollment Period opens</td></tr>
+    <tr><td><strong>December 7, 2026</strong></td><td>AEP closes — last day to switch MA or Part D plans for 2027</td></tr>
+    <tr><td><strong>January 1, 2027</strong></td><td>New plan choices take effect</td></tr>
+    <tr><td><strong>Fall 2027</strong></td><td>2028 IRMAA determination from your 2026 return lands</td></tr>
+  </table>
+
+  <h2>Why this matters for the pre-65 crowd too</h2>
+  <p>The MAGI brackets that produce IRMAA at 65 are the same income levers that govern Marketplace subsidies before it. If you're 60–64 and buying your own coverage, the <a href="/blog/aca-subsidy-calculator-2027/">ACA subsidy calculator for 2027</a> shows the opposite cliff — the one where crossing 400% of the poverty line zeroes out premium tax credits. Planning both boundaries together is the difference between a smooth glide into Medicare and a five-figure surprise.</p>
+
+  <div class="cta-box">
+    <h3>Don't want to run this math alone?</h3>
+    <p>IRMAA sits at the intersection of Medicare rules and tax strategy — exactly where a wrong assumption costs the most. Our Health Navigation service walks you through bracket management, SSA-44 appeals, and open enrollment decisions with your actual numbers in front of us.</p>
+    <a class="cta-btn" href="/consulting/health-nav/">Explore Health Navigation →</a>
+  </div>
+
+  <p>Related reading: <a href="/blog/aca-subsidy-calculator-2027/">ACA Subsidy Calculator 2027</a> · <a href="/blog/social-security-claiming-age-calculator-2026/">Social Security claiming calculator</a> · <a href="/blog/urgent-care-vs-er-overpaying/">Urgent care vs ER without overpaying</a></p>
+</div>

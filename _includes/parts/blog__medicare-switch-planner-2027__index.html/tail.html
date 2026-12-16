@@ -1,0 +1,97 @@
+
+<script>
+var PART_D_CAP_2027 = 2400;
+var MOOP_MEDIAN_2027 = 6550;
+var MOOP_MAX_2027 = 9850;
+function engine(input) {
+  var usageMap = { low: 1200, medium: 4500, high: 12000 };
+  var u = input.usage in usageMap ? usageMap[input.usage] : 4500;
+  var medigapPrem = Math.max(0, Number(input.medigapPrem) || 0);
+  var maPrem = Math.max(0, Number(input.maPrem) || 0);
+  var moop = Math.max(0, Number(input.moop) || MOOP_MEDIAN_2027);
+  if (moop > MOOP_MAX_2027) moop = MOOP_MAX_2027;
+  var rx = Math.max(0, Number(input.rx) || 0);
+  var rxCapped = Math.min(rx, PART_D_CAP_2027);
+  return {
+    usage: u,
+    moop: moop,
+    maCost: maPrem * 12 + Math.min(u, moop) + rxCapped,
+    medigapCost: medigapPrem * 12 + rxCapped,
+    originalOnlyCost: 0.2 * u + rxCapped,
+    originalOnlyWorst: null,
+    rx: rx,
+    rxCapped: rxCapped
+  };
+}
+function daysLeft() {
+  var deadline = new Date(2026, 11, 7);
+  var now = new Date();
+  var d = Math.ceil((deadline - now) / 86400000);
+  return d;
+}
+function fmt(x) { return '$' + Math.round(x).toLocaleString('en-US'); }
+function recalc() {
+  var input = {
+    current: document.getElementById('current').value,
+    usage: document.getElementById('usage').value,
+    medigapPrem: document.getElementById('medigap-prem').value,
+    maPrem: document.getElementById('ma-prem').value,
+    moop: document.getElementById('ma-moop').value,
+    rx: document.getElementById('rx').value
+  };
+  localStorage.setItem('maSwitch2027', JSON.stringify(input));
+  var r = engine(input);
+  var d = daysLeft();
+  var out = document.getElementById('result');
+  var h = '<div class="hero">' + (d > 0 ? d + ' days left to switch' : 'Open Enrollment has closed') + '</div>';
+  h += '<div class="sub">Estimated 2027 annual cost by path (premiums + medical exposure + capped drug exposure)</div>';
+  h += '<div class="line"><span>Medicare Advantage path</span><span>' + fmt(r.maCost) + ' / yr</span></div>';
+  h += '<div class="line"><span>Original + Medigap path</span><span>' + fmt(r.medigapCost) + ' / yr</span></div>';
+  h += '<div class="line"><span>Original Medicare alone (no supplement)</span><span>' + fmt(r.originalOnlyCost) + ' typical — uncapped</span></div>';
+  var paths = [
+    { name: 'Medicare Advantage', cost: r.maCost },
+    { name: 'Original Medicare + Medigap', cost: r.medigapCost },
+    { name: 'Original Medicare alone', cost: r.originalOnlyCost }
+  ];
+  paths.sort(function (a, b) { return a.cost - b.cost; });
+  var cheapest = paths[0];
+  if (input.current === 'medigap') {
+    h += '<div class="note"><strong>Cheapest path on paper: ' + cheapest.name + ' (' + fmt(cheapest.cost) + ').</strong> But you currently hold Medigap — the cheapest option is not the same as the right one.</div>';
+    h += '<div class="warn"><strong>⚠ The one-way door:</strong> if you drop Medigap for Advantage now, returning to Original Medicare later means re-applying for Medigap, and in most states insurers can underwrite your health — deny you, or price the policy around your diagnoses. You also keep federal trial rights only during your first 12 months in Advantage. Switch only if you accept that trade for good.</div>';
+  } else if (input.current === 'original') {
+    h += '<div class="note"><strong>Cheapest path on paper: ' + cheapest.name + ' (' + fmt(cheapest.cost) + ').</strong> You currently have no supplement, which means the 20% Part B coinsurance runs with no cap — a hospitalization year is exactly what that exposure looks like (' + fmt(0.2 * r.usage) + ' at your current usage estimate, but uncapped in the bad scenario).</div>';
+    h += '<div class="warn"><strong>⚠ Close the gap on purpose:</strong> either buy Medigap (if you\'re inside your 6-month open enrollment, it\'s guaranteed issue — outside it, apply and get approved BEFORE you need it) or move to an Advantage plan that caps you at ' + fmt(r.moop) + '. Don\'t stay naked on Original Medicare if a five-figure surprise would sink you.</div>';
+  } else {
+    h += '<div class="note"><strong>Cheapest path on paper: ' + cheapest.name + ' (' + fmt(cheapest.cost) + ').</strong> You\'re already in Advantage: you can switch to a different Advantage plan or back to Original Medicare by <strong>December 7</strong> — and you get exactly one more one-shot change January 1 – March 31, 2027.</div>';
+    if (paths[0].name === 'Original Medicare + Medigap') {
+      h += '<div class="warn"><strong>⚠ Before you drop Advantage for Medigap:</strong> apply for the Medigap policy FIRST. Outside limited trial rights, insurers in most states can underwrite and deny — approval before you switch is the only order of operations that protects you.</div>';
+    }
+  }
+  if (r.rx > PART_D_CAP_2027) {
+    h += '<div class="note"><strong>Drug cap working for you:</strong> your estimated drug spending of ' + fmt(r.rx) + ' is capped at ' + fmt(PART_D_CAP_2027) + ' under 2027 Part D rules, on every path. But check the formulary tiers — the route to the cap differs plan by plan.</div>';
+  }
+  out.innerHTML = h;
+  out.style.display = 'block';
+}
+function resetTool() {
+  ['medigap-prem', 'ma-prem', 'ma-moop', 'rx'].forEach(function (id) { document.getElementById(id).value = ''; });
+  document.getElementById('result').style.display = 'none';
+  localStorage.removeItem('maSwitch2027');
+}
+(function () {
+  try {
+    var saved = JSON.parse(localStorage.getItem('maSwitch2027') || 'null');
+    if (saved) {
+      document.getElementById('current').value = saved.current || 'medigap';
+      document.getElementById('usage').value = saved.usage || 'medium';
+      document.getElementById('medigap-prem').value = saved.medigapPrem || '';
+      document.getElementById('ma-prem').value = saved.maPrem || '';
+      document.getElementById('ma-moop').value = saved.moop || '';
+      document.getElementById('rx').value = saved.rx || '';
+      recalc();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
