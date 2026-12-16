@@ -7,5 +7,7 @@
   because Jekyll strips leading whitespace from page content.)
   hub_chrome: true  -> consulting pages: shared hub nav + shared hub footer.
   hub_chrome: false -> every other page: its own original nav + footer, unchanged.
-  passthrough: true -> redirect stubs (/privacy/, /terms/): output unchanged.
-{%- endcomment -%}{% if page.passthrough %}{{ content }}{% else %}{% include head.html %}{% if page.hub_chrome %}{% include nav.html %}{% else %}{% include {{ page.nav_part }} %}{% endif %}{% include {{ page.body_part }} %}{% if page.hub_chrome %}{% include footer.html %}{% elsif page.footer_part %}{% include {{ page.footer_part }} %}{% endif %}{% include {{ page.tail_part }} %}{% endif %}
+  passthrough: true -> redirect stubs (/privacy/, /terms/) and the noindex placeholder
+                       (/blog/debt-payoff-strategies-2026/): output unchanged, except that
+                       the GA4 tag is inserted before </head> so every page carries it.
+{%- endcomment -%}{% if page.passthrough %}{% capture ga4_tag %}{% include ga4.html %}{% endcapture %}{% assign ga4_before_head_end = ga4_tag | append: '</head>' %}{{ content | replace_first: '</head>', ga4_before_head_end }}{% else %}{% include head.html %}{% if page.hub_chrome %}{% include nav.html %}{% else %}{% include {{ page.nav_part }} %}{% endif %}{% include {{ page.body_part }} %}{% if page.hub_chrome %}{% include footer.html %}{% elsif page.footer_part %}{% include {{ page.footer_part }} %}{% endif %}{% include {{ page.tail_part }} %}{% endif %}

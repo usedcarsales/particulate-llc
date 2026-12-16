@@ -1,1 +1,9 @@
-{%- comment -%}Shared head include. Phase 1: emits the page's original <head> unchanged.{%- endcomment -%}{% include {{ page.head_part }} %}
+{%- comment -%}
+  Shared head include. Emits the page's original <head> unchanged, then inserts the
+  Google Analytics 4 tag (ga4.html) immediately before </head>. Every page's head part
+  contains exactly one </head>, so the tag appears exactly once per page.
+{%- endcomment -%}
+{%- capture ga4_tag %}{% include ga4.html %}{% endcapture -%}
+{%- capture original_head %}{% include {{ page.head_part }} %}{% endcapture -%}
+{%- assign ga4_before_head_end = ga4_tag | append: '</head>' -%}
+{{- original_head | replace_first: '</head>', ga4_before_head_end -}}
