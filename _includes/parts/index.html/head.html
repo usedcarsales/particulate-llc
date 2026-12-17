@@ -104,13 +104,13 @@
 
     /* ── HERO ── */
     .hero {
-      min-height: 100vh;
+      min-height: auto;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 8rem 2rem 5rem;
+      padding: 5rem 2rem 5rem;
       position: relative;
       overflow: hidden;
     }
@@ -706,7 +706,10 @@
     /* ── RESPONSIVE ── */
     @media (max-width: 768px) {
       body > nav { padding: 0.75rem 1.25rem; }
-      .nav-links { display: none; }
+      /* Mobile: keep only Books and Apps visible */
+      .nav-links { display: flex; gap: 0; }
+      .nav-links a { display: none; }
+      .nav-links a.nav-keep { display: inline-block; padding: 0.4rem 0.6rem; font-size: 0.85rem; }
       .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
       .about-stats { grid-template-columns: 1fr 1fr; }
     }
