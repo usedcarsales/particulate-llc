@@ -1,0 +1,24 @@
+{%- assign pd_url = site.data.books.paid_down.amazon_url | strip -%}
+<main class="hub-main">
+<nav class="hub-breadcrumb" aria-label="Breadcrumb">
+<a href="/">Home</a> &rsaquo; <a href="/books/">Books</a> &rsaquo; <span>Paid Down</span>
+</nav>
+<article class="hub-product">
+  <div class="hub-product__cover"><img src="/assets/books/paid-down-cover.jpg" width="618" height="800" alt="Paid Down paperback cover" /></div>
+  <div>
+    <p class="hub-kicker hub-meta">Particulate Press</p>
+    <h1>Paid Down</h1>
+    <p>A debt payoff and credit rebuild planner with snowball and avalanche trackers, 36 monthly budgets, credit report worksheets and dispute letter templates. 8.5 x 11 in paperback.</p>
+    <div class="hub-actions" style="margin-top:1rem">
+      {%- comment -%}PAID DOWN LINK PREP: set amazon_url in _data/books.yml (one line) once Amazon approves the paperback.{%- endcomment -%}
+      {%- if pd_url != "" %}
+      <a class="hub-btn" href="{{ pd_url }}" rel="noopener">Get it on Amazon</a>
+      {%- else %}
+      <span class="hub-badge hub-badge--soon">Coming soon &middot; In review on Amazon</span>
+      {%- endif %}
+    </div>
+    <p class="hub-disclaimer" style="margin-top:.8rem">Not financial or legal advice.</p>
+    <p style="margin-top:1rem"><a href="/books/">See all Particulate Press books</a></p>
+  </div>
+</article>
+</main>

@@ -1,0 +1,10 @@
+# Particulate Press book links.
+# PAID DOWN LINK PREP: when Amazon approves the Paid Down paperback, put its plain,
+# untagged Amazon URL here (for example https://www.amazon.com/dp/ASIN), in ONE line.
+# While amazon_url is empty, /books/ and /books/paid-down/ show "Coming soon" with no buy link.
+# Never add a price, a tag parameter or promotional copy for Paid Down.
+paid_down:
+  title: "Paid Down"
+  full_title: "Paid Down: A Debt Payoff and Credit Rebuild Planner with Snowball and Avalanche Trackers, 36 Monthly Budgets, Credit Report Worksheets and Dispute Letter Templates"
+  cover: /assets/books/paid-down-cover.jpg
+  amazon_url: ""
