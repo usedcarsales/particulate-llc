@@ -1,0 +1,25 @@
+---
+layout: null
+permalink: /blog/feed.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Particulate LLC Blog</title>
+    <link>https://particulatellc.com/blog/</link>
+    <atom:link href="https://particulatellc.com/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Practical guides and insights on every topic from Particulate LLC.</description>
+    <language>en-us</language>
+    {%- assign feed_posts = site.data.blog.posts | sort: "date" | reverse %}
+    {%- for post in feed_posts %}
+    <item>
+      <title>{{ post.title | escape }}</title>
+      <link>https://particulatellc.com{{ post.url }}</link>
+      <guid isPermaLink="true">https://particulatellc.com{{ post.url }}</guid>
+      <description>{{ post.description | escape }}</description>
+      <category>{{ post.tag | escape }}</category>
+      <pubDate>{{ post.date | date: "%a, %d %b %Y" }} 09:00:00 -0500</pubDate>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

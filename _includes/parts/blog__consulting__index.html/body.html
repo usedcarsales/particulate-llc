@@ -1,0 +1,25 @@
+    <section class="blog-header">
+        <h1>Consulting</h1>
+        <p>Practical guides and calculators on taxes, retirement, estate and probate, health coverage, home buying, and AI for small businesses.</p>
+    </section>
+
+    {% include blog-chips.html current="consulting" %}
+
+    <section class="blog-grid">
+    {%- assign cposts = site.data.blog.posts | where: "category", "consulting" %}
+    {%- for post in cposts %}
+        <div class="blog-card">
+            <span class="blog-tag">{{ post.tag }}</span>
+            <h3><a href="{{ post.url }}">{{ post.title | escape }}</a></h3>
+            <p>{{ post.description | escape }}</p>
+            <span class="read-more">{{ post.more }}</span>
+        </div>
+    {%- endfor %}
+    </section>
+
+    <section class="blog-footer-cta">
+        <h2>Need personalized guidance?</h2>
+        <p>Our AI agents can help with tax, retirement, home buying, debt, health navigation, and more.</p>
+        <a href="/consulting/" class="hero-cta" style="display:inline-flex;">Explore Consulting Services →</a>
+        <p style="margin-top:1.5rem"><a href="/blog/consulting/feed.xml">Consulting RSS feed</a></p>
+    </section>

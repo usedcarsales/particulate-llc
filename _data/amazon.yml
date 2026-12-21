@@ -1,0 +1,20 @@
+# Central Amazon Associates settings for particulatellc.com.
+# Every visible Amazon link on the site goes through _includes/amazon_url.html, which reads this file.
+#
+# HOLD: keep enabled false and the tracking IDs blank until James reapplies to Amazon Associates
+# under Particulate LLC and approves turning tags on. While enabled is false, every Amazon link
+# is output as a clean, untagged URL and the Associates disclosure stays hidden.
+#
+# To turn tagging on later:
+#   1. Fill in the tracking IDs below (for example particulatepress-20 and layeredup-20).
+#   2. Set enabled: true.
+# Then every Amazon link site-wide carries its tracking ID and the disclosure appears in the footers.
+enabled: false
+
+tracking_ids:
+  # Particulate Press books (/books/ and the book pages)
+  books: ""
+  # Layered Up 3D prints and gear
+  layered_up: ""
+  # Any other Amazon link
+  default: ""

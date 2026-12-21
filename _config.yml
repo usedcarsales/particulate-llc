@@ -3,9 +3,7 @@
 title: Particulate LLC
 url: "https://particulatellc.com"
 
-# Show the Amazon Associates disclosure in the shared footer only once tagged
-# affiliate links exist on the site. None exist yet.
-amazon_associates_links: false
+# The Amazon Associates disclosure and link tagging are controlled by _data/amazon.yml.
 
 # Keep the hand-maintained sitemap.xml (real lastmod dates) instead of a generated one.
 # jekyll-sitemap / jekyll-feed / jekyll-seo-tag are added in later phases if wanted.

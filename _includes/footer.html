@@ -1,7 +1,7 @@
 {%- comment -%}
   Shared hub footer (consulting pages in Phase 1).
   Page-specific legal disclaimers from the original footer are kept via page.footer_notes.
-  The Amazon Associates disclosure is only shown when site.amazon_associates_links is true
+  The Amazon Associates disclosure is only shown when site.data.amazon.enabled is true
   (no tagged links exist yet). No prices, no personal or founder references.
 {%- endcomment -%}
 <style>
@@ -29,8 +29,6 @@
   <div class="hub-footer__notes">
 {% include {{ page.footer_notes }} %}  </div>
   {%- endif %}
-  {%- if site.amazon_associates_links %}
-  <p class="hub-footer__disclosure">As an Amazon Associate, Particulate LLC earns from qualifying purchases.</p>
-  {%- endif %}
+  {% include amazon_disclosure.html %}
   <p class="hub-footer__copy">&copy; {{ site.time | date: "%Y" }} Particulate LLC &middot; New Jersey</p>
 </footer>

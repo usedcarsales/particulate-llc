@@ -13,7 +13,7 @@
   <a class="hub-card__cover" href="/books/bedside-light/"><img src="/assets/books/bedside-light-cover.jpg" width="618" height="800" alt="Bedside Light paperback cover" loading="lazy" /></a>
   <h3><a href="/books/bedside-light/">Bedside Light</a></h3>
   <p>A family record-keeping log for medicines, sick days and doctor visits. 8.5 x 11 in paperback.</p>
-  <a class="hub-btn" href="https://www.amazon.com/dp/B0HW9TMD81" rel="noopener">Get it on Amazon</a>
+  <a class="hub-btn" {% capture amz_href %}{% include amazon_url.html url="https://www.amazon.com/dp/B0HW9TMD81" program="books" %}{% endcapture %}href="{{ amz_href | strip }}" rel="noopener">Get it on Amazon</a>
   <p class="hub-actions"><a href="/books/bedside-light/">About this book</a></p>
   <p class="hub-disclaimer">A record-keeping tool, not medical advice. Always follow your doctor.</p>
 </article>
@@ -21,17 +21,18 @@
   <a class="hub-card__cover" href="/books/quiet-thanks-at-dawn/"><img src="/assets/books/quiet-thanks-at-dawn-cover.jpg" width="533" height="800" alt="Quiet Thanks at Dawn paperback cover" loading="lazy" /></a>
   <h3><a href="/books/quiet-thanks-at-dawn/">Quiet Thanks at Dawn</a></h3>
   <p>A guided 90-day morning gratitude journal. 6 x 9 in paperback.</p>
-  <a class="hub-btn" href="https://www.amazon.com/dp/B0HW9DK4F8" rel="noopener">Get it on Amazon</a>
+  <a class="hub-btn" {% capture amz_href %}{% include amazon_url.html url="https://www.amazon.com/dp/B0HW9DK4F8" program="books" %}{% endcapture %}href="{{ amz_href | strip }}" rel="noopener">Get it on Amazon</a>
   <p class="hub-actions"><a href="/books/quiet-thanks-at-dawn/">About this book</a></p>
 </article>
 <article class="hub-card">
   <a class="hub-card__cover" href="/books/paid-down/"><img src="/assets/books/paid-down-cover.jpg" width="618" height="800" alt="Paid Down paperback cover" loading="lazy" /></a>
   {%- assign pd_url = site.data.books.paid_down.amazon_url | strip -%}
+{%- capture pd_href %}{% include amazon_url.html url=pd_url program="books" %}{% endcapture -%}
   {%- if pd_url == "" %}<span class="hub-badge hub-badge--soon">Coming soon &middot; In review on Amazon</span>{%- endif %}
   <h3><a href="/books/paid-down/">Paid Down</a></h3>
   <p>A debt payoff and credit rebuild planner with snowball and avalanche trackers. 8.5 x 11 in paperback.</p>
   {%- if pd_url != "" %}
-  <a class="hub-btn" href="{{ pd_url }}" rel="noopener">Get it on Amazon</a>
+  <a class="hub-btn" href="{{ pd_href | strip }}" rel="noopener">Get it on Amazon</a>
   {%- endif %}
   <p class="hub-actions"><a href="/books/paid-down/">About this book</a></p>
   <p class="hub-disclaimer">Not financial or legal advice.</p>
