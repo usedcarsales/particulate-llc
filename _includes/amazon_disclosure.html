@@ -1,0 +1,7 @@
+{%- comment -%}
+  Amazon Associates disclosure slot. Hidden while site.data.amazon.enabled is false.
+  include.style: optional inline style for page footers that are not the shared hub footer.
+{%- endcomment -%}
+{%- if site.data.amazon.enabled %}
+  <p class="amazon-disclosure"{% if include.style %} style="{{ include.style }}"{% endif %}>As an Amazon Associate, Particulate LLC earns from qualifying purchases.</p>
+{%- endif -%}

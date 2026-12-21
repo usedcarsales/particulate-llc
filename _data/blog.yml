@@ -1,0 +1,178 @@
+# Blog posts, categories and tags (hub Phase 4). Metadata only: post URLs never change.
+# Order here is the order shown on /blog/ (newest first, same order as before Phase 4).
+# The held post /blog/debt-payoff-strategies-2026/ is deliberately NOT listed (hidden until legal review).
+categories:
+  - slug: consulting
+    name: Consulting
+    description: Practical guides and calculators on taxes, retirement, estate and probate, health coverage, home buying, and AI for small businesses.
+  - slug: books-guides
+    name: Books & Guides
+    description: Guides and how-tos about Particulate Press books, journals and planners.
+  - slug: 3d-printing
+    name: 3D Printing
+    description: 3D printing projects, timelapses and ideas from Layered Up.
+  - slug: games
+    name: Games
+    description: News and guides from Vindom Games and Particulate Games.
+posts:
+  - url: /blog/medicare-switch-planner-2027/
+    title: "Medicare Switch Planner 2027: Change Plans Before December 7?"
+    description: "Open enrollment runs Oct 15 – Dec 7. Compare Advantage vs Original + Medigap with the real 2027 caps — $9,850 MA out-of-pocket max, $2,400 drug cap — and see the Medigap one-way door before you switch."
+    date: 2026-10-22
+    category: consulting
+    tag: "Health Navigation"
+    more: "Compare your paths →"
+  - url: /blog/social-security-cola-2027-calculator/
+    title: "Social Security COLA 2027: Your 3.6% Raise, Calculated to the Dollar"
+    description: "The 2027 COLA is 3.6% (announced Oct 14). Calculate your exact January 2027 check — Medicare-premium offset, tax torpedo, and earnings-test limits included."
+    date: 2026-10-21
+    category: consulting
+    tag: "Retirement"
+    more: "Try the calculator →"
+  - url: /blog/nj-inheritance-tax-calculator-2026/
+    title: "NJ Inheritance Tax Calculator 2026: Who Actually Owes"
+    description: "NJ estate tax is $0 — but the inheritance tax lives. Free calculator with official Class A/C/D rate tables: spouses and kids pay nothing, siblings pay 11–16%, nieces and friends 15–16%, plus the 8-month filing clock."
+    date: 2026-10-20
+    category: consulting
+    tag: "Estate & Probate"
+    more: "Calculate the tax →"
+  - url: /blog/open-enrollment-2027-health-insurance-deadlines/
+    title: "Open Enrollment 2027: Every Health Insurance Deadline on One Calendar"
+    description: "Medicare AEP ends Dec 7, HealthCare.gov ends Jan 15, Get Covered NJ ends Jan 31. Free deadline calculator shows exactly when your coverage starts — and what missing December 15 actually costs you."
+    date: 2026-10-19
+    category: consulting
+    tag: "Health Navigation"
+    more: "Check your deadline →"
+  - url: /blog/january-15-estimated-tax-deadline-2027/
+    title: "January 15 Estimated Tax Deadline: The Q4 Payment and Your Safe Harbor"
+    description: "The January 15, 2027 deadline that actually closes your 2026 tax year — safe harbors explained (90% vs 100%/110%), the per-quarter penalty trap, and a free safe-harbor calculator."
+    date: 2026-10-18
+    category: consulting
+    tag: "Tax & Accounting"
+    more: "Check your numbers →"
+  - url: /blog/medicare-irmaa-calculator-2026/
+    title: "Medicare IRMAA Calculator 2026: What the Income Surcharges Really Cost"
+    description: "Free 2026 IRMAA calculator with official CMS brackets — see what $1 over a bracket costs (up to $1,148/yr), how the two-year MAGI lookback works, and when Form SSA-44 can lower your surcharge. Before the December 7 deadline."
+    date: 2026-10-16
+    category: consulting
+    tag: "Health Navigation"
+    more: "Run your bracket →"
+  - url: /blog/aca-subsidy-calculator-2027/
+    title: "ACA Subsidy Calculator 2027: Did You Fall Off the 400% Cliff?"
+    description: "The enhanced subsidies expired — the 400% FPL cliff is back. Calculate your 2027 premium tax credit with the official Rev. Proc. 2026-26 percentages before open enrollment opens November 1."
+    date: 2026-10-15
+    category: consulting
+    tag: "Health Navigation"
+    more: "Calculate my subsidy →"
+  - url: /blog/irs-late-filing-penalty-calculator-2026/
+    title: "IRS Late Filing & Late Payment Penalty Calculator"
+    description: "Free IRS penalty calculator — the 5%/month failure-to-file clock, the 0.5%/month pay penalty, the $525 60-day minimum, and 7% interest compounded daily."
+    date: 2026-10-14
+    category: consulting
+    tag: "Tax & Accounting"
+    more: "Calculate the penalty →"
+  - url: /blog/nj-executor-fee-calculator-2026/
+    title: "NJ Executor Fee Calculator: What Does an Executor Get Paid?"
+    description: "Free executor commission calculator — NJ's statutory 5% / 3.5% / 2% scale, the 6% income commission, co-executor costs, and the tax math behind waiving the fee."
+    date: 2026-10-13
+    category: consulting
+    tag: "Estate & Probate"
+    more: "Calculate the commission →"
+  - url: /blog/nj-probate-checklist-2026/
+    title: "NJ Probate Checklist: 30 Steps to Settle a New Jersey Estate"
+    description: "Free interactive checklist — every step after a death in New Jersey, filtered to your situation. Surrogate filing fees, the 10-day Will deadline, probate vs. non-probate assets, and executor liability."
+    date: 2026-10-11
+    category: consulting
+    tag: "Estate & Probate"
+    more: "Use the checklist →"
+  - url: /blog/social-security-claiming-age-calculator-2026/
+    title: "When Should You Claim Social Security? 2026 Claiming-Age Calculator + Break-Even Math"
+    description: "Free 2026 claiming-age calculator — real reduction/delayed-credit math, earnings test, tax torpedo, and the age-80.3 break-even most people get wrong. Run your real numbers before you file."
+    date: 2026-10-10
+    category: consulting
+    tag: "Retirement"
+    more: "Try the calculator →"
+  - url: /blog/how-much-house-can-i-afford-2026/
+    title: "How Much House Can I Afford in 2026? Calculator + Rate Reality Check"
+    description: "Free 2026 affordability calculator with real DTI caps, loan limits, and PMI math — plus what 7.4% rates did to your buying power (−$27,000 for the same buyer)."
+    date: 2026-10-09
+    category: consulting
+    tag: "Home Buying"
+    more: "Try the calculator →"
+  - url: /blog/october-15-tax-extension-deadline/
+    title: "The October 15 Extension Deadline: What Actually Happens If You Miss It"
+    description: "What the October 15 extension deadline does and doesn't mean, the penalty math that punishes non-filing 10x harder than non-payment, and what to do if you missed it."
+    date: 2026-10-06
+    category: consulting
+    tag: "Tax & Accounting"
+    more: "Read more →"
+  - url: /blog/q4-tax-moves-before-january-1/
+    title: "Q4 Tax Moves to Make Before January 1"
+    description: "Safe harbor math, retirement contribution deadlines, deduction bunching, and loss harvesting — the five year-end moves that actually save money, with worked numbers."
+    date: 2026-10-05
+    category: consulting
+    tag: "Tax & Accounting"
+    more: "Read more →"
+  - url: /blog/seo-self-audit-before-2027-budget/
+    title: "How to Audit Your Own SEO Before 2027 Budget Planning"
+    description: "A 31-point SEO self-audit you can run in 30 minutes before you write your 2027 marketing budget — five buckets, honest scoring, and what each score range means."
+    date: 2026-10-04
+    category: consulting
+    tag: "SEO & Growth"
+    more: "Read more →"
+  - url: /blog/2026-tax-season-nj-small-business/
+    title: "2026 Tax Season: What NJ Small Business Owners Are Missing"
+    description: "NJ small business owners are leaving thousands in deductions on the table — home office, vehicle, and startup costs you might be missing."
+    date: 2026-04-12
+    category: consulting
+    tag: "Tax & Accounting"
+    more: "Read more →"
+  - url: /blog/ai-audit-business-2026/
+    title: "Why Your Business Needs an AI Audit in 2026"
+    description: "Most businesses are spending 30+ hours per week on tasks an AI agent could handle. Here's how to find out what you're wasting time on."
+    date: 2026-04-12
+    category: consulting
+    tag: "AI Automation"
+    more: "Read more →"
+  - url: /blog/ai-consultancies-not-found-on-google/
+    title: "Why Most AI Consultancies Can't Be Found on Google"
+    description: "AI consultancies are everywhere — but most are invisible on Google. Here's why their SEO fails and what actually works."
+    date: 2026-04-12
+    category: consulting
+    tag: "SEO & Growth"
+    more: "Read more →"
+  - url: /blog/first-time-home-buyer-nj-2026/
+    title: "What First-Time Home Buyers in NJ Need to Know in 2026"
+    description: "First-time home buyer in New Jersey? Here's what the process actually looks like — from pre-approval to closing day."
+    date: 2026-04-12
+    category: consulting
+    tag: "Home Buying"
+    more: "Read more →"
+  - url: /blog/nj-retirement-planning-overlooked/
+    title: "NJ Retirement Planning — What Most People Overlook"
+    description: "Retirement planning in New Jersey? Most people miss the biggest opportunities — pensions, catch-up contributions, and tax-advantaged accounts."
+    date: 2026-04-12
+    category: consulting
+    tag: "Retirement"
+    more: "Read more →"
+  - url: /blog/urgent-care-vs-er-overpaying/
+    title: "How to Navigate Urgent Care vs ER Without Overpaying"
+    description: "Going to the ER when you should go to urgent care costs $2,000+ extra. Here's how to know the difference and save money."
+    date: 2026-04-12
+    category: consulting
+    tag: "Health Navigation"
+    more: "Read more →"
+  - url: /blog/what-to-do-when-someone-dies-nj/
+    title: "What to Do When Someone Dies in New Jersey — Step-by-Step Guide"
+    description: "A practical guide for New Jersey families navigating death, probate, and estate administration — what to do first and what can wait."
+    date: 2026-04-16
+    category: consulting
+    tag: "Estate & Probate"
+    more: "Read more →"
+  - url: /blog/ai-small-business-consultant-nj/
+    title: "Why NJ Small Businesses Are Hiring AI Consultants in 2026"
+    description: "How NJ small businesses use AI agents to automate operations, reduce costs, and scale — from lead qualification to financial processing."
+    date: 2026-04-19
+    category: consulting
+    tag: "AI Consulting"
+    more: "Read more →"

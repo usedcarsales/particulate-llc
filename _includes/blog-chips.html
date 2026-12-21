@@ -1,0 +1,17 @@
+{%- comment -%}
+  Category filter chips for /blog/ and the category pages (hub Phase 4).
+  include.current = slug of the category being viewed ("" on /blog/).
+  A category with no listed posts is shown as "Coming soon" text, never as a link.
+{%- endcomment -%}
+<nav class="blog-cats" aria-label="Blog categories">
+  <a href="/blog/" class="blog-cat{% if include.current == "" %} is-active{% endif %}"{% if include.current == "" %} aria-current="page"{% endif %}>All topics</a>
+  {%- for c in site.data.blog.categories %}
+  {%- assign cposts = site.data.blog.posts | where: "category", c.slug -%}
+  {%- if cposts.size > 0 %}
+  <a href="/blog/{{ c.slug }}/" class="blog-cat{% if include.current == c.slug %} is-active{% endif %}"{% if include.current == c.slug %} aria-current="page"{% endif %}>{{ c.name }} <span class="blog-cat__count">{{ cposts.size }}</span></a>
+  {%- else %}
+  <span class="blog-cat blog-cat--soon">{{ c.name }} &middot; Coming soon</span>
+  {%- endif %}
+  {%- endfor %}
+  <a href="/blog/feed.xml" class="blog-cat blog-cat--rss">RSS feed</a>
+</nav>

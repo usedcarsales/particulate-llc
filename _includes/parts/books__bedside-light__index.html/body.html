@@ -9,7 +9,7 @@
     <h1>Bedside Light</h1>
     <p>A family record-keeping log for medicines, sick days and doctor visits. 8.5 x 11 in paperback.</p>
     <div class="hub-actions" style="margin-top:1rem">
-      <a class="hub-btn" href="https://www.amazon.com/dp/B0HW9TMD81" rel="noopener">Get it on Amazon</a>
+      <a class="hub-btn" {% capture amz_href %}{% include amazon_url.html url="https://www.amazon.com/dp/B0HW9TMD81" program="books" %}{% endcapture %}href="{{ amz_href | strip }}" rel="noopener">Get it on Amazon</a>
     </div>
     <p class="hub-disclaimer" style="margin-top:.8rem">A record-keeping tool, not medical advice. Always follow your doctor.</p>
     <h2>About the book</h2>

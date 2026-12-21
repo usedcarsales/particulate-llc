@@ -9,7 +9,7 @@
     <h1>Quiet Thanks at Dawn</h1>
     <p>A guided 90-day faith gratitude journal with verses from the King James Bible. 6 x 9 in paperback.</p>
     <div class="hub-actions" style="margin-top:1rem">
-      <a class="hub-btn" href="https://www.amazon.com/dp/B0HW9DK4F8" rel="noopener">Get it on Amazon</a>
+      <a class="hub-btn" {% capture amz_href %}{% include amazon_url.html url="https://www.amazon.com/dp/B0HW9DK4F8" program="books" %}{% endcapture %}href="{{ amz_href | strip }}" rel="noopener">Get it on Amazon</a>
     </div>
     <h2>About the book</h2>
     <p>Slow down at dawn, open God's Word, and write down His goodness. Quiet Thanks at Dawn is a guided 90-day gratitude journal for Christian adults who want a simple daily habit of thanking God without starting from a blank notebook. Each day takes about 5 to 10 minutes.</p>

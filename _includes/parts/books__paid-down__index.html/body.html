@@ -1,4 +1,5 @@
 {%- assign pd_url = site.data.books.paid_down.amazon_url | strip -%}
+{%- capture pd_href %}{% include amazon_url.html url=pd_url program="books" %}{% endcapture -%}
 <main class="hub-main">
 <nav class="hub-breadcrumb" aria-label="Breadcrumb">
 <a href="/">Home</a> &rsaquo; <a href="/books/">Books</a> &rsaquo; <span>Paid Down</span>
@@ -12,12 +13,31 @@
     <div class="hub-actions" style="margin-top:1rem">
       {%- comment -%}PAID DOWN LINK PREP: set amazon_url in _data/books.yml (one line) once Amazon approves the paperback.{%- endcomment -%}
       {%- if pd_url != "" %}
-      <a class="hub-btn" href="{{ pd_url }}" rel="noopener">Get it on Amazon</a>
+      <a class="hub-btn" href="{{ pd_href | strip }}" rel="noopener">Get it on Amazon</a>
       {%- else %}
       <span class="hub-badge hub-badge--soon">Coming soon &middot; In review on Amazon</span>
       {%- endif %}
     </div>
     <p class="hub-disclaimer" style="margin-top:.8rem">Not financial or legal advice.</p>
+    <h2>About the book</h2>
+    <p>Paid Down is a roomy 8.5 x 11 in planner that keeps debt payoff and credit rebuilding in one place, one month at a time. It gives you space for every balance, payment, budget, credit report review and dispute, so your records stay together.</p>
+    <p>Start by listing up to 20 debts in the debt inventory. A plain-English explainer compares the snowball method (smallest balance first) and the avalanche method (highest interest rate first), with a worked example, so you can choose the order you are most likely to keep following.</p>
+    <p>When you are ready to work on your credit, the planner explains the factors credit scoring models typically use and how to get your free credit reports. It gives you a review worksheet for the report from each of the three nationwide credit bureaus, plus an account-by-account review.</p>
+    <h2>Inside</h2>
+    <ul>
+      <li>Starting money snapshot, quarterly check-ins, income and bills, and a bill due-date calendar</li>
+      <li>Debt inventory for up to 20 debts, plus creditor contacts</li>
+      <li>Snowball vs avalanche explainer, choice worksheet and order worksheets for both methods</li>
+      <li>20 one-page debt trackers with 36 payment rows each</li>
+      <li>Total debt thermometer, 100-square payoff grid and debt-by-debt progress bars</li>
+      <li>36 monthly budget and payment spreads (three years), with a year review after every 12 months</li>
+      <li>Credit rebuild roadmap, score and utilization tracker, and credit report review worksheets</li>
+      <li>3 fill-in dispute letter templates: to a credit reporting company, to the company that reported the information, and to add a statement of dispute</li>
+      <li>Dispute tracker, creditor call log, wins and milestones, paid-off record and notes</li>
+    </ul>
+    <h2>Details</h2>
+    <p class="hub-meta">Paperback &middot; 8.5 x 11 in &middot; 146 pages &middot; Particulate Press</p>
+    <p class="hub-disclaimer" style="margin-top:.8rem">An educational and organizational tool. Not financial or legal advice.</p>
     <p style="margin-top:1rem"><a href="/books/">See all Particulate Press books</a></p>
   </div>
 </article>

@@ -1,0 +1,28 @@
+{%- comment -%}
+  Amazon link helper. Usage:
+    {% capture href %}{% include amazon_url.html url="https://www.amazon.com/dp/ASIN" program="books" %}{% endcapture %}
+    <a href="{{ href | strip }}" rel="noopener">Get it on Amazon</a>
+  program: books | layered_up | default (matches tracking_ids in _data/amazon.yml).
+  Output is the clean URL unless site.data.amazon.enabled is true AND a tracking ID is set for the
+  program (falls back to tracking_ids.default). Any existing tag= parameter is removed first.
+{%- endcomment -%}
+{%- assign amz_in = include.url | strip -%}
+{%- assign amz_parts = amz_in | split: "?" -%}
+{%- assign amz_base = amz_parts[0] -%}
+{%- assign amz_query = "" -%}
+{%- if amz_parts.size > 1 -%}
+  {%- assign amz_params = amz_parts[1] | split: "&" -%}
+  {%- for prm in amz_params -%}
+    {%- assign prm_key = prm | split: "=" | first -%}
+    {%- if prm_key != "tag" and prm != "" -%}
+      {%- if amz_query == "" -%}{%- assign amz_query = prm -%}{%- else -%}{%- assign amz_query = amz_query | append: "&" | append: prm -%}{%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign amz_program = include.program | default: "default" -%}
+{%- assign amz_tag = site.data.amazon.tracking_ids[amz_program] | default: "" | strip -%}
+{%- if amz_tag == "" -%}{%- assign amz_tag = site.data.amazon.tracking_ids.default | default: "" | strip -%}{%- endif -%}
+{%- if site.data.amazon.enabled and amz_tag != "" -%}
+  {%- if amz_query == "" -%}{%- assign amz_query = "tag=" | append: amz_tag -%}{%- else -%}{%- assign amz_query = amz_query | append: "&tag=" | append: amz_tag -%}{%- endif -%}
+{%- endif -%}
+{%- if amz_query == "" -%}{{ amz_base }}{%- else -%}{{ amz_base }}?{{ amz_query }}{%- endif -%}
