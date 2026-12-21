@@ -18,7 +18,7 @@ sections:
 footer:
   - label: Home
     url: /
-  - label: Books
+  - label: Particulate Press
     url: /books/
   - label: Apps
     url: /apps/
