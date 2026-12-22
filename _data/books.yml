@@ -9,3 +9,17 @@ paid_down:
   full_title: "Paid Down: A Debt Payoff and Credit Rebuild Planner with Snowball and Avalanche Trackers, 36 Monthly Budgets, Credit Report Worksheets and Dispute Letter Templates"
   cover: /assets/books/paid-down-cover.jpg
   amazon_url: "https://www.amazon.com/dp/B0HX7RSBRD"
+# Clothespin Summers went live on Amazon on Dec 22, 2026 (ASIN B0HX84GH51).
+# amazon_url is the plain, untagged Amazon URL, passed through _includes/amazon_url.html.
+clothespin_summers:
+  title: "Clothespin Summers"
+  subtitle: "100 Large Print Nostalgic Puzzles for Adults and Seniors"
+  full_title: "Clothespin Summers: 100 Large Print Nostalgic Puzzles for Adults and Seniors"
+  series: "Clothespin Puzzle Books"
+  series_number: 1
+  author: "Particulate Press"
+  asin: "B0HX84GH51"
+  isbn: "9798155591153"
+  cover: /assets/books/clothespin-summers-cover.jpg
+  amazon_url: "https://www.amazon.com/dp/B0HX84GH51"
+  description: "A large-print puzzle book of 100 nostalgic puzzles about summers gone by: 70 themed word searches, 15 word scrambles with bonus words and 15 cryptograms, with a complete large-print answer key. 8.5 x 11 in paperback."
