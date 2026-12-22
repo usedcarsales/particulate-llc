@@ -5,7 +5,7 @@
 <header class="hub-hero">
   <p class="hub-kicker">Particulate Press</p>
   <h1>Books</h1>
-  <p>Journals, logs and planners from Particulate Press, the publishing imprint of Particulate LLC.</p>
+  <p>Journals, logs, planners and puzzle books from Particulate Press, the publishing imprint of Particulate LLC.</p>
 </header>
 <section class="hub-section" aria-label="Books">
   <div class="hub-grid">
@@ -36,6 +36,17 @@
   {%- endif %}
   <p class="hub-actions"><a href="/books/paid-down/">About this book</a></p>
   <p class="hub-disclaimer">Not financial or legal advice.</p>
+</article>
+<article class="hub-card">
+  <a class="hub-card__cover" href="/books/clothespin-summers/"><img src="/assets/books/clothespin-summers-cover.jpg" width="618" height="800" alt="Clothespin Summers paperback cover" loading="lazy" /></a>
+  {%- assign cs_url = site.data.books.clothespin_summers.amazon_url | strip -%}
+  {%- capture cs_href %}{% include amazon_url.html url=cs_url program="books" %}{% endcapture -%}
+  <h3><a href="/books/clothespin-summers/">Clothespin Summers</a></h3>
+  <p>100 large print nostalgic puzzles for adults and seniors: word searches, word scrambles and cryptograms. 8.5 x 11 in paperback.</p>
+  {%- if cs_url != "" %}
+  <a class="hub-btn" href="{{ cs_href | strip }}" rel="noopener">Get it on Amazon</a>
+  {%- endif %}
+  <p class="hub-actions"><a href="/books/clothespin-summers/">About this book</a></p>
 </article>
 <article class="hub-card hub-card--muted">
   <span class="hub-badge hub-badge--later">Coming later</span>

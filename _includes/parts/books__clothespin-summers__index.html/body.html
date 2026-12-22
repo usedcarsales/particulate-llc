@@ -1,0 +1,45 @@
+{%- assign cs_url = site.data.books.clothespin_summers.amazon_url | strip -%}
+{%- capture cs_href %}{% include amazon_url.html url=cs_url program="books" %}{% endcapture -%}
+<main class="hub-main">
+<nav class="hub-breadcrumb" aria-label="Breadcrumb">
+<a href="/">Home</a> &rsaquo; <a href="/books/">Books</a> &rsaquo; <span>Clothespin Summers</span>
+</nav>
+<article class="hub-product">
+  <div class="hub-product__cover"><img src="/assets/books/clothespin-summers-cover.jpg" width="618" height="800" alt="Clothespin Summers paperback cover" /></div>
+  <div>
+    <p class="hub-kicker hub-meta">Particulate Press &middot; Clothespin Puzzle Books, Book 1</p>
+    <h1>Clothespin Summers</h1>
+    <p>100 large print nostalgic puzzles for adults and seniors. 8.5 x 11 in paperback.</p>
+    <div class="hub-actions" style="margin-top:1rem">
+      {%- if cs_url != "" %}
+      <a class="hub-btn" href="{{ cs_href | strip }}" rel="noopener">Get it on Amazon</a>
+      {%- else %}
+      <span class="hub-badge hub-badge--soon">Coming soon</span>
+      {%- endif %}
+    </div>
+    <h2>About the book</h2>
+    <p>Warm summer memories, one large-print puzzle at a time. Clothespin Summers gathers 100 puzzles around the easy, everyday pleasures of summers gone by: clotheslines and backyard gardens, lake cabins and county fairs, main streets and kitchen tables. Picture hanging out the wash, wandering the county fair, or sitting a while on the porch as the fireflies come out.</p>
+    <p>It is Book 1 in the Clothespin Puzzle Books series from Particulate Press. Every puzzle sits alone on its own roomy 8.5 x 11 inch page, with big, clear letters set in Atkinson Hyperlegible, a typeface designed for easy reading. The puzzles are grouped into four parts, so there is always something new to try.</p>
+    <p>Take one a day or enjoy a few at a time. There is no timer, just a quiet, pleasant way to spend an afternoon, or a thoughtful gift for a parent, grandparent or friend who loves puzzles and fond memories.</p>
+    <h2>Inside</h2>
+    <ul>
+      <li>70 themed nostalgic word searches (15 x 15 grids, 15 words each, in all directions)</li>
+      <li>15 word scrambles, each with a circled-letter bonus word</li>
+      <li>15 cryptograms built from classic proverbs and original sayings</li>
+      <li>Complete large-print answer key for all 100 puzzles</li>
+      <li>Simple instructions for each puzzle type</li>
+    </ul>
+    <h3>The four parts</h3>
+    <ul>
+      <li>Part One: Summer Days Around Home (puzzles 1 to 25), with themes such as Wash Day on the Line, Backyard Garden and Porch Evenings</li>
+      <li>Part Two: Out and About (puzzles 26 to 50), with themes such as the Old Swimming Hole, the Ice Cream Truck and Small-Town Main Street</li>
+      <li>Part Three: Lakes, Fields and Gatherings (puzzles 51 to 75)</li>
+      <li>Part Four: Roads, Radios and Sweet Memories (puzzles 76 to 100)</li>
+    </ul>
+    <h2>Details</h2>
+    <p class="hub-meta">Paperback &middot; 8.5 x 11 in &middot; 146 pages &middot; Large print &middot; Particulate Press</p>
+    <p class="hub-meta">Series: Clothespin Puzzle Books, Book 1 &middot; ISBN: 979-8155591153</p>
+    <p style="margin-top:1rem"><a href="/books/">See all Particulate Press books</a></p>
+  </div>
+</article>
+</main>
