@@ -366,9 +366,8 @@ write_page("/layered-up/", "Layered Up 3D Prints | Particulate LLC",
       </video>
     </div>
     <div>
-      <span class="hub-badge hub-badge--soon">Coming soon</span>
-      <h2 style="margin-top:.6rem">Layered Up red-envelope stand [name pending title check]</h2>
-      <p class="hub-meta">Status: Coming soon</p>
+      <h2 style="margin-top:.6rem">Sneaker and ankle boot phone stands</h2>
+      <p class="hub-meta">Desk pieces that hold your phone and your pens, both coming soon. See the <a href="{LU}/products/sneaker-phone-stand/">sneaker phone stand</a> and the <a href="{LU}/products/ankle-boot-phone-stand/">ankle boot phone stand</a>.</p>
       <div class="hub-actions" style="margin-top:1.2rem">
         <a class="hub-btn" href="{ETSY}" rel="noopener">Visit the Layered Up shop on Etsy</a>
         <a class="hub-btn hub-btn--ghost" href="{LU}" rel="noopener">layeredup.net</a>
